@@ -60,8 +60,8 @@ class T(unittest.TestCase):
             self.assertLessEqual(len(b["name"]), rs_sheet.FIRST_CAP + 1 + rs_sheet.LAST_CAP)
             self.assertTrue(1 <= b["month"] <= 12 and 1 <= b["day"] <= 31)
             names.append(b["name"])
-        self.assertTrue(any(" " in n for n in names))
-        self.assertTrue(any(" " not in n for n in names))
+        self.assertTrue(names)
+        self.assertTrue(all(" " in n for n in names))
 
     def test_presidency_note_names_last_names_not_years(self):
         page = (ROOT / "orgs/relief-society/index.html").read_text(encoding="utf-8")
