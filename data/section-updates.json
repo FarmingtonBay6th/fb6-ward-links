@@ -5,8 +5,8 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "723fe953b71862e2515660054ec9908e2ae7a6a4b0af18a4d4177709c5ca8d05",
-      "updated": "2026-11-22T00:21:36Z"
+      "hash": "304d6f0b9d411b38f9b785cffb26b6450915903820c45162e3e25fb8bf842d73",
+      "updated": "2026-11-29T00:29:01Z"
     },
     "meet": {
       "title": "Meet With The Bishop",
@@ -17,8 +17,8 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "0ca63ad0171f28a4dd65a2779be5c734cb751ee440288fd06df47b1056ea3393",
-      "updated": "2026-11-23T06:03:28Z"
+      "hash": "2efe8808a8c4fbba941795fe338b023e29babd107748d89172011b7eb0af0737",
+      "updated": "2026-11-27T05:39:46Z"
     },
     "events": {
       "title": "Upcoming Events",
@@ -35,8 +35,8 @@
     "color": {
       "title": "Crayons & Covenants",
       "path": "color/",
-      "hash": "ebe1fbd537e182b7d8587a2ad4a726f241519c87afcc783b95950fd78cd2f2ac",
-      "updated": "2026-11-22T00:21:36Z"
+      "hash": "bcd7dca0dd6cf43dbd4e1f3e03655abd992b36173500935d597e5e3a09b55ad6",
+      "updated": "2026-11-29T00:29:01Z"
     },
     "relief-society": {
       "title": "Relief Society",
@@ -53,14 +53,14 @@
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "0657af7b8012c5368b3ed62f0e8f8af1e683fd55859e62770cb64c52117f715a",
-      "updated": "2026-11-21T21:29:03Z"
+      "hash": "a6db0e6792fa124214400cfd5dda66be4f44b355376cb9b1dbc85752dffe996e",
+      "updated": "2026-11-26T05:44:43Z"
     },
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "9eb026e0804f2364f18bafd85bac22729a4416e9148558e16c0d2d9f889ce756",
-      "updated": "2026-11-20T05:58:00Z"
+      "hash": "6e88fb1ec9a9818d9c9213c2fdfb490f76daf51bd1eb0bde06ff1ee8814b0cb9",
+      "updated": "2026-11-26T17:56:43Z"
     },
     "sunday-school": {
       "title": "Sunday School",
@@ -71,8 +71,8 @@
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "9e2a6039e6f7ea4b0e6a386228af8a363cf1cd0a24a2df99acc47815d65bda38",
-      "updated": "2026-11-20T05:58:00Z"
+      "hash": "0d9cb7264313eed187919c831fa0ee84e00df4a227173e26990d64bf84f1c752",
+      "updated": "2026-11-25T05:53:47Z"
     },
     "temple-and-family-history": {
       "title": "Temple And Family History",
