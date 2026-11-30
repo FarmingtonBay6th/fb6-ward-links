@@ -9,8 +9,12 @@ Save each tab as CSV, then run:
 
 It writes data/rs-lessons.json and data/rs-birthdays.json, which
 orgs/relief-society/ reads. Privacy rules enforced here, whatever is typed:
-birthdays keep the FIRST NAME ONLY plus month and day (no last name, no year);
-lesson links must be http(s). Header and 👉 helper rows are skipped.
+Birthdays are four columns — first name, last name, month, and day. The
+public name is "First Last", or just the first name when the last name is
+empty. Last names keep letters, hyphens, apostrophes, and spaces (a double
+last name is fine) and are capped. Birth years are stripped and never written
+to the JSON. Lessons stay date, title, teacher, and link; a lesson link must
+be http(s). Header and 👉 helper rows are skipped.
 """
 import csv, io, json, re, sys
 from datetime import date
@@ -20,6 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent
 MONTHS = ["january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december"]
 DAYS_IN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+FIRST_CAP = 30
+LAST_CAP = 40
+_YEAR = re.compile(r"\b\d{4}\b")
+_NAME = re.compile(r"[^\W\d_]+(?:[-'][^\W\d_]+)*")
+_PUNCT = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "‐": "-", "‑": "-", "–": "-", "—": "-"})
 
 
 def rows(text):
@@ -56,9 +65,22 @@ def month_num(s):
     return None
 
 
+def _words(s):
+    return _NAME.findall(_YEAR.sub(" ", str(s).translate(_PUNCT)))
+
+
 def first_name(s):
-    words = re.findall(r"[^\W\d_][^\s,]*", s)
-    return words[0][:30] if words else ""
+    words = _words(s)
+    return words[0][:FIRST_CAP].rstrip(" -'") if words else ""
+
+
+def last_name(s):
+    return " ".join(_words(s))[:LAST_CAP].rstrip(" -'")
+
+
+def day_num(s):
+    m = re.search(r"\d{1,2}", _YEAR.sub(" ", str(s)))
+    return int(m.group()) if m else None
 
 
 def lessons(text):
@@ -74,15 +96,16 @@ def lessons(text):
 
 def birthdays(text):
     out = []
-    for name, mon, day, *_ in rows(text):
-        n, m = first_name(name), month_num(mon)
-        try:
-            d = int(float(day))
-        except ValueError:
-            continue
-        if n and m and 1 <= d <= DAYS_IN[m - 1]:
+    for first, last, mon, day, *_ in rows(text):
+        n, ln = first_name(first), last_name(last)
+        if n and ln:
+            n = f"{n} {ln}"
+        m = month_num(_YEAR.sub(" ", str(mon)))
+        d = day_num(day)
+        if n and m and d and 1 <= d <= DAYS_IN[m - 1]:
             out.append({"name": n, "month": m, "day": d})
-    return sorted(out, key=lambda x: (x["month"], x["day"], x["name"]))
+    # Same calendar day keeps the sheet's row order.
+    return sorted(out, key=lambda x: (x["month"], x["day"]))
 
 
 def main(argv):
