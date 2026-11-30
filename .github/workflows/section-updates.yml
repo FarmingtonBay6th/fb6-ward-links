@@ -32,6 +32,8 @@ jobs:
           node --test tools/ym-cal.test.js
       - name: Young Men roster privacy
         run: python3 tools/test_ym_roster.py
+      - name: Relief Society sheet privacy
+        run: python3 tools/test_rs_sheet.py
       - name: Hub usage counter privacy
         run: node --test tools/usage.test.js
       - name: Meet with the Bishop request
