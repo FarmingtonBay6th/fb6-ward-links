@@ -50,6 +50,9 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
   .linkcard { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:14px; padding:14px; background:#f7fafc; }
   .linkcard b { display:block; color:var(--navy); font-size:16px; margin-bottom:4px; }
   .linkcard small { display:block; color:var(--soft); font-size:13.5px; line-height:1.35; }
+  .leslist li a { color:var(--accent); }
+  .bdlist li { display:flex; justify-content:space-between; gap:10px; font-size:15.5px; } .bdlist li span { font-variant-numeric:tabular-nums; }
+  .pres .big { display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; margin:10px 0 0; border-radius:14px; font-size:18px; }
 </style><script src="../../nav.js" defer></script><script src="../../usage.js" defer></script></head><body>
 <header>
   <a class="back" href="../../">‹ The Bay 6 Hub</a>
@@ -68,24 +71,23 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
       <li><div class="who"><b>Kelsey Kerr</b><span>Secretary</span></div><a class="btn txt" aria-label="Text Kelsey Kerr" href="sms:+18015036665">Text</a></li>
     </ul>
     <a class="btn txtall" id="text-all" data-n="+18015999326,+18015540770,+18015298625,+18015036665" href="sms:+18015999326,+18015540770,+18015298625,+18015036665" aria-label="Text the whole group at once">💬 Text All</a></section>
-  <section id="newsletter"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Newsletter"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="32" width="60" height="56" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M38 48h44M38 60h36M38 72h28" stroke="#005175" stroke-width="3" stroke-linecap="round"/></svg>November Newsletter</h2>
+  <section id="newsletter"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Newsletter"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="32" width="60" height="56" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M38 48h44M38 60h36M38 72h28" stroke="#005175" stroke-width="3" stroke-linecap="round"/></svg>December Newsletter</h2>
     <div class="nlcard">
-      <a class="thumb" href="newsletter/2026-11-november.pdf"><img src="newsletter/2026-11-november-preview.jpg" alt="Preview: November Relief Society Newsletter" loading="lazy"></a>
+      <a class="thumb" href="newsletter/2026-12-december.pdf"><img src="newsletter/2026-12-december-preview.jpg" alt="Preview: December Relief Society Newsletter" loading="lazy"></a>
       <div class="tx">
-        <b>November Newsletter</b>
-        <p class="note" style="margin:0 0 10px">Lesson schedule, Temple &amp; Table, Friendsgiving, Ward Temple Night, and more.</p>
-        <a class="btn" href="newsletter/2026-11-november.pdf">Open PDF</a>
+        <b>December Newsletter</b>
+        <p class="note" style="margin:0 0 10px">Lesson schedule, Ward Christmas Party, Temple &amp; Table, Ward Temple Night, and more.</p>
+        <a class="btn" href="newsletter/2026-12-december.pdf">Open PDF</a>
       </div>
     </div>
   </section>
   <section id="lessons"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Open book"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M60 38c-10-6-22-7-34-5v48c12-2 24-1 34 5 10-6 22-7 34-5V33c-12-2-24-1-34 5z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 38v48" stroke="#c9a24a" stroke-width="2.4"/></svg>Sunday Lessons</h2>
-    <p class="note">November 2026</p>
-    <ul class="leslist">
-      <li><b>Nov 1 · A Higher And Holier Fast</b><span>Jessica Cooley</span></li>
-      <li><b>Nov 8 · The Sculpting Of Our Souls</b><span>Emily Harker</span></li>
-      <li><b>Nov 15 · Christ Centered Unity</b><span>Ashley Squires</span></li>
-      <li><b>Nov 22 · Love Like Jesus</b><span>Jessica Cooley</span></li>
-      <li><b>Nov 29 · Jesus Lives To Lift</b><span>Teacher TBA</span></li>
+    <p class="note" id="lesnote">December 2026</p>
+    <ul class="leslist" id="leslist">
+      <li><b>Dec 6 · Courage Born of Our Faith in Jesus Christ</b><span>Tricia Thurgood</span></li>
+      <li><b>Dec 13 · How Long Will It Be Ere They Believe Me?</b><span>Emily Harker</span></li>
+      <li><b>Dec 20 · Sacrament Meeting Only</b><span>No Relief Society lesson</span></li>
+      <li><b>Dec 27 · Integrity and Virtue Lead to Happiness</b><span>Ashley Squires</span></li>
     </ul>
   </section>
   <section><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Activity calendar"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="34" width="60" height="54" rx="7" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><rect x="30" y="34" width="60" height="16" rx="7" fill="#c9a24a"/><path d="M44 28v12M76 28v12" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><path d="M60 56l4 8 9 1-6.5 6 2 9-8.5-4.5-8.5 4.5 2-9-6.5-6 9-1z" fill="#005175"/></svg>Upcoming Activities</h2>
@@ -118,9 +120,27 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
       <p class="when">Sat, Nov 21 curbside pickup from 9:00 AM · Sun, Nov 22 drop-off 6:30 PM</p><p class="where">Curbside (Sat) · Stake Center (Sun)</p>
       <div class="acts"><a class="btn" href="../../events/flyers/2026-11-21-food-drive.jpg">View flyer</a></div></div>
   </article>
+  <article class="ev" data-end="2026-12-05T11:30:00-07:00">
+    <div class="evtx" style="padding-left:0"><b>Ward Christmas Party</b><small>Farmington Bay 6th Ward</small>
+      <p class="when">Sat, Dec 5 · 10:00 – 11:30 AM</p><p class="where">Eagle Shore Meetinghouse</p>
+      <div class="acts"><a class="btn alt" href="https://maps.google.com/?q=549+S+1525+W+Farmington+UT" rel="noopener">Map</a></div></div>
+  </article>
+  <article class="ev" data-end="2026-12-09T14:00:00-07:00">
+    <div class="evtx" style="padding-left:0"><b>RS Temple &amp; Table</b><small>Temple session, then lunch together</small>
+      <p class="when">Wed, Dec 9 · 10:30 AM temple · Lunch after</p><p class="where">Bountiful Temple · Culver’s, Bountiful</p>
+      <div class="acts"><a class="btn alt" href="https://maps.google.com/?q=Bountiful+Utah+Temple" rel="noopener">Temple Map</a> <a class="btn alt" href="https://maps.google.com/?q=Culver%27s+Bountiful+UT" rel="noopener">Culver’s Map</a></div></div>
+  </article>
 <!--/EV-->
     <p class="empty" id="empty" hidden>No upcoming activities right now. See all <a href="../../events/">Upcoming Events</a>.</p>
     <p class="more" id="more">See all <a href="../../events/">Upcoming Events</a> for the Ward and Stake.</p></section>
+  <section class="bd" id="birthdays"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Birthday cake"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="58" width="60" height="28" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M30 68c6 5 12 5 15 0s9 5 15 0 9 5 15 0 9 5 15 0" fill="none" stroke="#005175" stroke-width="2.6"/><path d="M45 58V44M60 58V40M75 58V44" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/></svg><span id="bdtitle">Happy Birthday</span></h2>
+    <p class="note" id="bdnote">Celebrating our sisters 🎉</p>
+    <ul class="bdlist" id="bdlist"></ul></section>
+  <section class="pres" id="presidency"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Pencil"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M38 82l6-18 30-30 12 12-30 30z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M44 64l12 12" stroke="#005175" stroke-width="3"/></svg>For the Presidency</h2>
+    <p class="note">Type on the next empty row. It shows on this page within a day.</p>
+    <a class="btn big" href="https://docs.google.com/spreadsheets/d/1siL1YsbL3OdHdkwPgmLH8ELQ7thBfWSw-7LxrrAs-Sg/edit#gid=154180502" target="_blank" rel="noopener">📖 Add Lessons</a>
+    <a class="btn big" href="https://docs.google.com/spreadsheets/d/1siL1YsbL3OdHdkwPgmLH8ELQ7thBfWSw-7LxrrAs-Sg/edit#gid=162494276" target="_blank" rel="noopener">🎂 Add Birthdays</a>
+    <p class="note" style="margin-top:10px">Presidency only. Birthdays: first name, month, and day. No last names or years.</p></section>
   <section><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Sign-up clipboard"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="34" y="30" width="52" height="62" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><rect x="48" y="24" width="24" height="12" rx="4" fill="#c9a24a"/><path d="M44 52l4 4 7-8M44 68l4 4 7-8" stroke="#005175" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 52h16M62 68h16M44 82h34" stroke="#005175" stroke-width="2.6" stroke-linecap="round"/></svg>Sign-Ups</h2>
     <p class="note">Service, meals, rides, and assignments sign-up links will go here.</p><span class="btn off">[Sign-up link]</span></section>
   <section><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Open book"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M60 38c-10-6-22-7-34-5v48c12-2 24-1 34 5 10-6 22-7 34-5V33c-12-2-24-1-34 5z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 38v48" stroke="#c9a24a" stroke-width="2.4"/><path d="M34 46c6-1 12 0 18 2M34 56c6-1 12 0 18 2M68 48c6-2 12-3 18-2M68 58c6-2 12-3 18-2" stroke="#005175" stroke-width="2.2" stroke-linecap="round"/></svg>Resources</h2>
@@ -132,4 +152,24 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
 <script>(function(){var n=Date.now(),k=0;document.querySelectorAll('.ev').forEach(function(e){var d=Date.parse(e.dataset.end);if(d&&d<n)e.hidden=true;else k++;});
 if(!k){document.getElementById('empty').hidden=false;document.getElementById('more').hidden=true;}})();</script>
 <script>/*textall*/(function(){var a=document.getElementById("text-all");if(!a)return;var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);if(ios)a.href="sms:/open?addresses="+a.dataset.n;})();</script>
+<script>/*rs-sheet*/(function(){var TZ="America/Denver",M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+ML=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var today=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),m=+today.slice(5,7);
+function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e;}
+fetch("../../data/rs-lessons.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(a){
+ a=a.filter(function(x){return x.date>=today}).slice(0,6);if(!a.length)return;
+ var ul=document.getElementById("leslist"),ms=[];ul.textContent="";
+ a.forEach(function(x){var mo=+x.date.slice(5,7),y=x.date.slice(0,4),k=ML[mo-1]+" "+y;if(ms.indexOf(k)<0)ms.push(k);
+  var li=el("li"),b=el("b"),t=M[mo-1]+" "+(+x.date.slice(8,10))+" · ";
+  if(/^https?:\/\//.test(x.url||"")){b.appendChild(document.createTextNode(t));var l=el("a",x.title);l.href=x.url;l.rel="noopener";l.target="_blank";b.appendChild(l);}else b.textContent=t+x.title;
+  li.appendChild(b);if(x.teacher)li.appendChild(el("span",x.teacher));ul.appendChild(li);});
+ document.getElementById("lesnote").textContent=ms.join(" · ");}).catch(function(){});
+fetch("../../data/rs-birthdays.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(a){
+ var pick=function(mm){return a.filter(function(b){return b.month===mm}).sort(function(x,y){return x.day-y.day})};
+ var mm=m,list=pick(m),title="Happy Birthday This Month";
+ if(!list.length){mm=m%12+1;list=pick(mm);title="Coming Up in "+ML[mm-1];}
+ if(!list.length){document.getElementById("bdnote").textContent="No birthdays this month.";return;}
+ document.getElementById("bdtitle").textContent=title;var ul=document.getElementById("bdlist");
+ list.forEach(function(b){var li=el("li");li.appendChild(el("b",b.name));li.appendChild(el("span",M[mm-1]+" "+b.day));ul.appendChild(li);});
+}).catch(function(){document.getElementById("birthdays").hidden=true;});})();</script>
 </body></html>

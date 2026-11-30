@@ -234,7 +234,7 @@
    ]
   },
   {
-   "id": "/orgs/relief-society/newsletter/2026-11-november.pdf",
+   "id": "/orgs/relief-society/newsletter/2026-12-december.pdf",
    "label": "Open PDF",
    "pages": [
     "/orgs/relief-society/"
@@ -370,6 +370,13 @@
    "pages": [
     "/events/",
     "/",
+    "/orgs/relief-society/"
+   ]
+  },
+  {
+   "id": "docs.google.com/spreadsheets/d/~/edit",
+   "label": "📖 Add Lessons",
+   "pages": [
     "/orgs/relief-society/"
    ]
   },
