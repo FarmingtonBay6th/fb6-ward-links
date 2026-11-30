@@ -8,6 +8,7 @@
     "/announce/",
     "/color/",
     "/events/",
+    "/inspiration/",
     "/meet/",
     "/missionaries/",
     "/orgs/elders-quorum/",
@@ -43,14 +44,14 @@
    ]
   },
   {
-   "id": "/color/coloring-2026-11-22.pdf",
+   "id": "/color/coloring-2026-11-29.pdf",
    "label": "⬇ Download & Print (PDF)",
    "pages": [
     "/color/"
    ]
   },
   {
-   "id": "/color/coloring-2026-11-22.png",
+   "id": "/color/coloring-2026-11-29.png",
    "label": "Download picture (PNG)",
    "pages": [
     "/color/"
@@ -176,6 +177,13 @@
    "label": "View flyer",
    "pages": [
     "/events/",
+    "/"
+   ]
+  },
+  {
+   "id": "/inspiration/",
+   "label": "I need some inspiration",
+   "pages": [
     "/"
    ]
   },
@@ -327,7 +335,7 @@
    ]
   },
   {
-   "id": "/this-sunday/little-disciples-2026-11-22.png",
+   "id": "/this-sunday/little-disciples-2026-11-29.png",
    "label": "Download the kids page",
    "pages": [
     "/this-sunday/"
@@ -610,6 +618,13 @@
     "/orgs/primary/",
     "/orgs/young-men/",
     "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "www.churchofjesuschrist.org/study/scriptures",
+   "label": "Read the full passage",
+   "pages": [
+    "/inspiration/"
    ]
   },
   {

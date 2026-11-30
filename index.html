@@ -147,6 +147,11 @@
   .feature .acts .btn { flex:1 1 calc(50% - 8px); min-height:44px; padding:10px 8px; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; text-align:center; }
   @media (prefers-color-scheme: dark) { .feature-k { color:#e2c47a; } }
   .ic img.badge { border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px #c9a24a; }
+  a.inspire { display:flex; align-items:center; justify-content:center; min-height:56px; margin:0 0 12px;
+    padding:14px 16px; border-radius:16px; background:var(--card); color:var(--ink); border:1px solid #c9a24a;
+    font:600 17px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-decoration:none;
+    text-align:center; box-shadow:0 1px 2px rgba(59,47,42,.06); }
+  a.inspire:active { transform:scale(.99); background:#f3f8fb; }
 </style>
 <script src="nav.js" defer></script><script src="usage.js" defer></script></head>
 <body>
@@ -187,6 +192,7 @@
   else { label.textContent = "Last Sunday"; note.textContent = "The New Program Goes Up Saturday Evening"; }
 })();
 </script>
+  <a class="inspire" href="inspiration/">I need some inspiration</a>
   <section class="feature" id="palm-sunday-concert" data-until="2027-03-21">
     <p class="feature-k">Farmington Bay Stake</p>
     <a class="feature-thumb" href="events/flyers/stake-palm-sunday-concert.png"><img src="events/flyers/stake-palm-sunday-concert.png" width="1102" height="1426" alt="Flyer: Share Your Musical Talents. Farmington Bay Stake."></a>
