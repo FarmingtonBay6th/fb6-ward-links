@@ -164,7 +164,7 @@ test("the home page button, inspiration page, and service worker are wired", () 
   assert.match(page, /2:00 AM Mountain Time/);
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   const version = /const CACHE = "fb6-cover-v(\d+)"/.exec(sw);
-  assert.ok(version && Number(version[1]) >= 11);
+  assert.ok(version && Number(version[1]) >= 12);
   assert.match(sw, /inspiration\/inspiration\.js/);
   assert.match(sw, /data\/inspiration\.json/);
 });
