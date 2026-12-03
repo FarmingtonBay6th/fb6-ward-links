@@ -1,37 +1,8 @@
 {
- "generated": "2026-11-30T13:36:10-07:00",
+ "generated": "2026-12-03T10:36:52-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
-  {
-   "id": "0000000000000000000000179458066calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-02T10:00:00-07:00",
-   "end": "2026-12-02T11:30:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000177406002calendarC",
-   "title": "Combined YM: Service Scavenger Hunt",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-02T19:00:00-07:00",
-   "end": "2026-12-02T20:00:00-07:00",
-   "ymQuorum": "all"
-  },
-  {
-   "id": "0000000000000000000000177429927calendarC",
-   "title": "Combined YW - Christmas Caroling",
-   "calendar": "Young Women",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-02T19:00:00-07:00",
-   "end": "2026-12-02T20:00:00-07:00",
-   "ywClass": "all"
-  },
   {
    "id": "0000000000000000000000154889427calendarC",
    "title": "Set Up for 6th Ward Christmas Party",
