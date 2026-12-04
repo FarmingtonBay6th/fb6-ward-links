@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T18:02:45-07:00",
+ "generated": "2026-12-03T18:15:16-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -121,7 +121,9 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2026-12-12T06:00:00-07:00",
-   "end": "2026-12-12T14:00:00-07:00"
+   "end": "2026-12-12T14:00:00-07:00",
+   "kind": "baptism",
+   "note": "Maggie Loock and Kai Jenkins from our ward are being baptized."
   },
   {
    "id": "0000000000000000000000174312402calendarC",
@@ -187,6 +189,16 @@
    "allDay": false,
    "start": "2026-12-18T14:00:00-07:00",
    "end": "2026-12-18T15:00:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000175557002calendarC",
+   "title": "James Burton Baptism",
+   "calendar": "Stake Activities",
+   "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
+   "allDay": false,
+   "start": "2026-12-19T09:00:00-07:00",
+   "end": "2026-12-19T10:00:00-07:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000148313627calendarC",
@@ -337,7 +349,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-01-09T06:00:00-07:00",
-   "end": "2027-01-09T14:00:00-07:00"
+   "end": "2027-01-09T14:00:00-07:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000166567708calendarC",
@@ -669,7 +682,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-02-13T06:00:00-07:00",
-   "end": "2027-02-13T14:00:00-07:00"
+   "end": "2027-02-13T14:00:00-07:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079756calendarC",
@@ -853,7 +867,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-03-13T06:00:00-07:00",
-   "end": "2027-03-13T14:00:00-07:00"
+   "end": "2027-03-13T14:00:00-07:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000177614277calendarC",
@@ -992,7 +1007,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-04-10T06:00:00-06:00",
-   "end": "2027-04-10T14:00:00-06:00"
+   "end": "2027-04-10T14:00:00-06:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079760calendarC",
@@ -1077,7 +1093,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-05-08T06:00:00-06:00",
-   "end": "2027-05-08T14:00:00-06:00"
+   "end": "2027-05-08T14:00:00-06:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079762calendarC",
@@ -1151,7 +1168,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-06-12T06:00:00-06:00",
-   "end": "2027-06-12T14:00:00-06:00"
+   "end": "2027-06-12T14:00:00-06:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079765calendarC",
@@ -1188,7 +1206,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-07-10T06:00:00-06:00",
-   "end": "2027-07-10T14:00:00-06:00"
+   "end": "2027-07-10T14:00:00-06:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179566866calendarC",
@@ -1242,7 +1261,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-08-14T06:00:00-06:00",
-   "end": "2027-08-14T14:00:00-06:00"
+   "end": "2027-08-14T14:00:00-06:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079768calendarC",
@@ -1287,7 +1307,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-09-11T06:00:00-06:00",
-   "end": "2027-09-11T14:00:00-06:00"
+   "end": "2027-09-11T14:00:00-06:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079770calendarC",
@@ -1341,7 +1362,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-10-09T06:00:00-06:00",
-   "end": "2027-10-09T14:00:00-06:00"
+   "end": "2027-10-09T14:00:00-06:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079772calendarC",
@@ -1386,7 +1408,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-11-13T06:00:00-07:00",
-   "end": "2027-11-13T14:00:00-07:00"
+   "end": "2027-11-13T14:00:00-07:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000179079775calendarC",
@@ -1413,7 +1436,8 @@
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2027-12-11T06:00:00-07:00",
-   "end": "2027-12-11T14:00:00-07:00"
+   "end": "2027-12-11T14:00:00-07:00",
+   "kind": "baptism"
   }
  ]
 }
