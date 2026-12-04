@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T17:57:12-07:00",
+ "generated": "2026-12-03T18:02:45-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -67,15 +67,6 @@
    "end": "2026-12-06T16:45:00-07:00"
   },
   {
-   "id": "0000000000000000000000177347327calendarC",
-   "title": "Temple and Priesthood Preparation Meeting",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-06T16:00:00-07:00",
-   "end": "2026-12-06T17:00:00-07:00"
-  },
-  {
    "id": "0000000000000000000000179079752calendarC",
    "title": "6th Ward Boys Valiant 9-10 Activity Days",
    "calendar": "Primary",
@@ -83,15 +74,6 @@
    "allDay": false,
    "start": "2026-12-08T18:00:00-07:00",
    "end": "2026-12-08T19:00:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458067calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-09T10:00:00-07:00",
-   "end": "2026-12-09T11:30:00-07:00"
   },
   {
    "id": "0000000000000000000000180714466calendarC",
@@ -160,15 +142,6 @@
    "end": "2026-12-13T16:45:00-07:00"
   },
   {
-   "id": "0000000000000000000000179458068calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-16T10:00:00-07:00",
-   "end": "2026-12-16T11:30:00-07:00"
-  },
-  {
    "id": "0000000000000000000000181074116calendarC",
    "title": "Valiant 9-10 Girls Activity: Singing at a Care Center",
    "calendar": "Primary",
@@ -216,15 +189,6 @@
    "end": "2026-12-18T15:00:00-07:00"
   },
   {
-   "id": "0000000000000000000000178516977calendarC",
-   "title": "Baptism of child from out of town",
-   "calendar": "Stake Activities",
-   "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
-   "allDay": false,
-   "start": "2026-12-19T10:30:00-07:00",
-   "end": "2026-12-19T12:00:00-07:00"
-  },
-  {
    "id": "0000000000000000000000148313627calendarC",
    "title": "One-Hour Sacrament Meetings",
    "calendar": "Churchwide",
@@ -232,15 +196,6 @@
    "allDay": true,
    "start": "2026-12-20T00:00:00-07:00",
    "end": "2026-12-21T00:00:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458069calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-23T10:00:00-07:00",
-   "end": "2026-12-23T11:30:00-07:00"
   },
   {
    "id": "0000000000000000000000177408777calendarC",
@@ -260,15 +215,6 @@
    "allDay": false,
    "start": "2026-12-27T15:45:00-07:00",
    "end": "2026-12-27T16:45:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458070calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-30T10:00:00-07:00",
-   "end": "2026-12-30T11:30:00-07:00"
   },
   {
    "id": "ym20261230syracusetemplebaptisms",
@@ -326,15 +272,6 @@
    "allDay": false,
    "start": "2027-01-05T18:00:00-07:00",
    "end": "2027-01-05T19:00:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458071calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-01-06T10:00:00-07:00",
-   "end": "2027-01-06T11:30:00-07:00"
   },
   {
    "id": "ym20270106combinedyoungmenglowinthedarkv",
@@ -412,15 +349,6 @@
    "end": "2027-01-10T16:45:00-07:00"
   },
   {
-   "id": "0000000000000000000000179458072calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-01-13T10:00:00-07:00",
-   "end": "2027-01-13T11:30:00-07:00"
-  },
-  {
    "id": "ym20270113deaconplanningsession",
    "title": "Deacons: Deacon Planning Session",
    "calendar": "Young Men",
@@ -493,15 +421,6 @@
    "allDay": false,
    "start": "2027-01-19T18:00:00-07:00",
    "end": "2027-01-19T19:00:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458073calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-01-20T10:00:00-07:00",
-   "end": "2027-01-20T11:30:00-07:00"
   },
   {
    "id": "ym20270120combinedyoungmenandyoungwomen",
@@ -588,15 +507,6 @@
    "end": "2027-01-24T22:00:00-07:00"
   },
   {
-   "id": "0000000000000000000000179458074calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-01-27T10:00:00-07:00",
-   "end": "2027-01-27T11:30:00-07:00"
-  },
-  {
    "id": "0000000000000000000000177613155calendarC",
    "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
@@ -659,15 +569,6 @@
    "allDay": false,
    "start": "2027-02-03T00:01:00-07:00",
    "end": "2027-02-03T23:59:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458075calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-02-03T10:00:00-07:00",
-   "end": "2027-02-03T11:30:00-07:00"
   },
   {
    "id": "ym20270203combinedyoungmenpizzamaking",
@@ -744,15 +645,6 @@
    "end": "2027-02-09T23:59:00-07:00"
   },
   {
-   "id": "0000000000000000000000179458076calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-02-10T10:00:00-07:00",
-   "end": "2027-02-10T11:30:00-07:00"
-  },
-  {
    "id": "0000000000000000000000177613157calendarC",
    "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
@@ -787,15 +679,6 @@
    "allDay": false,
    "start": "2027-02-16T18:00:00-07:00",
    "end": "2027-02-16T19:00:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458077calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-02-17T10:00:00-07:00",
-   "end": "2027-02-17T11:30:00-07:00"
   },
   {
    "id": "ym20270217combinedyoungmenandyoungwomenf",
@@ -836,15 +719,6 @@
    "end": "2027-02-18T21:30:00-07:00"
   },
   {
-   "id": "0000000000000000000000179458078calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-02-24T10:00:00-07:00",
-   "end": "2027-02-24T11:30:00-07:00"
-  },
-  {
    "id": "0000000000000000000000177613159calendarC",
    "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
@@ -870,15 +744,6 @@
    "allDay": false,
    "start": "2027-03-02T18:00:00-07:00",
    "end": "2027-03-02T19:00:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000179458079calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-03-03T10:00:00-07:00",
-   "end": "2027-03-03T11:30:00-07:00"
   },
   {
    "id": "ym20270303careernight",
@@ -964,15 +829,6 @@
    "end": "2027-03-06T14:30:00-07:00"
   },
   {
-   "id": "0000000000000000000000179458080calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-03-10T10:00:00-07:00",
-   "end": "2027-03-10T11:30:00-07:00"
-  },
-  {
    "id": "0000000000000000000000177613161calendarC",
    "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
@@ -1018,15 +874,6 @@
    "end": "2027-03-16T19:00:00-06:00"
   },
   {
-   "id": "0000000000000000000000179458081calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-03-17T10:00:00-06:00",
-   "end": "2027-03-17T11:30:00-06:00"
-  },
-  {
    "id": "ym20270317combinedyoungmenandyoungwomenc",
    "title": "Combined Young Men and Young Women: Career Night",
    "calendar": "Young Men",
@@ -1065,15 +912,6 @@
    "end": "2027-03-29T00:00:00-06:00"
   },
   {
-   "id": "0000000000000000000000179458082calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-03-24T10:00:00-06:00",
-   "end": "2027-03-24T11:30:00-06:00"
-  },
-  {
    "id": "0000000000000000000000178007331calendarC",
    "title": "Stake Men's Basketball",
    "calendar": "Stake Activities",
@@ -1090,15 +928,6 @@
    "allDay": false,
    "start": "2027-03-30T18:00:00-06:00",
    "end": "2027-03-30T19:00:00-06:00"
-  },
-  {
-   "id": "0000000000000000000000179458083calendarC",
-   "title": "Relief society pickleball",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2027-03-31T10:00:00-06:00",
-   "end": "2027-03-31T11:30:00-06:00"
   },
   {
    "id": "ym20270331slipnslidekickball",
