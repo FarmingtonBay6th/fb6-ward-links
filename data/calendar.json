@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T17:55:15-07:00",
+ "generated": "2026-12-03T17:57:12-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -65,6 +65,15 @@
    "allDay": false,
    "start": "2026-12-06T15:45:00-07:00",
    "end": "2026-12-06T16:45:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000177347327calendarC",
+   "title": "Temple and Priesthood Preparation Meeting",
+   "calendar": "Stake Activities",
+   "location": "",
+   "allDay": false,
+   "start": "2026-12-06T16:00:00-07:00",
+   "end": "2026-12-06T17:00:00-07:00"
   },
   {
    "id": "0000000000000000000000179079752calendarC",
