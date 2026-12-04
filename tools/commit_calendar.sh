@@ -41,7 +41,7 @@ fast_forward_main() {
 commit_if_changed() {
   git add -- data/calendar.json calendar/ward.ics calendar/feeds || return 2
   # Ignore a timestamp-only refresh ("generated" in calendar.json, DTSTAMP in the ICS)
-  # so an unchanged feed does not commit every 8 hours.
+  # so an unchanged feed does not commit twice a day.
   if git diff --cached --quiet -I '"generated"' -I '^DTSTAMP'; then
     return 1
   fi

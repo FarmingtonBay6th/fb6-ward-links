@@ -1,9 +1,13 @@
-# DRAFT – builds the Bay 6 Calendar from the official Church sync feed every 8 hours.
+# Builds the Bay 6 Calendar from the official Church sync feed twice a day.
 # Needs repo secret CHURCH_ICS_URL (Settings → Secrets and variables → Actions). Never echo it.
 name: Sync Bay 6 Calendar
 on:
   schedule:
-    - cron: "23 */8 * * *"   # every 8 hours (UTC); off the top of the hour, when GitHub drops the most scheduled runs
+    # 6:23 AM and 6:23 PM Mountain Standard Time (UTC−7). Cron is UTC and does not
+    # follow daylight saving, so during MDT these run at 7:23 AM and 7:23 PM Mountain.
+    # Minute 23 stays off the top of the hour, when GitHub drops the most scheduled runs.
+    - cron: "23 13 * * *"
+    - cron: "23 1 * * *"
   workflow_dispatch:
 permissions:
   contents: write

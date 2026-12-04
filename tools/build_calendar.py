@@ -84,7 +84,7 @@ def write_ics(evs, name):
     stamp = datetime.now(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ")
     ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Bay 6 Hub//Ward Calendar//EN", "CALSCALE:GREGORIAN",
            "METHOD:PUBLISH", "X-WR-CALNAME:" + esc(name), "NAME:" + esc(name), "X-WR-TIMEZONE:America/Denver",
-           "REFRESH-INTERVAL;VALUE=DURATION:PT8H", "X-PUBLISHED-TTL:PT8H"]
+           "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
     for x in evs:
         s, f = datetime.fromisoformat(x["start"]), datetime.fromisoformat(x["end"])
         if x["allDay"]:

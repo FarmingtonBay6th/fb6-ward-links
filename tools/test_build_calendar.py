@@ -36,6 +36,8 @@ class PrimaryFeed(unittest.TestCase):
                                ("Stake Activities", "Mission Prep")])
         self.assertIn("Temple & Priesthood Preparation Meeting", primary.replace("\\", ""))
         self.assertNotIn("Fireside", primary)
+        self.assertIn("REFRESH-INTERVAL;VALUE=DURATION:PT12H", primary)
+        self.assertIn("X-PUBLISHED-TTL:PT12H", primary)
 
 if __name__ == "__main__":
     unittest.main()

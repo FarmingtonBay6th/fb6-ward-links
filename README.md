@@ -23,6 +23,10 @@ Kid-safe chat that replaces the YW GroupMe. Channels: **Main**, **Gatherers**, *
 
 Full setup, go-live (Firebase / Supabase placeholders), and presidency moderation steps: [`orgs/young-women/chat/README.md`](orgs/young-women/chat/README.md).
 
+## Bay 6 Calendar
+
+The no-login [Bay 6 Calendar](calendar/) is a public mirror of the official Church ward calendar. A GitHub Action (`calendar.yml`) copies public events twice a day (about 6:23 AM and 6:23 PM Mountain Standard Time) from Elders Quorum, Farmington 6th Ward Activities, Farmington 6th Ward Meetings, Farmington 6th Ward, Primary, Relief Society, Young Men, Young Women, plus Stake Activities and Churchwide Events. Stake Meetings stay off. Private items like interviews are never copied. Each group has its own subscribable feed.
+
 ## Young Men Activity Calendar
 
 The Young Men page reads [`data/ym-activities.json`](data/ym-activities.json). It lists upcoming activities from today forward, grouped by week, with an All / Deacons / Teachers / Priests filter. Combined nights are stored once. The same file is part of the Young Men unread-dot hash, and `tools/build_calendar.py` copies upcoming rows onto the Bay 6 Calendar (Young Men) so This Week stays in step.
