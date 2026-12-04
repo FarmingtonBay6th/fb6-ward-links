@@ -44,6 +44,8 @@ jobs:
         run: node --test tools/inspiration.test.js
       - name: Calendar sync push
         run: bash tools/test_commit_calendar.sh
+      - name: Calendar event filters
+        run: python3 tools/test_build_calendar.py
 
   manifest:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'

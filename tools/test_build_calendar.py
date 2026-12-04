@@ -1,45 +1,82 @@
 #!/usr/bin/env python3
-"""Primary events from the Church feed: keep ours, drop other wards' Temple and Priesthood Prep copies. Run: python3 tools/test_build_calendar.py"""
+"""Keep 6th Ward and stake-wide events; drop other wards' bookings. Run: python3 tools/test_build_calendar.py"""
 import json, shutil, subprocess, sys, tempfile, unittest
 from datetime import datetime, timedelta
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent / "build_calendar.py"
+UNIT = " - Farmington Bay 6th Ward - Primary"
+STAKE = " - Farmington Utah Farmington Bay Stake - Farmington Utah Farmington Bay Stake Activities"
 
-def vevent(uid, title, start, loc="Eagle Shore Meetinghouse\\, 549 S 1525 W"):
-    s = start.strftime("%Y%m%dT%H%M%S"); e = (start + timedelta(hours=1)).strftime("%Y%m%dT%H%M%S")
-    return f"BEGIN:VEVENT\nUID:{uid}\nSUMMARY:{title}\nLOCATION:{loc}\nDTSTART;TZID=America/Denver:{s}\nDTEND;TZID=America/Denver:{e}\nEND:VEVENT\n"
+def vevent(uid, title, start, loc="Eagle Shore Meetinghouse\\, 549 S 1525 W", desc=""):
+    s = start.strftime("%Y%m%dT%H%M%S")
+    e = (start + timedelta(hours=1)).strftime("%Y%m%dT%H%M%S")
+    lines = ["BEGIN:VEVENT", f"UID:{uid}", f"SUMMARY:{title}", f"LOCATION:{loc}",
+             f"DTSTART;TZID=America/Denver:{s}", f"DTEND;TZID=America/Denver:{e}"]
+    if desc:
+        lines.append("DESCRIPTION:" + desc.replace("\n", "\\n"))
+    lines.append("END:VEVENT")
+    return "\n".join(lines) + "\n"
 
-class PrimaryFeed(unittest.TestCase):
+class WardAndStakeFilter(unittest.TestCase):
     def build(self, events):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "tools").mkdir(); shutil.copy(SRC, Path(tmp) / "tools" / "build_calendar.py")
-            feed = Path(tmp) / "feed.ics"; feed.write_text("BEGIN:VCALENDAR\n" + "".join(events) + "END:VCALENDAR\n")
-            subprocess.run([sys.executable, str(Path(tmp) / "tools" / "build_calendar.py"), str(feed)], check=True, capture_output=True)
+            feed = Path(tmp) / "feed.ics"
+            feed.write_text("BEGIN:VCALENDAR\n" + "".join(events) + "END:VCALENDAR\n")
+            subprocess.run([sys.executable, str(Path(tmp) / "tools" / "build_calendar.py"), str(feed)],
+                           check=True, capture_output=True)
             data = json.loads((Path(tmp) / "data" / "calendar.json").read_text())
             primary = (Path(tmp) / "calendar" / "feeds" / "primary.ics").read_text()
             return data["events"], primary
 
-    def test_ward_primary_kept_other_ward_prep_dropped(self):
+    def test_keeps_ours_and_stake_wide_drops_other_units(self):
         d = datetime.now() + timedelta(days=10)
-        unit, stake = " - Farmington Bay 6th Ward - Primary", " - Farmington Utah Farmington Bay Stake - Farmington Utah Farmington Bay Stake Activities"
         events, primary = self.build([
-            vevent("a1", "Temple & Priesthood Preparation Meeting (6th Ward)" + unit, d),
-            vevent("a2", "Valiant 9-10 Girls Activity" + unit, d + timedelta(days=1)),
-            vevent("s1", "Temple and Priesthood Prep meeting" + stake, d),
-            vevent("s2", "Temple and Priesthood Preparation Meeting" + stake, d + timedelta(days=2)),
-            vevent("s3", "5th Ward Temple and Priesthood Preparation Fireside" + stake, d + timedelta(days=3)),
-            vevent("s4", "Mission Prep" + stake, d + timedelta(days=4)),
+            vevent("ours", "Temple & Priesthood Preparation Meeting (6th Ward)" + UNIT, d,
+                   desc="All Valiant 10 children and their parents are invited."),
+            vevent("activity", "Valiant 9-10 Girls Activity" + UNIT, d + timedelta(days=1)),
+            # Other ward named only in the notes, Greens Building — not ours, not stake-wide.
+            vevent("dec6", "Temple and Priesthood Preparation Meeting" + STAKE, d + timedelta(days=2),
+                   loc="79 South 1525 West", desc="Primary President, Greens Building, 3:30-5:30 p.m."),
+            # Spring Creek Ward named in the description on the same day as ours.
+            vevent("dec13copy", "Temple and Priesthood Prep meeting" + STAKE, d,
+                   loc="79 South 1525 West", desc="Spring Creek Ward, Greens Building Primary Room"),
+            vevent("fifth", "5th Ward Temple and Priesthood Preparation Fireside" + STAKE, d + timedelta(days=3),
+                   loc="14 Bonanza Road"),
+            # Stake-wide event whose contact happens to list another ward.
+            vevent("hoops", "Stake Men's Basketball" + STAKE, d + timedelta(days=4),
+                   desc="8th Ward, Stake Men's Athletic Director, Stake Center Gym"),
+            # Unit booking that only names the ward in the notes.
+            vevent("pickle", "Relief society pickleball" + STAKE, d + timedelta(days=5),
+                   loc="14 Bonanza Road", desc="2nd Ward YW advisor, Ranches Building"),
+            vevent("party", "Ward Christmas Party" + STAKE, d + timedelta(days=6),
+                   loc="14 Bonanza Road", desc="1st Ward RS Pres. Ranches Entire Building"),
+            vevent("mission", "Mission Prep" + STAKE, d + timedelta(days=7),
+                   desc="Sophomores, Juniors and Seniors are all invited to attend"),
+            vevent("ours-party", "6th Ward Christmas Party" + STAKE, d + timedelta(days=8)),
         ])
         got = sorted((e["calendar"], e["title"]) for e in events)
-        # Same-day stake "Prep meeting" is another ward's copy; the later untagged
-        # "Preparation Meeting" is stake-wide and is kept. The 5th Ward fireside is dropped.
-        self.assertEqual(got, [("Primary", "Temple & Priesthood Preparation Meeting"), ("Primary", "Valiant 9-10 Girls Activity"),
-                               ("Stake Activities", "Mission Prep"), ("Stake Activities", "Temple and Priesthood Preparation Meeting")])
+        self.assertEqual(got, [
+            ("Primary", "Temple & Priesthood Preparation Meeting"),
+            ("Primary", "Valiant 9-10 Girls Activity"),
+            ("Stake Activities", "6th Ward Christmas Party"),
+            ("Stake Activities", "Mission Prep"),
+            ("Stake Activities", "Stake Men's Basketball"),
+        ])
         self.assertIn("Temple & Priesthood Preparation Meeting", primary.replace("\\", ""))
         self.assertNotIn("Fireside", primary)
         self.assertIn("REFRESH-INTERVAL;VALUE=DURATION:PT12H", primary)
         self.assertIn("X-PUBLISHED-TTL:PT12H", primary)
+
+    def test_stake_wide_prep_wording_is_kept(self):
+        d = datetime.now() + timedelta(days=12)
+        events, _ = self.build([
+            vevent("sw", "Temple and Priesthood Preparation Meeting" + STAKE, d,
+                   desc="Stake-wide meeting for all wards in the Farmington Bay Stake"),
+        ])
+        self.assertEqual([(e["calendar"], e["title"]) for e in events],
+                         [("Stake Activities", "Temple and Priesthood Preparation Meeting")])
 
 if __name__ == "__main__":
     unittest.main()

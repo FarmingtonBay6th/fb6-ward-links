@@ -27,11 +27,12 @@ ALLOWED |= {"stake activities", "churchwide"}
 HARD_EXCLUDE = {"stake meetings", "bishop interviews (private)"}  # never publish, even if allowed elsewhere
 # Adam-approved exact titles that bypass the title/description filters (titles only; descriptions never published).
 ALLOW_TITLES = {"Ward Temple Night", "Temple and Family History Leadership Instruction"}
-# Stake building calendar also holds other wards' bookings; they aren't Bay 6 events.
+# Other units in the stake. Match title, location, and description (a booking often names the ward only in the notes).
 OTHER_WARD = re.compile(r"\b(?:1st|2nd|3rd|4th|5th|7th|8th|9th|1\dth)\s+ward\b|spring creek ward", re.I)
-# Temple and Priesthood Preparation meetings: keep a stake-wide posting, but drop a Stake Activities
-# copy on the same day as our ward's own (posted on the Primary or ward calendars). Named other-ward
-# meetings are still dropped by OTHER_WARD.
+OUR_WARD = re.compile(r"\b6th\s+ward\b|farmington bay 6th", re.I)
+STAKE_WIDE = re.compile(r"\bstake[- ]wide\b|\ball wards\b|\bevery ward\b|\bour stake\b", re.I)
+STAKE_TITLE = re.compile(r"\bstake\b", re.I)
+# Temple and Priesthood Preparation meetings on the stake building calendar are usually one ward's booking.
 STAKE_PREP = re.compile(r"temple\s*(?:and|&)\s*priesthood\s*prep", re.I)
 OUR_CALS = {"Primary", "Farmington 6th Ward", "Farmington 6th Ward Activities", "Farmington 6th Ward Meetings"}
 # Leaders often tag ward calendar titles "(6th Ward)"; the ward calendar doesn't need the tag.
@@ -186,6 +187,33 @@ def merge_ym_sheet(events, today):
 
 
 
+
+def event_text(title, loc, desc):
+    return " ".join(p for p in (title or "", loc or "", desc or "") if p)
+
+def other_unit_event(cal, title, loc, desc):
+    """True if the event is for another ward, not the 6th and not a stake-wide event that includes us.
+
+    A contact line may name another ward (for example the stake athletic director). A title that
+    already says Stake still includes us. An untagged Temple and Priesthood Prep meeting on the
+    stake calendar is a unit booking unless the text says it is ours or stake-wide.
+    """
+    text = event_text(title, loc, desc)
+    if OUR_WARD.search(text):
+        return False
+    if OTHER_WARD.search(title):
+        return True
+    if cal == "Stake Activities" and STAKE_TITLE.search(title):
+        return False
+    if STAKE_WIDE.search(text):
+        return False
+    if OTHER_WARD.search(text):
+        return True
+    if cal == "Stake Activities" and STAKE_PREP.search(title):
+        return True
+    return False
+
+
 def drop_other_ward_prep_copies(evs):
     """Drop Stake Activities Temple and Priesthood Prep meetings that fall on the same day as ours."""
     our_days = {x["start"][:10] for x in evs if x["calendar"] in OUR_CALS and STAKE_PREP.search(x["title"])}
@@ -215,14 +243,15 @@ def main():
         title = FIX_TITLES.get(re.sub(r"\s{2,}", " ", title).strip(), title)
         if cal.lower() in HARD_EXCLUDE:
             dropped.append(f"(hard-excluded) [{cal}]"); continue
-        if cal == "Stake Activities" and OTHER_WARD.search(title):
-            dropped.append(f"{title} [{cal}] other ward"); continue
         title = OWN_TAG.sub("", title).strip() or title
-        loc = clean(e.get("LOCATION", ""))
+        loc_raw = clean(e.get("LOCATION", ""))
+        loc = loc_raw
         if CHURCH_ADDR.search(loc): loc = "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington"
         elif re.search(r"\d", loc): loc = ""  # possible home address -> drop
         e["LOCATION"] = loc
         desc = e.get("DESCRIPTION", "").replace("\\,", ",")
+        if other_unit_event(cal, title, loc_raw, desc):
+            dropped.append(f"{title} [{cal}] other ward"); continue
         home_addr = bool(STREET.search(CHURCH_ADDR.sub("", desc)))  # e.g. "at the Bishop's home...1266 W 475 S"
         if cal.lower() not in ALLOWED or (title not in ALLOW_TITLES and (BLOCK.search(title) or PERSONAL.search(title) or home_addr or e.get("CLASS", "").upper() in ("PRIVATE", "CONFIDENTIAL"))):
             dropped.append(f"{title} [{cal}]"); continue
