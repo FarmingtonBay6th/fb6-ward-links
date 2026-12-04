@@ -29,6 +29,11 @@ HARD_EXCLUDE = {"stake meetings", "bishop interviews (private)"}  # never publis
 ALLOW_TITLES = {"Ward Temple Night", "Temple and Family History Leadership Instruction"}
 # Stake building calendar also holds other wards' bookings; they aren't Bay 6 events.
 OTHER_WARD = re.compile(r"\b(?:1st|2nd|3rd|4th|5th|7th|8th|9th|1\dth)\s+ward\b|spring creek ward", re.I)
+# The Stake Activities calendar also carries other wards' Temple and Priesthood Preparation meetings and
+# firesides. Bay 6's own meeting is posted on the ward Primary calendar, so stake-calendar copies are not ours.
+STAKE_NOT_OURS = re.compile(r"temple\s*(?:and|&)\s*priesthood\s*prep", re.I)
+# Leaders often tag ward calendar titles "(6th Ward)"; the ward calendar doesn't need the tag.
+OWN_TAG = re.compile(r"\s*\(\s*6th\s+ward\s*\)\s*$", re.I)
 # Personal / family events that may sneak onto ward calendars, plus names that must never be published.
 PERSONAL = re.compile(r"birthday|bday|anniversary|baby shower|bridal|wedding|reception|funeral|\b\w+(?:'s|s'| family)\s+(?:party|home|house|bbq|open house)|\bfamily party|\b\w+\s+family\b|^[A-Z][a-z]+\s+[A-Z][a-z]+\s+baptism$|justin\s+huff|cody\s+sorenson", re.I)
 STREET = re.compile(r"\b\d{2,5}\s+(?:[NSEW]\.?|North|South|East|West)?\s*\d{0,5}\s*(?:[NSEW]\.?|North|South|East|West|St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Way|Cir|Circle|Ct|Court)\b", re.I)
@@ -195,8 +200,9 @@ def main():
         title = FIX_TITLES.get(re.sub(r"\s{2,}", " ", title).strip(), title)
         if cal.lower() in HARD_EXCLUDE:
             dropped.append(f"(hard-excluded) [{cal}]"); continue
-        if cal == "Stake Activities" and OTHER_WARD.search(title):
+        if cal == "Stake Activities" and (OTHER_WARD.search(title) or (STAKE_NOT_OURS.search(title) and not re.search(r"\b6th\b", title))):
             dropped.append(f"{title} [{cal}] other ward"); continue
+        title = OWN_TAG.sub("", title).strip() or title
         loc = clean(e.get("LOCATION", ""))
         if CHURCH_ADDR.search(loc): loc = "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington"
         elif re.search(r"\d", loc): loc = ""  # possible home address -> drop

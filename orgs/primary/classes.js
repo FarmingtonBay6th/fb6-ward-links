@@ -73,12 +73,42 @@
   main.addEventListener('click', function (e) { var a = e.target.closest('a[data-tab]'); if (a) { e.preventDefault(); show(a.dataset.tab, true); } });
   addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h) show(h, true); });
   drawTabs(); show('all');
-  fetch('../../data/primary-classes.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+  // Primary events from the Bay 6 Calendar (data/calendar.json, the ward's own "Primary" calendar) so leaders
+  // only post once. "Valiant 9-10 ..." / "Valiant 7-8 ..." events also land on those class tabs.
+  function denver(iso, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Denver' }, o)).format(new Date(iso)); }
+  function ymd(iso) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso)); }
+  function clock(iso) { return denver(iso, { hour: 'numeric', minute: '2-digit' }); }
+  function classIds(title) {
+    var m = /valiant\s*(\d+)\s*[-\u2013]\s*(\d+)/i.exec(title), ids = [];
+    if (m) for (var n = +m[1]; n <= +m[2] && n <= 10; n++) ids.push('valiant-' + n);
+    else if ((m = /valiant\s*(\d+)/i.exec(title))) ids.push('valiant-' + m[1]);
+    return ids;
+  }
+  function calActs(cal) {
+    var now = Date.now();
+    return ((cal && cal.events) || []).filter(function (e) { return e.calendar === 'Primary' && new Date(e.end) >= now; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : 1; })
+      .map(function (e) {
+        var span = e.allDay ? '' : clock(e.start) + (e.end > e.start ? ' \u2013 ' + clock(e.end) : '');
+        return { title: e.title, date: ymd(e.start), time: span, place: e.location, classes: classIds(e.title), fromCalendar: true };
+      });
+  }
+  function showCalendarActs(list) {
+    var empty = document.getElementById('empty'); if (!empty || !list.length) return;
+    var box = document.createElement('div'); box.id = 'cal-primary'; box.innerHTML = list.map(act).join('');
+    empty.parentNode.insertBefore(box, empty); empty.hidden = true;
+    var more = document.getElementById('more'); if (more) more.hidden = false;
+  }
+  var load = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.json(); }); };
+  Promise.all([load('../../data/primary-classes.json'), load('../../data/calendar.json').catch(function () { return null; })]).then(function (res) {
+    var j = res[0], cal = calActs(res[1]);
     var t = today();
     if (j.all) allExtras(j.all);
+    showCalendarActs(cal);
     (j.classes || []).forEach(function (c) {
       tabs.push({ id: c.id, name: c.name });
       panel(c, (j.activities || []).filter(function (a) { return a && a.title && (a.class === c.id || a.class === 'all') && (a.endDate || a.date) >= t; })
+        .concat(cal.filter(function (a) { return a.classes.indexOf(c.id) >= 0; }))
         .sort(function (x, y) { return x.date < y.date ? -1 : 1; }));
     });
     drawTabs();
