@@ -26,7 +26,15 @@ OTHER_SUFFIXES = [(re.compile(r"\s+[-–]\s+" + re.escape(STAKE) + r"\s+[-–]\s
 ALLOWED |= {"stake activities", "churchwide"}
 HARD_EXCLUDE = {"stake meetings", "bishop interviews (private)"}  # never publish, even if allowed elsewhere
 # Adam-approved exact titles that bypass the title/description filters (titles only; descriptions never published).
-ALLOW_TITLES = {"Ward Temple Night", "Temple and Family History Leadership Instruction"}
+ALLOW_TITLES = {"Ward Temple Night", "Temple and Family History Leadership Instruction",
+                "James Burton Baptism"}  # Adam-approved (Dec 19, 2026); the personal-baptism filter would otherwise drop it
+# Hub-only notes added to a specific event (title + start date). Shown under the title on the Hub and as the
+# ICS DESCRIPTION. Never copied to the Church calendar. Add a row here, run the tests, done.
+EVENT_NOTES = [
+    {"title": "Farmington Bay Stake Baptism Day", "date": "2026-12-12",
+     "note": "Maggie Loock and Kai Jenkins from our ward are being baptized."},
+]
+BAPTISM = re.compile(r"baptism", re.I)
 # Other units in the stake. Match title, location, and description (a booking often names the ward only in the notes).
 OTHER_WARD = re.compile(r"\b(?:1st|2nd|3rd|4th|5th|7th|8th|9th|1\dth)\s+ward\b|spring creek ward", re.I)
 OUR_WARD = re.compile(r"\b6th\s+ward\b|farmington bay 6th", re.I)
@@ -97,7 +105,7 @@ def write_ics(evs, name):
         else:
             times = ["DTSTART:" + utc(s), "DTEND:" + utc(max(f, s))]
         ics += ["BEGIN:VEVENT", f"UID:{x['id']}@bay6hub", "DTSTAMP:" + stamp, *times,
-                "SUMMARY:" + esc(x["title"])] + (["LOCATION:" + esc(x["location"])] if x["location"] else []) + ["END:VEVENT"]
+                "SUMMARY:" + esc(x["title"])] + (["LOCATION:" + esc(x["location"])] if x["location"] else []) + (["DESCRIPTION:" + esc(x["note"])] if x.get("note") else []) + ["END:VEVENT"]
     ics.append("END:VCALENDAR")
     return "\r\n".join(fold(l) for l in ics) + "\r\n"
 
@@ -214,6 +222,17 @@ def other_unit_event(cal, title, loc, desc):
     return False
 
 
+def annotate(evs):
+    """Add the Hub-only note and the baptism kind to matching events."""
+    for x in evs:
+        if BAPTISM.search(x["title"]) and not re.search(r"temple", x["title"], re.I):
+            x["kind"] = "baptism"
+        for n in EVENT_NOTES:
+            if x["title"] == n["title"] and x["start"][:10] == n["date"]:
+                x["note"] = n["note"]
+    return evs
+
+
 def drop_other_ward_prep_copies(evs):
     """Drop Stake Activities Temple and Priesthood Prep meetings that fall on the same day as ours."""
     our_days = {x["start"][:10] for x in evs if x["calendar"] in OUR_CALS and STAKE_PREP.search(x["title"])}
@@ -269,6 +288,7 @@ def main():
     else: past = []
     out, merged = dedupe(out)
     out.sort(key=lambda x: x["start"])
+    annotate(out)
     out, sheet_added = merge_ym_sheet(out, datetime.now(MT).date().isoformat())
     (ROOT / "data").mkdir(exist_ok=True); (ROOT / "calendar").mkdir(exist_ok=True)
     json.dump({"generated": datetime.now(MT).isoformat(timespec="seconds"), "timezone": "America/Denver",
@@ -291,6 +311,7 @@ def merge_saved():
     path = ROOT / "data" / "calendar.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     events, added = merge_ym_sheet(data.get("events") or [], datetime.now(MT).date().isoformat())
+    annotate(events)
     data["events"] = events
     path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     (ROOT / "calendar" / "feeds").mkdir(exist_ok=True)

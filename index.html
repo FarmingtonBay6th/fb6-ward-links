@@ -398,15 +398,31 @@
     if (!a || !a.title || !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) return;
     items.push({ title: a.title, start: a.date + "T" + timeKey(a.time), endDay: a.endDate || a.date, time: a.time || "", href: a.flyer ? "events/" + a.flyer : "events/" });
   }
+  // Baptisms from the Bay 6 Calendar (data/calendar.json, events tagged kind "baptism") show here for the next 30 days.
+  function denverClock(iso) { return new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", hour: "numeric", minute: "2-digit" }).format(new Date(iso)); }
+  function denverDay(iso) { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso)); }
+  function addBaptisms(items, cal) {
+    var t = today(), p = t.split("-"), lim = new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + 30)).toISOString().slice(0, 10);
+    ((cal && cal.events) || []).forEach(function (e) {
+      if (e.kind !== "baptism" || !e.start || !e.end) return;
+      var day = denverDay(e.start); if (day > lim) return;
+      items.push({ title: e.title, start: day + "T" + denverClock(e.start), startDay: day, endDay: denverDay(e.end), baptism: true,
+        time: e.allDay ? "" : denverClock(e.start) + (e.end > e.start ? " \u2013 " + denverClock(e.end) : ""), note: e.note || "", href: "calendar/" });
+    });
+  }
   function show(items) {
     var t = today();
     var rows = items.filter(function (it) { return it.endDay >= t && (dayOf(it.start) >= t || it.keep); });
     rows.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
-    rows = rows.slice(0, 4);
+    var bap = rows.filter(function (it) { return it.baptism; });
+    var rest = rows.filter(function (it) { return !it.baptism; }).slice(0, Math.max(2, 4 - bap.length));
+    rows = rest.concat(bap);
+    rows.sort(function (a, b) { var x = a.baptism ? a.startDay : dayOf(a.start), y = b.baptism ? b.startDay : dayOf(b.start); return x < y ? -1 : x > y ? 1 : 0; });
     if (!rows.length) { list.innerHTML = '<p class="cu-empty">Nothing coming up right now.</p>'; return; }
     list.innerHTML = rows.map(function (it) {
       var name = it.title + (it.time ? " · " + it.time : "");
-      return '<a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(nice(dayOf(it.start))) + '</span> <span class="cu-name">' + esc(name) + '</span></a>';
+      return '<a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(nice(it.baptism ? it.startDay : dayOf(it.start))) + '</span> <span class="cu-name">' + esc(name) + '</span>' +
+        (it.note ? '<span class="cu-note" style="display:block;font-size:13px;opacity:.8;margin-top:2px">' + esc(it.note) + '</span>' : '') + '</a>';
     }).join("");
   }
   function addChallenge(items, data) {
@@ -426,12 +442,14 @@
   Promise.all([
     fetch("events/events.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { events: [] }; }),
     fetch("data/approved-announcements.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { announcements: [] }; }),
-    fetch("data/fh-challenges.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { challenges: [] }; })
+    fetch("data/fh-challenges.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { challenges: [] }; }),
+    fetch("data/calendar.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
   ]).then(function (both) {
     var items = [];
     (both[0].events || []).forEach(function (e) { addFlyer(items, e); });
     (both[1].announcements || []).forEach(function (a) { addNote(items, a); });
     addChallenge(items, both[2]);
+    addBaptisms(items, both[3]);
     show(items);
   }).catch(function () { list.innerHTML = '<p class="cu-empty">Open Upcoming Events for the full list.</p>'; });
 })();

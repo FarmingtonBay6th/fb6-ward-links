@@ -19,12 +19,12 @@ def vevent(uid, title, start, loc="Eagle Shore Meetinghouse\\, 549 S 1525 W", de
     return "\n".join(lines) + "\n"
 
 class WardAndStakeFilter(unittest.TestCase):
-    def build(self, events):
+    def build(self, events, *flags):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "tools").mkdir(); shutil.copy(SRC, Path(tmp) / "tools" / "build_calendar.py")
             feed = Path(tmp) / "feed.ics"
             feed.write_text("BEGIN:VCALENDAR\n" + "".join(events) + "END:VCALENDAR\n")
-            subprocess.run([sys.executable, str(Path(tmp) / "tools" / "build_calendar.py"), str(feed)],
+            subprocess.run([sys.executable, str(Path(tmp) / "tools" / "build_calendar.py"), str(feed), *flags],
                            check=True, capture_output=True)
             data = json.loads((Path(tmp) / "data" / "calendar.json").read_text())
             primary = (Path(tmp) / "calendar" / "feeds" / "primary.ics").read_text()
@@ -77,6 +77,33 @@ class WardAndStakeFilter(unittest.TestCase):
         ])
         self.assertEqual([(e["calendar"], e["title"]) for e in events],
                          [("Stake Activities", "Temple and Priesthood Preparation Meeting")])
+
+class Baptisms(unittest.TestCase):
+    build = WardAndStakeFilter.build
+
+    def test_baptism_rules_and_stake_day_note(self):
+        d = datetime(2026, 12, 12, 6, 0)
+        events, primary = self.build([
+            vevent("day", "Farmington Bay Stake Baptism Day" + STAKE, d, desc="Day set aside for children 8 years of age."),
+            vevent("day2", "Farmington Bay Stake Baptism Day" + STAKE, datetime(2027, 1, 9, 6, 0)),
+            vevent("james", "James Burton Baptism" + STAKE, datetime(2026, 12, 19, 9, 0),
+                   desc="Jasmine Burton 6th Ward, Primary 1st Counselor, Stake Center, Baptism font"),
+            vevent("away", "Baptism of child from out of town" + STAKE, datetime(2026, 12, 19, 10, 30),
+                   desc="Jerald Taylor, Bishop 7th Ward, Stake Center, Baptismal font room"),
+            vevent("other", "Jane Doe Baptism" + STAKE, datetime(2026, 12, 20, 10, 0), desc="Stake Center"),
+        ], "--preview")
+        by = {(e["title"], e["start"][:10]): e for e in events}
+        self.assertNotIn(("Baptism of child from out of town", "2026-12-19"), by)
+        self.assertNotIn(("Jane Doe Baptism", "2026-12-20"), by)
+        james = by[("James Burton Baptism", "2026-12-19")]
+        self.assertEqual(james["kind"], "baptism")
+        self.assertEqual(james["location"], "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington")
+        day = by[("Farmington Bay Stake Baptism Day", "2026-12-12")]
+        self.assertEqual(day["kind"], "baptism")
+        self.assertEqual(day["note"], "Maggie Loock and Kai Jenkins from our ward are being baptized.")
+        self.assertNotIn("note", by[("Farmington Bay Stake Baptism Day", "2027-01-09")])
+        self.assertNotIn("Williams", json.dumps(events))
+
 
 if __name__ == "__main__":
     unittest.main()

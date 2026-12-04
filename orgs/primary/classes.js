@@ -84,9 +84,15 @@
     else if ((m = /valiant\s*(\d+)/i.exec(title))) ids.push('valiant-' + m[1]);
     return ids;
   }
+  // Rolling window: only the next two months from today (the Activity Days series runs through 2027).
+  function windowEnd() {
+    var p = today().split('-'), y = +p[0], m = +p[1] - 1 + 2, d = +p[2];
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(d, last))).toISOString().slice(0, 10);
+  }
   function calActs(cal) {
-    var now = Date.now();
-    return ((cal && cal.events) || []).filter(function (e) { return e.calendar === 'Primary' && new Date(e.end) >= now; })
+    var now = Date.now(), until = windowEnd();
+    return ((cal && cal.events) || []).filter(function (e) { return e.calendar === 'Primary' && new Date(e.end) >= now && ymd(e.start) <= until; })
       .sort(function (a, b) { return a.start < b.start ? -1 : 1; })
       .map(function (e) {
         var span = e.allDay ? '' : clock(e.start) + (e.end > e.start ? ' \u2013 ' + clock(e.end) : '');
@@ -98,6 +104,9 @@
     var box = document.createElement('div'); box.id = 'cal-primary'; box.innerHTML = list.map(act).join('');
     empty.parentNode.insertBefore(box, empty); empty.hidden = true;
     var more = document.getElementById('more'); if (more) more.hidden = false;
+    var cap = document.createElement('p'); cap.className = 'note'; cap.id = 'cal-primary-note';
+    cap.innerHTML = 'Showing the next two months. See the <a href="../../calendar/">Bay 6 Calendar</a> for everything after that.';
+    box.appendChild(cap);
   }
   var load = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.json(); }); };
   Promise.all([load('../../data/primary-classes.json'), load('../../data/calendar.json').catch(function () { return null; })]).then(function (res) {

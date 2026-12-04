@@ -17,7 +17,7 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "25c3e1c7072b262370f997e1b16a50d48e266e866946f4e3651f98b3ff72a4a8",
+      "hash": "9d5c5a1fe6f6bcff322f5627570af8d0d892d0517ddc4b9ff8f756efdbcd1c5e",
       "updated": "2026-12-04T01:02:45Z"
     },
     "events": {
@@ -71,7 +71,7 @@
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "55daaab661101ab43da1592235d4d387c679466ef4f0b00b5b7eba96a6a4f217",
+      "hash": "0f338fe1f392efd610b7cd775a158e52e745a721a8eec1e7fa0d2e76b871e133",
       "updated": "2026-12-04T00:02:17Z"
     },
     "temple-and-family-history": {
