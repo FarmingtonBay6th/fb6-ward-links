@@ -29,9 +29,11 @@ HARD_EXCLUDE = {"stake meetings", "bishop interviews (private)"}  # never publis
 ALLOW_TITLES = {"Ward Temple Night", "Temple and Family History Leadership Instruction"}
 # Stake building calendar also holds other wards' bookings; they aren't Bay 6 events.
 OTHER_WARD = re.compile(r"\b(?:1st|2nd|3rd|4th|5th|7th|8th|9th|1\dth)\s+ward\b|spring creek ward", re.I)
-# The Stake Activities calendar also carries other wards' Temple and Priesthood Preparation meetings and
-# firesides. Bay 6's own meeting is posted on the ward Primary calendar, so stake-calendar copies are not ours.
-STAKE_NOT_OURS = re.compile(r"temple\s*(?:and|&)\s*priesthood\s*prep", re.I)
+# Temple and Priesthood Preparation meetings: keep a stake-wide posting, but drop a Stake Activities
+# copy on the same day as our ward's own (posted on the Primary or ward calendars). Named other-ward
+# meetings are still dropped by OTHER_WARD.
+STAKE_PREP = re.compile(r"temple\s*(?:and|&)\s*priesthood\s*prep", re.I)
+OUR_CALS = {"Primary", "Farmington 6th Ward", "Farmington 6th Ward Activities", "Farmington 6th Ward Meetings"}
 # Leaders often tag ward calendar titles "(6th Ward)"; the ward calendar doesn't need the tag.
 OWN_TAG = re.compile(r"\s*\(\s*6th\s+ward\s*\)\s*$", re.I)
 # Personal / family events that may sneak onto ward calendars, plus names that must never be published.
@@ -183,6 +185,19 @@ def merge_ym_sheet(events, today):
     return merged, len(merged) - before
 
 
+
+def drop_other_ward_prep_copies(evs):
+    """Drop Stake Activities Temple and Priesthood Prep meetings that fall on the same day as ours."""
+    our_days = {x["start"][:10] for x in evs if x["calendar"] in OUR_CALS and STAKE_PREP.search(x["title"])}
+    kept, extra = [], []
+    for x in evs:
+        if x["calendar"] == "Stake Activities" and STAKE_PREP.search(x["title"]) and x["start"][:10] in our_days:
+            extra.append(f'{x["title"]} [{x["calendar"]}] other ward')
+        else:
+            kept.append(x)
+    return kept, extra
+
+
 def main():
     if len(sys.argv) < 2: sys.exit(__doc__)
     text = read(sys.argv[1]); lines = unfold(text)
@@ -200,7 +215,7 @@ def main():
         title = FIX_TITLES.get(re.sub(r"\s{2,}", " ", title).strip(), title)
         if cal.lower() in HARD_EXCLUDE:
             dropped.append(f"(hard-excluded) [{cal}]"); continue
-        if cal == "Stake Activities" and (OTHER_WARD.search(title) or (STAKE_NOT_OURS.search(title) and not re.search(r"\b6th\b", title))):
+        if cal == "Stake Activities" and OTHER_WARD.search(title):
             dropped.append(f"{title} [{cal}] other ward"); continue
         title = OWN_TAG.sub("", title).strip() or title
         loc = clean(e.get("LOCATION", ""))
@@ -216,6 +231,8 @@ def main():
         out.append({"id": re.sub(r"\W", "", e.get("UID", title))[:40], "title": title, "calendar": cal,
                     "location": e["LOCATION"], "allDay": allday,
                     "start": st.isoformat(), "end": en.isoformat(), **({"ywClass": ywc} if ywc else {})})
+    out, prep_dropped = drop_other_ward_prep_copies(out)
+    dropped.extend(prep_dropped)
     preview = "--preview" in sys.argv
     if not preview:  # upcoming only
         now = datetime.now(MT); past = [x for x in out if datetime.fromisoformat(x["end"]) < now]

@@ -32,8 +32,10 @@ class PrimaryFeed(unittest.TestCase):
             vevent("s4", "Mission Prep" + stake, d + timedelta(days=4)),
         ])
         got = sorted((e["calendar"], e["title"]) for e in events)
+        # Same-day stake "Prep meeting" is another ward's copy; the later untagged
+        # "Preparation Meeting" is stake-wide and is kept. The 5th Ward fireside is dropped.
         self.assertEqual(got, [("Primary", "Temple & Priesthood Preparation Meeting"), ("Primary", "Valiant 9-10 Girls Activity"),
-                               ("Stake Activities", "Mission Prep")])
+                               ("Stake Activities", "Mission Prep"), ("Stake Activities", "Temple and Priesthood Preparation Meeting")])
         self.assertIn("Temple & Priesthood Preparation Meeting", primary.replace("\\", ""))
         self.assertNotIn("Fireside", primary)
         self.assertIn("REFRESH-INTERVAL;VALUE=DURATION:PT12H", primary)
