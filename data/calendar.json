@@ -1,8 +1,17 @@
 {
- "generated": "2026-12-03T10:36:52-07:00",
+ "generated": "2026-12-03T17:02:17-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
+  {
+   "id": "0000000000000000000000181073041calendarC",
+   "title": "Valiant 9-10 Girls Christmas Party",
+   "calendar": "Primary",
+   "location": "",
+   "allDay": false,
+   "start": "2026-12-03T19:00:00-07:00",
+   "end": "2026-12-03T20:00:00-07:00"
+  },
   {
    "id": "0000000000000000000000154889427calendarC",
    "title": "Set Up for 6th Ward Christmas Party",
@@ -11,6 +20,15 @@
    "allDay": false,
    "start": "2026-12-04T07:00:00-07:00",
    "end": "2026-12-04T22:00:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000181074616calendarC",
+   "title": "Valiant 7-8 Girls Activity",
+   "calendar": "Primary",
+   "location": "",
+   "allDay": false,
+   "start": "2026-12-04T14:00:00-07:00",
+   "end": "2026-12-04T15:00:00-07:00"
   },
   {
    "id": "0000000000000000000000154888777calendarC",
@@ -47,15 +65,6 @@
    "allDay": false,
    "start": "2026-12-06T15:45:00-07:00",
    "end": "2026-12-06T16:45:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000177347327calendarC",
-   "title": "Temple and Priesthood Preparation Meeting",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-06T16:00:00-07:00",
-   "end": "2026-12-06T17:00:00-07:00"
   },
   {
    "id": "0000000000000000000000179079752calendarC",
@@ -125,21 +134,12 @@
   },
   {
    "id": "0000000000000000000000174312402calendarC",
-   "title": "Priesthood & Temple Preparation Meeting",
+   "title": "Temple & Priesthood Preparation Meeting",
    "calendar": "Primary",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
    "start": "2026-12-13T14:00:00-07:00",
    "end": "2026-12-13T15:00:00-07:00"
-  },
-  {
-   "id": "0000000000000000000000177753027calendarC",
-   "title": "Temple and Priesthood Prep meeting",
-   "calendar": "Stake Activities",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-13T15:00:00-07:00",
-   "end": "2026-12-13T16:30:00-07:00"
   },
   {
    "id": "0000000000000000000000166567705calendarC",
@@ -158,6 +158,15 @@
    "allDay": false,
    "start": "2026-12-16T10:00:00-07:00",
    "end": "2026-12-16T11:30:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000181074116calendarC",
+   "title": "Valiant 9-10 Girls Activity: Singing at a Care Center",
+   "calendar": "Primary",
+   "location": "",
+   "allDay": false,
+   "start": "2026-12-16T18:00:00-07:00",
+   "end": "2026-12-16T19:00:00-07:00"
   },
   {
    "id": "0000000000000000000000177543502calendarC",
@@ -187,6 +196,15 @@
    "allDay": false,
    "start": "2026-12-17T19:00:00-07:00",
    "end": "2026-12-17T21:00:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000181074941calendarC",
+   "title": "Valiant 7-8 Girls Activity",
+   "calendar": "Primary",
+   "location": "",
+   "allDay": false,
+   "start": "2026-12-18T14:00:00-07:00",
+   "end": "2026-12-18T15:00:00-07:00"
   },
   {
    "id": "0000000000000000000000178516977calendarC",
