@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-06",
+ "title": "He Delighteth in Mercy",
+ "subtitle": "Micah; Nahum; Habakkuk; Zephaniah · Church History · Hymns",
+ "rows": 15,
+ "cols": 15,
+ "grid": [
+  "###F#######H###",
+  "H##A#CHALDEANS#",
+  "U##I#######B###",
+  "M##T#R#S##NAHUM",
+  "BETHLEHEM##K##E",
+  "L#A##J#A#P#K##R",
+  "Y#R##O###L#U##C",
+  "#PRUNINGHOOKS#Y",
+  "##Y##C###W##I##",
+  "###EVERLASTING#",
+  "#M##I####H##G#F",
+  "HINDS##Z#A#VINE",
+  "#C##I##I#R##N#E",
+  "WAR#O#TOWER#G#T",
+  "#H##N##N#S#####"
+ ],
+ "across": [
+  {
+   "n": 4,
+   "row": 1,
+   "col": 5,
+   "answer": "CHALDEANS",
+   "clue": "“I raise up the ___, that bitter and hasty nation” (Hab. 1:6)"
+  },
+  {
+   "n": 7,
+   "row": 3,
+   "col": 10,
+   "answer": "NAHUM",
+   "clue": "“The Elkoshite,” whose vision was “the burden of Nineveh” (Nahum 1:1)"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 0,
+   "answer": "BETHLEHEM",
+   "clue": "“Out of thee shall he come forth unto me that is to be ruler in Israel” (Micah 5:2)"
+  },
+  {
+   "n": 12,
+   "row": 7,
+   "col": 1,
+   "answer": "PRUNINGHOOKS",
+   "clue": "…“and their spears into ___” (Micah 4:3)"
+  },
+  {
+   "n": 14,
+   "row": 9,
+   "col": 3,
+   "answer": "EVERLASTING",
+   "clue": "“His ways are ___” (Hab. 3:6)"
+  },
+  {
+   "n": 18,
+   "row": 11,
+   "col": 0,
+   "answer": "HINDS",
+   "clue": "“He will make my feet like ___’ feet” (Hab. 3:19)"
+  },
+  {
+   "n": 20,
+   "row": 11,
+   "col": 11,
+   "answer": "VINE",
+   "clue": "“They shall sit every man under his ___ and under his fig tree” (Micah 4:4)"
+  },
+  {
+   "n": 21,
+   "row": 13,
+   "col": 0,
+   "answer": "WAR",
+   "clue": "Subject of the Christmas Day 1832 revelation beginning in South Carolina (D&C 87:1)"
+  },
+  {
+   "n": 22,
+   "row": 13,
+   "col": 6,
+   "answer": "TOWER",
+   "clue": "“I will stand upon my watch, and set me upon the ___” (Hab. 2:1)"
+  }
+ ],
+ "down": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 3,
+   "answer": "FAITH",
+   "clue": "“The just shall live by his ___” (Hab. 2:4)"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 11,
+   "answer": "HABAKKUK",
+   "clue": "Prophet who asked, “O Lord, how long shall I cry, and thou wilt not hear!” (Hab. 1:2)"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 0,
+   "answer": "HUMBLY",
+   "clue": "“…and to walk ___ with thy God” (Micah 6:8)"
+  },
+  {
+   "n": 5,
+   "row": 3,
+   "col": 5,
+   "answer": "REJOICE",
+   "clue": "Though the fig tree shall not blossom, “yet I will ___ in the Lord” (Hab. 3:17–18)"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 7,
+   "answer": "SEA",
+   "clue": "“Thou wilt cast all their sins into the depths of the ___” (Micah 7:19)"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 14,
+   "answer": "MERCY",
+   "clue": "He retaineth not his anger for ever, “because he delighteth in ___” (Micah 7:18)"
+  },
+  {
+   "n": 10,
+   "row": 4,
+   "col": 2,
+   "answer": "TARRY",
+   "clue": "“Though it ___, wait for it; because it will surely come” (Hab. 2:3)"
+  },
+  {
+   "n": 11,
+   "row": 5,
+   "col": 9,
+   "answer": "PLOWSHARES",
+   "clue": "“They shall beat their swords into ___” (Micah 4:3)"
+  },
+  {
+   "n": 13,
+   "row": 7,
+   "col": 12,
+   "answer": "SINGING",
+   "clue": "“He will joy over thee with ___” (Zeph. 3:17)"
+  },
+  {
+   "n": 15,
+   "row": 9,
+   "col": 4,
+   "answer": "VISION",
+   "clue": "“Write the ___, and make it plain upon tables” (Hab. 2:2)"
+  },
+  {
+   "n": 16,
+   "row": 10,
+   "col": 1,
+   "answer": "MICAH",
+   "clue": "“The Morasthite,” who saw concerning Samaria and Jerusalem (Micah 1:1)"
+  },
+  {
+   "n": 17,
+   "row": 10,
+   "col": 14,
+   "answer": "FEET",
+   "clue": "“Behold upon the mountains the ___ of him that bringeth good tidings” (Nahum 1:15)"
+  },
+  {
+   "n": 19,
+   "row": 11,
+   "col": 7,
+   "answer": "ZION",
+   "clue": "“For the law shall go forth of ___” (Micah 4:2)"
+  }
+ ]
+}
