@@ -23,8 +23,8 @@
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "33b1025e6e8a756c434008b696847966831512cc7f44c16a3914b23e1bb1777f",
-      "updated": "2026-11-18T01:11:14Z"
+      "hash": "998001d1159f79e10b6777062a7f21d5b85b697908dcdf8f2bc014a8927d8107",
+      "updated": "2026-12-06T17:38:20Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -41,26 +41,26 @@
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "0ba5ecf9c7e20d1d1a6d31888714d8faff64be9a1fe4edec7b33a2473166979d",
-      "updated": "2026-11-30T20:36:10Z"
+      "hash": "e5b22c09d68296841a77417a852fe08cf74bf19e47e9aed3db5ecc0f12c4f7a9",
+      "updated": "2026-12-06T17:38:20Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
       "path": "orgs/elders-quorum/",
-      "hash": "8c6cad131963eca235b07639f4c767ca9223980bf0b2f0f3e8ca44d233445d18",
-      "updated": "2026-11-12T18:10:53Z"
+      "hash": "5f4cf0cbdb3732aa1c047068d83851835e4bed3e215172b6335a315ca886a584",
+      "updated": "2026-12-06T17:38:20Z"
     },
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "401328b9ca31a4ab19a7d83c605b568448d55c675e340f423f80ba27b9129bc8",
-      "updated": "2026-12-03T17:36:52Z"
+      "hash": "c212f129dc4a410e009bc26c93eecf33ec9b559bde57b580cb36a5168fe6f25e",
+      "updated": "2026-12-06T17:38:20Z"
     },
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "bd7d48190e82f5ba171c99757101068c8697c41dca20d0a3b14e73c05e77b763",
-      "updated": "2026-12-06T03:26:55Z"
+      "hash": "eb5a8876155fea435dd85cbad82598977247c98d8e410f5758ac8a15b27032fe",
+      "updated": "2026-12-06T17:38:20Z"
     },
     "sunday-school": {
       "title": "Sunday School",
@@ -71,8 +71,8 @@
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "786da69a6ad527f41e5c47cc4ba9f2c04c4ac4005349a1ce5474a3080077500d",
-      "updated": "2026-12-05T09:17:00Z"
+      "hash": "050ee1eb942668b3a9aab69e28b028dc2f28eb3a981a1ce31b3f46537397f041",
+      "updated": "2026-12-06T17:38:20Z"
     },
     "temple-and-family-history": {
       "title": "Temple And Family History",
@@ -83,8 +83,8 @@
     "ward-missionaries": {
       "title": "Missionaries in Our Area",
       "path": "orgs/missionaries-in-our-area/",
-      "hash": "8785418d94b8047c869447a071d92828ac99d05fc0f3362a1b5b4db6658d84d2",
-      "updated": "2026-11-12T18:10:53Z"
+      "hash": "84ce0bc02130b2f3ede26329e93eb617eeb93f122713885bf73f0dd83b8b95b3",
+      "updated": "2026-12-06T17:38:20Z"
     },
     "missionaries": {
       "title": "Our Missionaries Serving Worldwide",
