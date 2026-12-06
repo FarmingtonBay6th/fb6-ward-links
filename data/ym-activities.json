@@ -2,128 +2,7 @@
   "_readme": "Young Men activity calendar, shown on orgs/young-men/. Edit this file, then run: python3 tools/ym_activities.py --ics. To rebuild it from the leaders' sheet (tab YM Activities Calendar 2026), run: python3 tools/ym_activities.py path/to/sheet.txt. Do not add youth names, the Coordinators column, phone numbers, or home addresses. A home is stored as \"Member Home (details from leaders)\". quorums use deacons-quorum, teachers-quorum, priests-quorum. combined is ym, ymyw, stake, or empty. status is activity, tbd, none, or holiday. Mutual with no time is stored as 7:00 PM (Usual Mutual Time). Combined nights are one event, not one copy per quorum.",
   "timezone": "America/Denver",
   "defaultTime": "7:00 PM",
-  "corrections": [
-    {
-      "quorum": "teachers-quorum",
-      "from": "1/6/2026",
-      "to": "2027-01-06",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "1/13/2026",
-      "to": "2027-01-13",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "1/20/2026",
-      "to": "2027-01-20",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "1/27/2026",
-      "to": "2027-01-27",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "2/3/2026",
-      "to": "2027-02-03",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "2/10/2026",
-      "to": "2027-02-10",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "2/17/2026",
-      "to": "2027-02-17",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "2/24/2026",
-      "to": "2027-02-24",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "3/3/2026",
-      "to": "2027-03-03",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "3/10/2026",
-      "to": "2027-03-10",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "3/17/2026",
-      "to": "2027-03-17",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "3/24/2026",
-      "to": "2027-03-24",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "3/31/2026",
-      "to": "2027-03-31",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "4/7/2026",
-      "to": "2027-04-07",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "4/14/2026",
-      "to": "2027-04-14",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "4/21/2026",
-      "to": "2027-04-21",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "4/28/2026",
-      "to": "2027-04-28",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "5/5/2026",
-      "to": "2027-05-05",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "5/12/2026",
-      "to": "2027-05-12",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    },
-    {
-      "quorum": "teachers-quorum",
-      "from": "5/19/2026",
-      "to": "2027-05-19",
-      "reason": "Year typed as 2026 on a 2027 row with the same month and day"
-    }
-  ],
+  "corrections": [],
   "uninterpreted": [
     "Ultimate Frisbee for our next YM (assigned to teachers)"
   ],
@@ -240,7 +119,7 @@
       "title": "Basketball",
       "location": "Ward Meetinghouse, 549 S 1525 W, Farmington",
       "map": "549 S 1525 W, Farmington UT 84025",
-      "category": "Physical",
+      "category": "",
       "status": "activity",
       "details": "",
       "allDay": false,
@@ -260,12 +139,12 @@
       "title": "Baptisms",
       "location": "Layton Utah Temple",
       "map": "Layton Utah Temple",
-      "category": "Spiritual",
+      "category": "",
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM",
-      "timeAssumed": false,
+      "time": "7:00 PM (Usual Mutual Time)",
+      "timeAssumed": true,
       "id": "ym-2026-02-07-baptisms",
       "start": "2026-02-07T19:00:00-07:00",
       "end": "2026-02-07T20:00:00-07:00"
@@ -504,7 +383,7 @@
       "title": "Baptisms Bountiful",
       "location": "Bountiful Utah Temple",
       "map": "Bountiful Utah Temple",
-      "category": "Spiritual",
+      "category": "",
       "status": "activity",
       "details": "",
       "allDay": false,
@@ -1898,30 +1777,8 @@
         "teachers-quorum",
         "priests-quorum"
       ],
-      "combined": "ymyw",
-      "title": "Combined Young Men and Young Women: Turkey Bowl",
-      "location": "To Be Determined",
-      "map": "",
-      "category": "",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
-      "id": "ym-2026-11-18-combined-young-men-and-young-women-turkey-bowl",
-      "start": "2026-11-18T19:00:00-07:00",
-      "end": "2026-11-18T20:00:00-07:00"
-    },
-    {
-      "date": "2026-11-18",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum",
-        "teachers-quorum",
-        "priests-quorum"
-      ],
       "combined": "ym",
-      "title": "Combined Young Men: Relay Race",
+      "title": "Combined Young Men: Relay Races",
       "location": "To Be Determined",
       "map": "",
       "category": "Social",
@@ -1930,7 +1787,7 @@
       "allDay": false,
       "time": "7:00 PM",
       "timeAssumed": false,
-      "id": "ym-2026-11-18-combined-young-men-relay-race",
+      "id": "ym-2026-11-18-combined-young-men-relay-races",
       "start": "2026-11-18T19:00:00-07:00",
       "end": "2026-11-18T20:00:00-07:00"
     },
@@ -1965,32 +1822,10 @@
         "priests-quorum"
       ],
       "combined": "ym",
-      "title": "Combined Young Men: Scavenger Hunt",
-      "location": "To Be Determined",
-      "map": "",
-      "category": "Social",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM",
-      "timeAssumed": false,
-      "id": "ym-2026-12-02-combined-young-men-scavenger-hunt",
-      "start": "2026-12-02T19:00:00-07:00",
-      "end": "2026-12-02T20:00:00-07:00"
-    },
-    {
-      "date": "2026-12-02",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum",
-        "teachers-quorum",
-        "priests-quorum"
-      ],
-      "combined": "ym",
       "title": "Combined Young Men: Service Scavenger Hunt",
       "location": "To Be Determined",
       "map": "",
-      "category": "Spiritual",
+      "category": "Social",
       "status": "activity",
       "details": "",
       "allDay": false,
@@ -2069,7 +1904,7 @@
         "priests-quorum"
       ],
       "combined": "ymyw",
-      "title": "Service Scavenger Hunt",
+      "title": "Combined Young Men and Young Women: Service Project",
       "location": "To Be Determined",
       "map": "",
       "category": "Spiritual",
@@ -2078,7 +1913,7 @@
       "allDay": false,
       "time": "7:00 PM",
       "timeAssumed": false,
-      "id": "ym-2026-12-16-service-scavenger-hunt",
+      "id": "ym-2026-12-16-combined-young-men-and-young-women-service-proje",
       "start": "2026-12-16T19:00:00-07:00",
       "end": "2026-12-16T20:00:00-07:00"
     },
@@ -2157,33 +1992,13 @@
       "title": "Combined Young Men: Glow in the Dark Volleyball",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
-      "id": "ym-2027-01-06-combined-young-men-glow-in-the-dark-volleyball",
-      "start": "2027-01-06T19:00:00-07:00",
-      "end": "2027-01-06T20:00:00-07:00"
-    },
-    {
-      "date": "2027-01-06",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum"
-      ],
-      "combined": "",
-      "title": "Winter Camp",
-      "location": "To Be Determined",
-      "map": "",
       "category": "Physical",
       "status": "activity",
       "details": "",
       "allDay": false,
       "time": "7:00 PM",
       "timeAssumed": false,
-      "id": "ym-2027-01-06-winter-camp",
+      "id": "ym-2027-01-06-combined-young-men-glow-in-the-dark-volleyball",
       "start": "2027-01-06T19:00:00-07:00",
       "end": "2027-01-06T20:00:00-07:00"
     },
@@ -2256,28 +2071,8 @@
         "priests-quorum"
       ],
       "combined": "ymyw",
-      "title": "Combined Young Men and Young Women",
+      "title": "Combined Young Men and Young Women: Winter Camp",
       "location": "Camp",
-      "map": "",
-      "category": "",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
-      "id": "ym-2027-01-20-combined-young-men-and-young-women",
-      "start": "2027-01-20T19:00:00-07:00",
-      "end": "2027-01-20T20:00:00-07:00"
-    },
-    {
-      "date": "2027-01-20",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum"
-      ],
-      "combined": "",
-      "title": "Glow in the Dark Volleyball",
-      "location": "To Be Determined",
       "map": "",
       "category": "Physical",
       "status": "activity",
@@ -2285,7 +2080,7 @@
       "allDay": false,
       "time": "7:00 PM",
       "timeAssumed": false,
-      "id": "ym-2027-01-20-glow-in-the-dark-volleyball",
+      "id": "ym-2027-01-20-combined-young-men-and-young-women-winter-camp",
       "start": "2027-01-20T19:00:00-07:00",
       "end": "2027-01-20T20:00:00-07:00"
     },
@@ -2313,10 +2108,12 @@
       "date": "2027-01-24",
       "endDate": "",
       "quorums": [
+        "deacons-quorum",
+        "teachers-quorum",
         "priests-quorum"
       ],
       "combined": "",
-      "title": "Trek Fireside",
+      "title": "Pre-Trek Fireside",
       "location": "To Be Determined",
       "map": "",
       "category": "",
@@ -2325,7 +2122,7 @@
       "allDay": false,
       "time": "7:00 PM (Usual Mutual Time)",
       "timeAssumed": true,
-      "id": "ym-2027-01-24-trek-fireside",
+      "id": "ym-2027-01-24-pre-trek-fireside",
       "start": "2027-01-24T19:00:00-07:00",
       "end": "2027-01-24T20:00:00-07:00"
     },
@@ -2361,33 +2158,13 @@
       "title": "Combined Young Men: Pizza Making",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
-      "id": "ym-2027-02-03-combined-young-men-pizza-making",
-      "start": "2027-02-03T19:00:00-07:00",
-      "end": "2027-02-03T20:00:00-07:00"
-    },
-    {
-      "date": "2027-02-03",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum"
-      ],
-      "combined": "",
-      "title": "FlowRider",
-      "location": "To Be Determined",
-      "map": "",
-      "category": "Physical",
+      "category": "Intellectual",
       "status": "activity",
       "details": "",
       "allDay": false,
       "time": "7:00 PM",
       "timeAssumed": false,
-      "id": "ym-2027-02-03-flowrider",
+      "id": "ym-2027-02-03-combined-young-men-pizza-making",
       "start": "2027-02-03T19:00:00-07:00",
       "end": "2027-02-03T20:00:00-07:00"
     },
@@ -2403,55 +2180,15 @@
       "title": "Combined Young Men and Young Women: FlowRider",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
+      "category": "Physical",
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
+      "time": "7:00 PM",
+      "timeAssumed": false,
       "id": "ym-2027-02-17-combined-young-men-and-young-women-flowrider",
       "start": "2027-02-17T19:00:00-07:00",
       "end": "2027-02-17T20:00:00-07:00"
-    },
-    {
-      "date": "2027-02-17",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum"
-      ],
-      "combined": "",
-      "title": "Pizza Making",
-      "location": "To Be Determined",
-      "map": "",
-      "category": "Intellectual",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM",
-      "timeAssumed": false,
-      "id": "ym-2027-02-17-pizza-making",
-      "start": "2027-02-17T19:00:00-07:00",
-      "end": "2027-02-17T20:00:00-07:00"
-    },
-    {
-      "date": "2027-03-03",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum"
-      ],
-      "combined": "",
-      "title": "Career Night",
-      "location": "To Be Determined",
-      "map": "",
-      "category": "Intellectual",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM",
-      "timeAssumed": false,
-      "id": "ym-2027-03-03-career-night",
-      "start": "2027-03-03T19:00:00-07:00",
-      "end": "2027-03-03T20:00:00-07:00"
     },
     {
       "date": "2027-03-03",
@@ -2465,12 +2202,12 @@
       "title": "Combined Young Men: FSY Magazine",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
+      "category": "Spiritual",
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
+      "time": "7:00 PM",
+      "timeAssumed": false,
       "id": "ym-2027-03-03-combined-young-men-fsy-magazine",
       "start": "2027-03-03T19:00:00-07:00",
       "end": "2027-03-03T20:00:00-07:00"
@@ -2479,6 +2216,8 @@
       "date": "2027-03-05",
       "endDate": "2027-03-06",
       "quorums": [
+        "deacons-quorum",
+        "teachers-quorum",
         "priests-quorum"
       ],
       "combined": "",
@@ -2507,33 +2246,13 @@
       "title": "Combined Young Men and Young Women: Career Night",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
-      "status": "activity",
-      "details": "",
-      "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
-      "id": "ym-2027-03-17-combined-young-men-and-young-women-career-night",
-      "start": "2027-03-17T19:00:00-06:00",
-      "end": "2027-03-17T20:00:00-06:00"
-    },
-    {
-      "date": "2027-03-17",
-      "endDate": "",
-      "quorums": [
-        "deacons-quorum"
-      ],
-      "combined": "",
-      "title": "FSY Magazine Activity",
-      "location": "To Be Determined",
-      "map": "",
-      "category": "Spiritual",
+      "category": "Intellectual",
       "status": "activity",
       "details": "",
       "allDay": false,
       "time": "7:00 PM",
       "timeAssumed": false,
-      "id": "ym-2027-03-17-fsy-magazine-activity",
+      "id": "ym-2027-03-17-combined-young-men-and-young-women-career-night",
       "start": "2027-03-17T19:00:00-06:00",
       "end": "2027-03-17T20:00:00-06:00"
     },
@@ -2569,12 +2288,12 @@
       "title": "Combined Young Men: FSY Magazine",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
+      "category": "Spiritual",
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
+      "time": "7:00 PM",
+      "timeAssumed": false,
       "id": "ym-2027-04-07-combined-young-men-fsy-magazine",
       "start": "2027-04-07T19:00:00-06:00",
       "end": "2027-04-07T20:00:00-06:00"
@@ -2615,8 +2334,8 @@
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
+      "time": "7:00 PM",
+      "timeAssumed": false,
       "id": "ym-2027-04-21-combined-young-men-and-young-women-missionary-ni",
       "start": "2027-04-21T19:00:00-06:00",
       "end": "2027-04-21T20:00:00-06:00"
@@ -2625,10 +2344,12 @@
       "date": "2027-04-21",
       "endDate": "",
       "quorums": [
+        "deacons-quorum",
+        "teachers-quorum",
         "priests-quorum"
       ],
       "combined": "",
-      "title": "Trek Hoedown",
+      "title": "Stake Hoedown",
       "location": "To Be Determined",
       "map": "",
       "category": "",
@@ -2637,7 +2358,7 @@
       "allDay": false,
       "time": "7:00 PM (Usual Mutual Time)",
       "timeAssumed": true,
-      "id": "ym-2027-04-21-trek-hoedown",
+      "id": "ym-2027-04-21-stake-hoedown",
       "start": "2027-04-21T19:00:00-06:00",
       "end": "2027-04-21T20:00:00-06:00"
     },
@@ -2653,12 +2374,12 @@
       "title": "Combined Young Men: FSY Magazine",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
+      "category": "Spiritual",
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
+      "time": "7:00 PM",
+      "timeAssumed": false,
       "id": "ym-2027-05-05-combined-young-men-fsy-magazine",
       "start": "2027-05-05T19:00:00-06:00",
       "end": "2027-05-05T20:00:00-06:00"
@@ -2697,12 +2418,12 @@
       "title": "Combined Young Men and Young Women: Slip 'n Slide Kickball",
       "location": "To Be Determined",
       "map": "",
-      "category": "",
+      "category": "Social",
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
+      "time": "7:00 PM",
+      "timeAssumed": false,
       "id": "ym-2027-05-19-combined-young-men-and-young-women-slip-n-slide-",
       "start": "2027-05-19T19:00:00-06:00",
       "end": "2027-05-19T20:00:00-06:00"
@@ -2723,8 +2444,8 @@
       "status": "activity",
       "details": "",
       "allDay": false,
-      "time": "7:00 PM (Usual Mutual Time)",
-      "timeAssumed": true,
+      "time": "7:00 PM",
+      "timeAssumed": false,
       "id": "ym-2027-06-02-stake-youth-pool-party",
       "start": "2027-06-02T19:00:00-06:00",
       "end": "2027-06-02T20:00:00-06:00"
@@ -2733,10 +2454,12 @@
       "date": "2027-06-27",
       "endDate": "",
       "quorums": [
+        "deacons-quorum",
+        "teachers-quorum",
         "priests-quorum"
       ],
       "combined": "",
-      "title": "Temple Open House",
+      "title": "Salt Lake Temple Open House",
       "location": "To Be Determined",
       "map": "",
       "category": "",
@@ -2745,7 +2468,7 @@
       "allDay": false,
       "time": "7:00 PM (Usual Mutual Time)",
       "timeAssumed": true,
-      "id": "ym-2027-06-27-temple-open-house",
+      "id": "ym-2027-06-27-salt-lake-temple-open-house",
       "start": "2027-06-27T19:00:00-06:00",
       "end": "2027-06-27T20:00:00-06:00"
     },
@@ -2753,6 +2476,8 @@
       "date": "2027-07-07",
       "endDate": "2027-07-10",
       "quorums": [
+        "deacons-quorum",
+        "teachers-quorum",
         "priests-quorum"
       ],
       "combined": "",
@@ -2773,10 +2498,12 @@
       "date": "2027-08-22",
       "endDate": "",
       "quorums": [
+        "deacons-quorum",
+        "teachers-quorum",
         "priests-quorum"
       ],
       "combined": "",
-      "title": "Post Trek Fireside",
+      "title": "Post-Trek Fireside",
       "location": "To Be Determined",
       "map": "",
       "category": "",
