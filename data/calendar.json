@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T01:59:19-07:00",
+ "generated": "2026-12-06T14:23:16-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -50,6 +50,16 @@
   },
   {
    "id": "0000000000000000000000177543202calendarC",
+   "title": "Priests: Lunch",
+   "calendar": "Young Men",
+   "location": "",
+   "allDay": false,
+   "start": "2026-12-09T12:00:00-07:00",
+   "end": "2026-12-09T13:00:00-07:00",
+   "ymQuorum": "priests-quorum"
+  },
+  {
+   "id": "ym20261209florider",
    "title": "Priests: Flo Rider",
    "calendar": "Young Men",
    "location": "",
@@ -88,6 +98,17 @@
    "end": "2026-12-12T14:00:00-07:00",
    "kind": "baptism",
    "note": "Maggie Loock and Kai Jenkins from our ward are being baptized."
+  },
+  {
+   "id": "0000000000000000000000181337641calendarC",
+   "title": "Priests: Baptisms",
+   "calendar": "Young Men",
+   "location": "",
+   "allDay": false,
+   "start": "2026-12-12T06:50:00-07:00",
+   "end": "2026-12-12T08:30:00-07:00",
+   "kind": "baptism",
+   "ymQuorum": "priests-quorum"
   },
   {
    "id": "0000000000000000000000174312402calendarC",
@@ -240,8 +261,8 @@
    "end": "2027-01-05T19:00:00-07:00"
   },
   {
-   "id": "ym20270106combinedyoungmenglowinthedarkv",
-   "title": "Combined Young Men: Glow in the Dark Volleyball",
+   "id": "0000000000000000000000181357116calendarC",
+   "title": "Combined YM: Glow in the Dark Volleyball",
    "calendar": "Young Men",
    "location": "",
    "allDay": false,
@@ -251,7 +272,7 @@
   },
   {
    "id": "0000000000000000000000177613152calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -306,8 +327,8 @@
    "end": "2027-01-10T16:45:00-07:00"
   },
   {
-   "id": "ym20270113deaconplanningsession",
-   "title": "Deacons: Deacon Planning Session",
+   "id": "0000000000000000000000181357416calendarC",
+   "title": "Deacons: Planning Session",
    "calendar": "Young Men",
    "location": "",
    "allDay": false,
@@ -316,8 +337,8 @@
    "ymQuorum": "deacons-quorum"
   },
   {
-   "id": "0000000000000000000000177613153calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306591calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -390,8 +411,8 @@
    "ymQuorum": "all"
   },
   {
-   "id": "0000000000000000000000177613154calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306592calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -454,8 +475,8 @@
    "end": "2027-01-24T22:00:00-07:00"
   },
   {
-   "id": "0000000000000000000000177613155calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306593calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -528,8 +549,8 @@
    "ymQuorum": "all"
   },
   {
-   "id": "0000000000000000000000177613156calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306594calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -582,8 +603,8 @@
    "end": "2027-02-09T23:59:00-07:00"
   },
   {
-   "id": "0000000000000000000000177613157calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306595calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -629,8 +650,8 @@
    "ymQuorum": "all"
   },
   {
-   "id": "0000000000000000000000177613158calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306596calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -647,8 +668,8 @@
    "end": "2027-02-18T21:30:00-07:00"
   },
   {
-   "id": "0000000000000000000000177613159calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306597calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -684,8 +705,8 @@
    "ymQuorum": "all"
   },
   {
-   "id": "0000000000000000000000177613160calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306598calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
@@ -747,8 +768,8 @@
    "end": "2027-03-06T14:30:00-07:00"
   },
   {
-   "id": "0000000000000000000000177613161calendarC",
-   "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000181306599calendarC",
+   "title": "Easter Interfaith Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
    "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
    "allDay": false,
