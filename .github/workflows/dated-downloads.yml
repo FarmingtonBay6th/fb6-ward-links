@@ -1,0 +1,39 @@
+# Rebuild pages that list dated coloring pages and event flyers so expired
+# items drop off even if a visitor has JavaScript turned off. Files are never
+# deleted. Client-side expire.js already hides them at load time.
+name: Refresh dated downloads
+on:
+  schedule:
+    # 3:23 AM Mountain Standard Time (UTC−7). Cron is UTC and does not follow
+    # daylight saving, so during MDT this runs at 4:23 AM Mountain.
+    # Minute 23 stays off the top of the hour, when GitHub drops the most scheduled runs.
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dated-downloads
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Refresh coloring page and event cards
+        run: |
+          git pull --ff-only origin main
+          python3 tools/refresh_dated_downloads.py
+          python3 tools/build_events.py
+      - name: Commit if the live pages changed
+        run: |
+          git config user.name "bay6-updates-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add color/index.html events/index.html orgs/*/index.html
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Drop expired coloring pages and event flyers"
+          git push

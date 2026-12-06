@@ -4,6 +4,8 @@ Usage: python3 tools/build_this_sunday.py PROGRAM_JSON [--kids PAGE3_PNG] [--sam
 Only items printed on the paper program are used. Phone numbers are stripped."""
 import json,os,re,sys,html,shutil,datetime,urllib.request
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cfm import current_week, quoted_title, meta_line
 a=sys.argv[1:]; src=a[0]; sample='--sample' in a
 kids=a[a.index('--kids')+1] if '--kids' in a else None
 d=json.load(open(src)); E=lambda s:html.escape(str(s),quote=False)
@@ -88,11 +90,21 @@ kimg=''
 if kids:
     fn=f'little-disciples-{d["date"]}.png'; dest=f'{R}/this-sunday/{fn}'
     if os.path.abspath(kids)!=os.path.abspath(dest): shutil.copy(kids,dest)
-    kimg=f'<a class="kids" href="{fn}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download>Download the kids page</a>'
+    kimg=f'<a class="kids" href="{fn}" data-expires="{d["date"]}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download data-expires="{d["date"]}">Download the kids page</a>'
 hs=d.get('hymn_spotlight')
 S='<div class="sample">SAMPLE · built from the Oct 25 program for preview</div>' if sample else ''
 CROSSWORD='<a class="xw" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
 MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meet with the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
+_cfm=current_week(dt)
+if _cfm:
+    CFM_CARD=(f'<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json">'
+              f'<span class="xw-k">Come, Follow Me This Week</span>'
+              f'<b id="cfm-title">{E(quoted_title(_cfm.get("title","")))}</b>'
+              f'<small class="note" id="cfm-meta">{E(meta_line(_cfm))}</small>'
+              f'<a class="btn" id="cfm-link" data-usage-id="cfm:this-week" href="{html.escape(_cfm.get("url",""), quote=True)}" rel="noopener">Open this week’s lesson</a>'
+              f'</section>')
+else:
+    CFM_CARD='<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json" hidden></section>'
 page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow">
 <title>This Sunday · Farmington Bay 6th Ward</title><meta name="theme-color" content="#005175">
@@ -124,10 +136,10 @@ ul.list{{list-style:none;margin:0;padding:0}} .list li{{padding:10px 0;border-to
 .invite{{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbf6ea;text-align:center}}
 .invite b{{display:block;font:italic 400 18px/1.25 Georgia,serif;color:var(--goldt);margin:0 0 6px}}
 .invite p{{margin:0;font:italic 15px/1.45 Georgia,serif}}
-.xw{{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 40px 12px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .xw-k{{display:block;font:600 11.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldt)}} .xw b{{display:block;font:italic 400 19px/1.25 Georgia,serif;margin:5px 0 2px;color:var(--blue)}} .xw small{{display:block;font-size:13.5px;color:var(--soft)}} .xw-go{{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}}
+.xw{{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 40px 12px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .xw-k{{display:block;font:600 11.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldt)}} .xw b{{display:block;font:italic 400 19px/1.25 Georgia,serif;margin:5px 0 2px;color:var(--blue)}} .xw small{{display:block;font-size:13.5px;color:var(--soft)}} .xw-go{{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}} .cfm{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .cfm b{{display:block;font:italic 400 21px/1.25 Georgia,serif;color:var(--blue);margin:4px 0 6px}} .cfm .btn{{margin-top:12px}}
 footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36px}}
 @media(min-width:760px){{main{{max-width:720px}} h1{{font-size:40px}}}}
-</style><script src="../nav.js" defer></script><script src="../usage.js" defer></script></head><body>
+</style><script src="../expire.js" defer></script><script src="../cfm.js" defer></script><script src="../nav.js" defer></script><script src="../usage.js" defer></script></head><body>
 <header><a class="back" href="../">‹ The Bay 6 Hub</a><div class="kicker">Farmington Bay 6th Ward · This Sunday</div>
 <h1>{E(f"{dt:%A}, {dt:%B} {dt.day}")}<sup class="ast" aria-hidden="true">*</sup></h1><div class="mt">{mtitle}</div><p class="upd"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>
 <div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
@@ -136,12 +148,11 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
 <div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div></div>
 {MEET}
 <details open><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
+{CFM_CARD}
 <details open><summary><span>Announcements<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ul class="list">{"".join(up)}</ul><a class="btn" href="../events/">See all Upcoming Events</a></div></details>
 <details open><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">A page for children. Think about Jesus as you solve each puzzle.</p>
 {"<ol class='steps'>"+"".join(f"<li>{E(s)}</li>" for s in kc.get("steps",[]))+"</ol>" if kc.get("steps") else ""}
 {f'<p class="q">Scripture to Remember: “{E(mem[0])}” {E(mem[1])}</p>' if mem else ""}{kimg}</div></details>
-<details><summary>Come, Follow Me</summary><div class="in"><p><b>{E(cfm.get("title",""))}</b><br><span class="note">{E(cfm.get("dates",""))} · {E(cfm.get("scriptures",""))}</span></p>
-{f'<p class="q">{E(cfm["question"])}</p>' if cfm.get("question") else ""}<a class="btn" href="{cfm.get("url","https://www.churchofjesuschrist.org/study/come-follow-me")}" rel="noopener">Open this week’s lesson</a></div></details>
 '''+(CROSSWORD if os.path.exists(f'{R}/data/crossword/index.json') else '')+f'''
 {f'<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ""}
 </main><footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer></body></html>'''

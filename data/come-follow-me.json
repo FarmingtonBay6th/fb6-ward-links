@@ -1,0 +1,145 @@
+{
+  "_readme": "Weekly Come, Follow Me lessons for the This Sunday card. Weeks run Monday through Sunday (America/Denver). start and end are YYYY-MM-DD. The page picks the week that contains today. Official Gospel Library URLs, verified from churchofjesuschrist.org. Titles and scripture ranges follow the manual. Add future weeks here as they are published.",
+  "weeks": [
+    {
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "title": "He Delighteth in Mercy",
+      "scriptures": "Micah; Nahum; Habakkuk; Zephaniah",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/49?lang=eng"
+    },
+    {
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "title": "Holiness unto the Lord",
+      "scriptures": "Haggai 1–2; Zechariah 1–4; 7–14",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/50?lang=eng"
+    },
+    {
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "title": "I Have Loved You, Saith the Lord",
+      "scriptures": "Malachi",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/51?lang=eng"
+    },
+    {
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "title": "We Have Waited for Him, and He Will Save Us",
+      "scriptures": "Christmas",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/52?lang=eng"
+    },
+    {
+      "start": "2026-12-28",
+      "end": "2027-01-03",
+      "title": "Be It unto Me According to Thy Word",
+      "scriptures": "Matthew 1; Luke 1",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/01?lang=eng"
+    },
+    {
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "title": "We Have Come to Worship Him",
+      "scriptures": "Matthew 2; Luke 2",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/02?lang=eng"
+    },
+    {
+      "start": "2027-01-11",
+      "end": "2027-01-17",
+      "title": "We Have Found the Messiah",
+      "scriptures": "John 1",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/03?lang=eng"
+    },
+    {
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "title": "Prepare Ye the Way of the Lord",
+      "scriptures": "Matthew 3; Mark 1; Luke 3",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/04?lang=eng"
+    },
+    {
+      "start": "2027-01-25",
+      "end": "2027-01-31",
+      "title": "The Spirit of the Lord Is upon Me",
+      "scriptures": "Matthew 4; Luke 4–5",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/05?lang=eng"
+    },
+    {
+      "start": "2027-02-01",
+      "end": "2027-02-07",
+      "title": "Ye Must Be Born Again",
+      "scriptures": "John 2–4",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/06?lang=eng"
+    },
+    {
+      "start": "2027-02-08",
+      "end": "2027-02-14",
+      "title": "Blessed Are Ye",
+      "scriptures": "Matthew 5; Luke 6",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/07?lang=eng"
+    },
+    {
+      "start": "2027-02-15",
+      "end": "2027-02-21",
+      "title": "He Taught Them as One Having Authority",
+      "scriptures": "Matthew 6–7",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/08?lang=eng"
+    },
+    {
+      "start": "2027-02-22",
+      "end": "2027-02-28",
+      "title": "Thy Faith Hath Saved Thee",
+      "scriptures": "Matthew 8; Mark 2–4; Luke 7",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/09?lang=eng"
+    },
+    {
+      "start": "2027-03-01",
+      "end": "2027-03-07",
+      "title": "These Twelve Jesus Sent Forth",
+      "scriptures": "Matthew 9–10; Mark 5; Luke 9",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/10?lang=eng"
+    },
+    {
+      "start": "2027-03-08",
+      "end": "2027-03-14",
+      "title": "I Will Give You Rest",
+      "scriptures": "Matthew 11–12; Luke 11",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/11?lang=eng"
+    },
+    {
+      "start": "2027-03-15",
+      "end": "2027-03-21",
+      "title": "What Is the Kingdom of God Like?",
+      "scriptures": "Matthew 13; Luke 8; 13",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/12?lang=eng"
+    },
+    {
+      "start": "2027-03-22",
+      "end": "2027-03-28",
+      "title": "O Grave, Where Is Thy Victory?",
+      "scriptures": "Easter",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/14?lang=eng"
+    },
+    {
+      "start": "2027-03-29",
+      "end": "2027-04-04",
+      "title": "Be Not Afraid",
+      "scriptures": "Matthew 14; Mark 6; John 5–6",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/13?lang=eng"
+    },
+    {
+      "start": "2027-04-05",
+      "end": "2027-04-11",
+      "title": "Thou Art the Christ",
+      "scriptures": "Matthew 15–17; Mark 7–9",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/15?lang=eng"
+    },
+    {
+      "start": "2027-04-12",
+      "end": "2027-04-18",
+      "title": "What Shall I Do to Inherit Eternal Life?",
+      "scriptures": "Matthew 18; Luke 10",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/16?lang=eng"
+    }
+  ]
+}

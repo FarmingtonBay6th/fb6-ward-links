@@ -46,6 +46,12 @@ jobs:
         run: bash tools/test_commit_calendar.sh
       - name: Calendar event filters
         run: python3 tools/test_build_calendar.py
+      - name: Come, Follow Me week picker
+        run: python3 tools/test_cfm.py
+      - name: Auto-expiring dated downloads
+        run: |
+          node --test tools/expire.test.js
+          python3 tools/test_refresh_dated_downloads.py
 
   manifest:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'

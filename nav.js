@@ -5,6 +5,11 @@
    - External links open in a new tab so nobody gets stranded. */
 (function () {
   var s = document.currentScript, base = new URL('./', s ? s.src : location.href); // site root
+  if (!window.Fb6Expire) {
+    var ex = document.createElement("script");
+    ex.src = new URL("expire.js", base).href;
+    document.head.appendChild(ex);
+  }
   var isHome = new URL('./', location.href).href === base.href;
   var NAVY = '#003a55', GOLD = '#c9a24a';
   var css = document.createElement('style');

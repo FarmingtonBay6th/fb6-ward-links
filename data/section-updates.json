@@ -5,7 +5,7 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "15e4b2f3d17473f05e43661cf865c6b3851f92331ce3b26e7fd64ea8504b9b18",
+      "hash": "f790344505537768d6b67cfe56ddfaad732f88a0fa08d469f05c709b3d809bf2",
       "updated": "2026-12-06T04:09:15Z"
     },
     "meet": {
@@ -23,7 +23,7 @@
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "998001d1159f79e10b6777062a7f21d5b85b697908dcdf8f2bc014a8927d8107",
+      "hash": "40e66dedd12e9c8cb8ae58c02ba1e9ddc0431c3e5423df73242622b1204f3861",
       "updated": "2026-12-06T17:38:20Z"
     },
     "announce": {
@@ -35,13 +35,13 @@
     "color": {
       "title": "Crayons & Covenants",
       "path": "color/",
-      "hash": "f59e9c5b31338c8bca6127bb54fd8e2a0dc36bd8902488d04f5ba8ca573d0031",
+      "hash": "cc7e54a86504cbec857581eb9746dacc25a82940330fc3ce48f00daa962f69fc",
       "updated": "2026-12-06T00:29:31Z"
     },
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "e5b22c09d68296841a77417a852fe08cf74bf19e47e9aed3db5ecc0f12c4f7a9",
+      "hash": "e6b79db870b04ed22367f695ab8a1c30f5e074ba339925ccd982d163bfa99fe2",
       "updated": "2026-12-06T17:38:20Z"
     },
     "elders-quorum": {
@@ -53,13 +53,13 @@
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "c212f129dc4a410e009bc26c93eecf33ec9b559bde57b580cb36a5168fe6f25e",
+      "hash": "c93319b5b94d5e4ababd04b15ce0ba245d703995cbe3f74a0ef4080e310df7fe",
       "updated": "2026-12-06T17:38:20Z"
     },
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "eb5a8876155fea435dd85cbad82598977247c98d8e410f5758ac8a15b27032fe",
+      "hash": "9144b19579b04074abfeee21c278193ac30ee118f7479e536ddaafb5d0d79dc2",
       "updated": "2026-12-06T17:38:20Z"
     },
     "sunday-school": {
@@ -71,7 +71,7 @@
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "050ee1eb942668b3a9aab69e28b028dc2f28eb3a981a1ce31b3f46537397f041",
+      "hash": "94865317768ef80a677b19846709dd7c0d2d527cceca873f46a6d3501e56f9ed",
       "updated": "2026-12-06T17:38:20Z"
     },
     "temple-and-family-history": {

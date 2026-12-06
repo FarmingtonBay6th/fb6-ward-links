@@ -54,6 +54,30 @@
         "young-women",
         "young-men"
       ]
+    },
+    {
+      "title": "RS Temple & Table",
+      "alt": "RS Temple & Table",
+      "subtitle": "Temple session, then lunch together",
+      "when": "Wed, Dec 9 · 10:30 AM temple · Lunch after",
+      "where": "Bountiful Temple · Culver’s, Bountiful",
+      "start": "2026-12-09T10:30:00-07:00",
+      "end": "2026-12-09T14:00:00-07:00",
+      "buttons": [
+        {
+          "label": "Temple Map",
+          "href": "https://maps.google.com/?q=Bountiful+Utah+Temple",
+          "primary": false
+        },
+        {
+          "label": "Culver’s Map",
+          "href": "https://maps.google.com/?q=Culver%27s+Bountiful+UT",
+          "primary": false
+        }
+      ],
+      "orgs": [
+        "relief-society"
+      ]
     }
   ]
 }

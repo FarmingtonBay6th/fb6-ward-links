@@ -81,78 +81,6 @@
    ]
   },
   {
-   "id": "/events/flyers/2026-11-05-primary-practice.png",
-   "label": "View flyer",
-   "pages": [
-    "/events/",
-    "/orgs/primary/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-05-rs-training.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/",
-    "/orgs/relief-society/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-07-ucap-st-george.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-12-rs-friendsgiving.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/",
-    "/orgs/relief-society/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-15-elder-gilbert-devotional.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/",
-    "/orgs/missionaries-in-our-area/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-15-single-adult-fireside.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-20-neighborhood-giving.png",
-   "label": "View flyer",
-   "pages": [
-    "/events/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-21-food-drive.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/",
-    "/orgs/elders-quorum/",
-    "/orgs/relief-society/"
-   ]
-  },
-  {
-   "id": "/events/flyers/2026-11-22-missionary-fireside.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/",
-    "/orgs/missionaries-in-our-area/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
-   ]
-  },
-  {
    "id": "/events/flyers/jr-snap-calendar.jpg",
    "label": "Fall calendar",
    "pages": [
@@ -365,12 +293,18 @@
    ]
   },
   {
+   "id": "cfm:this-week",
+   "label": "Open this week’s lesson",
+   "pages": [
+    "/this-sunday/"
+   ]
+  },
+  {
    "id": "docs.google.com/forms/d/e/~/viewform",
    "label": "Share your talents",
    "pages": [
     "/events/",
-    "/",
-    "/orgs/relief-society/"
+    "/"
    ]
   },
   {
@@ -388,18 +322,10 @@
    ]
   },
   {
-   "id": "foothold.fluid.app/home/pages/holiday-fundraiser",
-   "label": "Make a donation",
-   "pages": [
-    "/events/"
-   ]
-  },
-  {
    "id": "maps.google.com",
-   "label": "Map",
+   "label": "Temple Map",
    "pages": [
     "/events/",
-    "/orgs/missionaries-in-our-area/",
     "/orgs/primary/",
     "/orgs/relief-society/",
     "/orgs/young-men/",
@@ -491,13 +417,6 @@
    ]
   },
   {
-   "id": "utahcoalition.org",
-   "label": "Register",
-   "pages": [
-    "/events/"
-   ]
-  },
-  {
    "id": "www.churchofjesuschrist.org/calendar",
    "label": "official ward calendar",
    "pages": [
@@ -540,13 +459,6 @@
    "label": "How to Add Photos to Your Family Tree",
    "pages": [
     "/orgs/temple-and-family-history/2027-plan/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/come-follow-me",
-   "label": "Open this week’s lesson",
-   "pages": [
-    "/this-sunday/"
    ]
   },
   {
@@ -674,13 +586,6 @@
    "label": "Church help: Using the Calendar",
    "pages": [
     "/"
-   ]
-  },
-  {
-   "id": "www.facebook.com/groups/194876360889594",
-   "label": "More info",
-   "pages": [
-    "/events/"
    ]
   },
   {
