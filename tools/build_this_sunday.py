@@ -7,11 +7,11 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 a=sys.argv[1:]; src=a[0]; sample='--sample' in a
 kids=a[a.index('--kids')+1] if '--kids' in a else None
 d=json.load(open(src)); E=lambda s:html.escape(str(s),quote=False)
-BLOCK=('justin huff','cody sorenson')
+BLOCK=('justin huff','cody sorenson','williams')
 PHONE=re.compile(r'[;,]?\s*(?:[A-Z][a-z]+ [A-Z][a-z]+,\s*)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
 def clean(s): return PHONE.sub('',str(s)).strip(' ;,')
 dt=datetime.date.fromisoformat(d['date'])
-fast=dt.day<=7
+fast=d['fast_sunday'] if 'fast_sunday' in d else dt.day<=7
 label=f"{dt:%a}, {dt:%b} {dt.day}"
 mtitle='Fast and Testimony Meeting' if fast else 'Sacrament Meeting'
 def hymn(s):
@@ -26,14 +26,26 @@ def hymn(s):
     except Exception: ok=False
     return f'<span class="num">{n}</span> {E(t)}',(url if ok else None)
 A=d['agenda']; C=d.get('conducting') or {}
+def pick(*keys):
+    for k in keys:
+        for src in (C, A):
+            v=src.get(k)
+            if v not in (None, ''): return v
+    return ''
+def hymn_src(name):
+    v=pick(f'{name}_hymn', name)
+    if isinstance(v,(list,tuple)) and len(v)>=2 and v[0] not in (None,''):
+        title=v[1] or ''
+        return f'#{v[0]} — {title}'.strip(' —')
+    return v or ''
 rows=[]
 def row(label,val,url=None,kind=''):
     v=f'<a href="{url}" rel="noopener">{val} <span class="ext">♪</span></a>' if url else val
     rows.append(f'<li class="{kind}"><span class="lab">{E(label)}</span><span class="val">{v}</span></li>')
-h,u=hymn(C.get('opening_hymn')); row('Opening Hymn',h,u,'hy')
+h,u=hymn(hymn_src('opening')); row('Opening Hymn',h,u,'hy')
 row('Invocation',E(A.get('invocation','')))
 row('Ward and Stake Business','')
-h,u=hymn(C.get('sacrament_hymn')); row('Sacrament Hymn',h,u,'hy')
+h,u=hymn(hymn_src('sacrament')); row('Sacrament Hymn',h,u,'hy')
 for it in d.get('program',[]):
     if it[0]=='divider': rows.append(f'<li class="div"><span>{E(it[1])}</span></li>')
     elif it[0]=='special' and C.get('special'):
@@ -42,11 +54,20 @@ for it in d.get('program',[]):
         lab=it[1]; val=it[2] if len(it)>2 else ''
         if 'hymn' in lab.lower(): h,u=hymn(val); row(lab,h,u,'hy')
         else: row(lab,E(val))
-if fast and not d.get('program'): rows.append('<li class="div"><span>Bearing of Testimonies</span></li>')
+if fast and not any(it[0]=='divider' and 'testimony' in str(it[1]).lower() for it in d.get('program',[])):
+    rows.append('<li class="div"><span>Fast and Testimony Meeting</span></li>')
 if C.get('special') and not any(it[0]=='special' for it in d.get('program',[])):
     row('Musical Number',E(C['special']))
-h,u=hymn(C.get('closing_hymn')); row('Closing Hymn',h,u,'hy')
+h,u=hymn(hymn_src('closing')); row('Closing Hymn',h,u,'hy')
 row('Benediction',E(A.get('benediction','')))
+note=d.get('p1_special_note') or {}
+note_title=(note.get('title') or '').strip() if isinstance(note,dict) else ''
+note_text=(note.get('text') if isinstance(note,dict) else note) or ''
+note_text=str(note_text).strip()
+invite=''
+if note_text:
+    invite=(f'<div class="invite"><b>{E(note_title) if note_title else "Please Remember"}</b>'
+            f'<p>{E(note_text)}</p></div>')
 rows=[r for r in rows if '<span class="val"></span>' not in r or 'Business' in r]
 rows=[r.replace('<span class="val"></span>','') for r in rows]
 ann=[a for a in C.get('announcements',[]) if 'page 4' not in a]
@@ -65,7 +86,8 @@ cfm=d.get('come_follow_me') or {}
 kc=d.get('kids_challenge') or {}; mem=d.get('kids_memory_scripture')
 kimg=''
 if kids:
-    fn=f'little-disciples-{d["date"]}.png'; shutil.copy(kids,f'{R}/this-sunday/{fn}')
+    fn=f'little-disciples-{d["date"]}.png'; dest=f'{R}/this-sunday/{fn}'
+    if os.path.abspath(kids)!=os.path.abspath(dest): shutil.copy(kids,dest)
     kimg=f'<a class="kids" href="{fn}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download>Download the kids page</a>'
 hs=d.get('hymn_spotlight')
 S='<div class="sample">SAMPLE · built from the Oct 25 program for preview</div>' if sample else ''
@@ -99,6 +121,9 @@ ul.list{{list-style:none;margin:0;padding:0}} .list li{{padding:10px 0;border-to
 .btn{{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px}}
 .kids img{{display:block;width:100%;max-width:340px;margin:4px auto 0;border:1px solid var(--line);border-radius:10px}}
 .steps{{margin:8px 0 0;padding-left:20px}} .steps li{{margin:5px 0}} .q{{font:italic 15px/1.45 Georgia,serif}} .note{{color:var(--soft);font-size:13.5px}}
+.invite{{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbf6ea;text-align:center}}
+.invite b{{display:block;font:italic 400 18px/1.25 Georgia,serif;color:var(--goldt);margin:0 0 6px}}
+.invite p{{margin:0;font:italic 15px/1.45 Georgia,serif}}
 .xw{{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 40px 12px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .xw-k{{display:block;font:600 11.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldt)}} .xw b{{display:block;font:italic 400 19px/1.25 Georgia,serif;margin:5px 0 2px;color:var(--blue)}} .xw small{{display:block;font-size:13.5px;color:var(--soft)}} .xw-go{{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}}
 footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36px}}
 @media(min-width:760px){{main{{max-width:720px}} h1{{font-size:40px}}}}
@@ -108,9 +133,9 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
 <div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
 <main>
 <div class="lead"><div><span>Presiding</span><b>{E(A.get("presiding",""))}</b></div><div><span>Conducting</span><b>{E(A.get("conducting",""))}</b></div>
-<div><span>Chorister</span><b>{E(C.get("chorister",""))}</b></div><div><span>Organist</span><b>{E(C.get("organist",""))}</b></div></div>
+<div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div></div>
 {MEET}
-<details open><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol><p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
+<details open><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
 <details open><summary><span>Announcements<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ul class="list">{"".join(up)}</ul><a class="btn" href="../events/">See all Upcoming Events</a></div></details>
 <details open><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">A page for children. Think about Jesus as you solve each puzzle.</p>
 {"<ol class='steps'>"+"".join(f"<li>{E(s)}</li>" for s in kc.get("steps",[]))+"</ol>" if kc.get("steps") else ""}
