@@ -1,178 +1,236 @@
 #!/usr/bin/env python3
 """Build this-sunday/index.html + the home-page 'This Sunday' banner from one week's program JSON.
-Usage: python3 tools/build_this_sunday.py PROGRAM_JSON [--kids PAGE3_PNG] [--sample]
+Usage: python3 tools/build_this_sunday.py PROGRAM_JSON [--kids PAGE3_PNG] [--quest-key ANSWER_KEY_PDF] [--sample]
 Only items printed on the paper program are used. Phone numbers are stripped."""
 import json,os,re,sys,html,shutil,datetime,urllib.request
+from zoneinfo import ZoneInfo
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfm import current_week, quoted_title, meta_line
-a=sys.argv[1:]; src=a[0]; sample='--sample' in a
-kids=a[a.index('--kids')+1] if '--kids' in a else None
-d=json.load(open(src)); E=lambda s:html.escape(str(s),quote=False)
-BLOCK=('justin huff','cody sorenson','williams')
-PHONE=re.compile(r'[;,]?\s*(?:[A-Z][a-z]+ [A-Z][a-z]+,\s*)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
-def clean(s): return PHONE.sub('',str(s)).strip(' ;,')
-dt=datetime.date.fromisoformat(d['date'])
-fast=d['fast_sunday'] if 'fast_sunday' in d else dt.day<=7
-label=f"{dt:%a}, {dt:%b} {dt.day}"
-mtitle='Fast and Testimony Meeting' if fast else 'Sacrament Meeting'
-def hymn(s):
-    m=re.match(r'#?(\d+)\s*[—-]\s*(.+)',s or '')
-    if not m: return E(s or ''),None
-    n,t=m.groups(); slug=re.sub(r'[^a-z0-9]+','-',t.lower().replace('’','').replace("'",'')).strip('-')
-    url=f'https://www.churchofjesuschrist.org/media/music/songs/{slug}?lang=eng'
-    try:
-        req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-        body=urllib.request.urlopen(req,timeout=20).read(200000).decode('utf8','ignore')
-        ok=t.split('?')[0].lower() in html.unescape(body).lower()
-    except Exception: ok=False
-    return f'<span class="num">{n}</span> {E(t)}',(url if ok else None)
-A=d['agenda']; C=d.get('conducting') or {}
-def pick(*keys):
-    for k in keys:
-        for src in (C, A):
-            v=src.get(k)
-            if v not in (None, ''): return v
-    return ''
-def hymn_src(name):
-    v=pick(f'{name}_hymn', name)
-    if isinstance(v,(list,tuple)) and len(v)>=2 and v[0] not in (None,''):
-        title=v[1] or ''
-        return f'#{v[0]} — {title}'.strip(' —')
-    return v or ''
-rows=[]
-def row(label,val,url=None,kind=''):
-    v=f'<a href="{url}" rel="noopener">{val} <span class="ext">♪</span></a>' if url else val
-    rows.append(f'<li class="{kind}"><span class="lab">{E(label)}</span><span class="val">{v}</span></li>')
-h,u=hymn(hymn_src('opening')); row('Opening Hymn',h,u,'hy')
-row('Invocation',E(A.get('invocation','')))
-row('Ward and Stake Business','')
-h,u=hymn(hymn_src('sacrament')); row('Sacrament Hymn',h,u,'hy')
-for it in d.get('program',[]):
-    if it[0]=='divider': rows.append(f'<li class="div"><span>{E(it[1])}</span></li>')
-    elif it[0]=='special' and C.get('special'):
+
+def quest_unlock_iso(day):
+    """1:00 PM America/Denver on that Sunday (MST or MDT as observed)."""
+    if isinstance(day, str):
+        day = datetime.date.fromisoformat(day)
+    start = datetime.datetime.combine(day, datetime.time(13, 0), tzinfo=ZoneInfo("America/Denver"))
+    return start.isoformat()
+
+def quest_key_block(day, title="The Christmas Quest", has_pdf=False):
+    """Locked placeholder + start-gated answer key. The PDF href is stored as data-href
+    and is only copied to href after 1:00 PM by expire.js. GitHub Pages cannot keep a
+    public file secret; weekly builds should only copy the final week's PDF."""
+    date = day if isinstance(day, str) else day.isoformat()
+    starts = quest_unlock_iso(date)
+    pdf = f"quest-key-{date}.pdf"
+    usage = f"quest-key:{date}"
+    kid = f"quest-key-{date}"
+    t = html.escape(title)
+    locked = (
+        f'<div class="quest-key locked" id="quest-key-locked-{date}" data-start-fallback="{kid}">'
+        f'<span class="xw-k">{t}</span>'
+        f'<b>Answer key unlocks after sacrament meeting</b>'
+        f'<small>Come back after 1:00 PM to check your path. The answer is not available until then.</small>'
+        f'</div>'
+    )
+    if has_pdf:
+        btn = f'<a class="btn" data-href="{pdf}" data-usage-id="{usage}">Download the answer key</a>'
+    else:
+        btn = '<p class="note">The answer key will be posted here after sacrament meeting.</p>'
+    key = (
+        f'<div class="quest-key" id="{kid}" hidden data-starts="{starts}" data-expires="{date}">'
+        f'<span class="xw-k">{t}</span>'
+        f'<b>Answer key</b>'
+        f'<small>Check the path you took and the secret message.</small>'
+        f'{btn}'
+        f'</div>'
+    )
+    return f'<section class="quest-key-wrap" data-expires="{date}">{locked}{key}</section>'
+
+
+def main():
+    a=sys.argv[1:]; src=a[0]; sample='--sample' in a
+    kids=a[a.index('--kids')+1] if '--kids' in a else None
+    quest_pdf=a[a.index('--quest-key')+1] if '--quest-key' in a else None
+    d=json.load(open(src)); E=lambda s:html.escape(str(s),quote=False)
+    BLOCK=('justin huff','cody sorenson','williams')
+    PHONE=re.compile(r'[;,]?\s*(?:[A-Z][a-z]+ [A-Z][a-z]+,\s*)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
+    def clean(s): return PHONE.sub('',str(s)).strip(' ;,')
+    dt=datetime.date.fromisoformat(d['date'])
+    fast=d['fast_sunday'] if 'fast_sunday' in d else dt.day<=7
+    label=f"{dt:%a}, {dt:%b} {dt.day}"
+    mtitle='Fast and Testimony Meeting' if fast else 'Sacrament Meeting'
+    def hymn(s):
+        m=re.match(r'#?(\d+)\s*[—-]\s*(.+)',s or '')
+        if not m: return E(s or ''),None
+        n,t=m.groups(); slug=re.sub(r'[^a-z0-9]+','-',t.lower().replace('’','').replace("'",'')).strip('-')
+        url=f'https://www.churchofjesuschrist.org/media/music/songs/{slug}?lang=eng'
+        try:
+            req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+            body=urllib.request.urlopen(req,timeout=20).read(200000).decode('utf8','ignore')
+            ok=t.split('?')[0].lower() in html.unescape(body).lower()
+        except Exception: ok=False
+        return f'<span class="num">{n}</span> {E(t)}',(url if ok else None)
+    A=d['agenda']; C=d.get('conducting') or {}
+    def pick(*keys):
+        for k in keys:
+            for src in (C, A):
+                v=src.get(k)
+                if v not in (None, ''): return v
+        return ''
+    def hymn_src(name):
+        v=pick(f'{name}_hymn', name)
+        if isinstance(v,(list,tuple)) and len(v)>=2 and v[0] not in (None,''):
+            title=v[1] or ''
+            return f'#{v[0]} — {title}'.strip(' —')
+        return v or ''
+    rows=[]
+    def row(label,val,url=None,kind=''):
+        v=f'<a href="{url}" rel="noopener">{val} <span class="ext">♪</span></a>' if url else val
+        rows.append(f'<li class="{kind}"><span class="lab">{E(label)}</span><span class="val">{v}</span></li>')
+    h,u=hymn(hymn_src('opening')); row('Opening Hymn',h,u,'hy')
+    row('Invocation',E(A.get('invocation','')))
+    row('Ward and Stake Business','')
+    h,u=hymn(hymn_src('sacrament')); row('Sacrament Hymn',h,u,'hy')
+    for it in d.get('program',[]):
+        if it[0]=='divider': rows.append(f'<li class="div"><span>{E(it[1])}</span></li>')
+        elif it[0]=='special' and C.get('special'):
+            row('Musical Number',E(C['special']))
+        elif it[0]=='row':
+            lab=it[1]; val=it[2] if len(it)>2 else ''
+            if 'hymn' in lab.lower(): h,u=hymn(val); row(lab,h,u,'hy')
+            else: row(lab,E(val))
+    if fast and not any(it[0]=='divider' and 'testimony' in str(it[1]).lower() for it in d.get('program',[])):
+        rows.append('<li class="div"><span>Fast and Testimony Meeting</span></li>')
+    if C.get('special') and not any(it[0]=='special' for it in d.get('program',[])):
         row('Musical Number',E(C['special']))
-    elif it[0]=='row':
-        lab=it[1]; val=it[2] if len(it)>2 else ''
-        if 'hymn' in lab.lower(): h,u=hymn(val); row(lab,h,u,'hy')
-        else: row(lab,E(val))
-if fast and not any(it[0]=='divider' and 'testimony' in str(it[1]).lower() for it in d.get('program',[])):
-    rows.append('<li class="div"><span>Fast and Testimony Meeting</span></li>')
-if C.get('special') and not any(it[0]=='special' for it in d.get('program',[])):
-    row('Musical Number',E(C['special']))
-h,u=hymn(hymn_src('closing')); row('Closing Hymn',h,u,'hy')
-row('Benediction',E(A.get('benediction','')))
-note=d.get('p1_special_note') or {}
-note_title=(note.get('title') or '').strip() if isinstance(note,dict) else ''
-note_text=(note.get('text') if isinstance(note,dict) else note) or ''
-note_text=str(note_text).strip()
-invite=''
-if note_text:
-    invite=(f'<div class="invite"><b>{E(note_title) if note_title else "Please Remember"}</b>'
-            f'<p>{E(note_text)}</p></div>')
-rows=[r for r in rows if '<span class="val"></span>' not in r or 'Business' in r]
-rows=[r.replace('<span class="val"></span>','') for r in rows]
-ann=[a for a in C.get('announcements',[]) if 'page 4' not in a]
-up=[]
-for x in d.get('upcoming',[]):
-    when=x.get('weekly') or (lambda q:f"{q:%a}, {q:%b} {q.day}")(datetime.date.fromisoformat(x['date']))
-    if x.get('date') and x['date']<d['date']: continue
-    sub=(x["title"],clean(x.get("short","")))
-    if up and up[-1][0]==when: up[-1][1].append(sub); continue  # same date: show date once, one line per event
-    up.append((when,[sub]))
-def li(w,s):
-    if len(s)==1: t,r=s[0]; return f'<li><b>{E(t)}</b><span class="when">{E(w)}</span>'+(f'<span>{E(r)}</span>' if r else '')+'</li>'
-    return f'<li><span class="when">{E(w)}</span>'+''.join(f'<div><b>{E(t)}</b>'+(f'<span>{E(r)}</span>' if r else '')+'</div>' for t,r in s)+'</li>'
-up=[li(w,s) for w,s in up]
-cfm=d.get('come_follow_me') or {}
-kc=d.get('kids_challenge') or {}; mem=d.get('kids_memory_scripture')
-kimg=''
-if kids:
-    fn=f'little-disciples-{d["date"]}.png'; dest=f'{R}/this-sunday/{fn}'
-    if os.path.abspath(kids)!=os.path.abspath(dest): shutil.copy(kids,dest)
-    kimg=f'<a class="kids" href="{fn}" data-expires="{d["date"]}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download data-expires="{d["date"]}">Download the kids page</a>'
-hs=d.get('hymn_spotlight')
-S='<div class="sample">SAMPLE · built from the Oct 25 program for preview</div>' if sample else ''
-CROSSWORD='<a class="xw" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
-MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meet with the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
-_cfm=current_week(dt)
-if _cfm:
-    CFM_CARD=(f'<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json">'
-              f'<span class="xw-k">Come, Follow Me This Week</span>'
-              f'<b id="cfm-title">{E(quoted_title(_cfm.get("title","")))}</b>'
-              f'<small class="note" id="cfm-meta">{E(meta_line(_cfm))}</small>'
-              f'<a class="btn" id="cfm-link" data-usage-id="cfm:this-week" href="{html.escape(_cfm.get("url",""), quote=True)}" rel="noopener">Open this week’s lesson</a>'
-              f'</section>')
-else:
-    CFM_CARD='<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json" hidden></section>'
-page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow">
-<title>This Sunday · Farmington Bay 6th Ward</title><meta name="theme-color" content="#005175">
-<link rel="icon" type="image/png" sizes="32x32" href="../icons/cover-favicon-32.png?v=cover1">
-<style>
-:root{{--ink:#2b2420;--soft:#6d625a;--bg:#faf6f0;--card:#fff;--line:#e8dfd3;--blue:#005175;--gold:#c9a24a;--goldt:#8a6d22}}
-*{{box-sizing:border-box}} html,body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}}
-header{{background:linear-gradient(160deg,#005175,#003a55);color:#fff;text-align:center;padding:16px 20px 26px;border-bottom:4px solid var(--gold);border-radius:0 0 22px 22px}}
-header .back{{display:block;text-align:left;color:#e2c47a;text-decoration:none;font-size:14px;margin-bottom:8px}}
-.kicker{{font:600 12.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#e2c47a}}
-h1{{font:italic 400 32px/1.1 Georgia,serif;margin:10px 0 4px}} .mt{{font:400 19px Georgia,serif}} .ast{{font-size:.55em;vertical-align:super;margin-left:2px;opacity:.8}} .upd{{margin:6px 0 0;font:italic 12.5px/1.35 Georgia,serif;opacity:.75}} .upd.sec{{margin:0 0 10px;color:#6b6250;opacity:1}} .meta{{margin-top:10px;font-size:14.5px;opacity:.92}}
-.sample{{display:inline-block;margin-top:12px;background:#f6ecd2;color:var(--goldt);border:1px dashed var(--gold);border-radius:999px;padding:5px 12px;font:700 11px/1.2 -apple-system,sans-serif;letter-spacing:.06em}}
-main{{max-width:600px;margin:0 auto;padding:16px 14px 30px}}
-.lead{{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}}
-.lead div span{{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}} .lead div b{{font-size:15.5px}}
-details{{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}}
-summary{{list-style:none;cursor:pointer;padding:14px 16px;font:italic 400 21px/1.2 Georgia,serif;display:flex;align-items:center;gap:10px}}
-summary::-webkit-details-marker{{display:none}} summary::after{{content:"›";margin-left:auto;color:var(--gold);font:400 26px/1 sans-serif;transform:rotate(90deg);transition:.2s}}
-details:not([open]) summary::after{{transform:none}} .in{{padding:0 16px 14px}}
-ol.order{{list-style:none;margin:0;padding:0}} .order li{{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}}
-.order .lab{{color:var(--soft);font-size:14px;flex:0 0 auto}} .order .val{{text-align:right;font-weight:600}} .order a{{color:var(--blue);text-decoration:none}}
-li.hy{{flex-direction:column;gap:3px}} li.hy .val{{text-align:left}}
-.num{{display:inline-block;min-width:34px;padding:1px 6px;margin-right:4px;border-radius:7px;background:#e3eef4;color:var(--blue);font-size:13px;text-align:center}} .ext{{color:var(--gold)}}
-.order li.div{{justify-content:center;font:italic 16px Georgia,serif;color:var(--goldt);background:#fbf6ea;border-radius:10px;margin:6px 0;border-top:0}}
-ul.list{{list-style:none;margin:0;padding:0}} .list li{{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}} .list b{{display:block}} .list .when{{display:block;color:var(--blue);font-weight:600;font-size:13.5px}}
-.btn{{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px}}
-.kids img{{display:block;width:100%;max-width:340px;margin:4px auto 0;border:1px solid var(--line);border-radius:10px}}
-.steps{{margin:8px 0 0;padding-left:20px}} .steps li{{margin:5px 0}} .q{{font:italic 15px/1.45 Georgia,serif}} .note{{color:var(--soft);font-size:13.5px}}
-.invite{{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbf6ea;text-align:center}}
-.invite b{{display:block;font:italic 400 18px/1.25 Georgia,serif;color:var(--goldt);margin:0 0 6px}}
-.invite p{{margin:0;font:italic 15px/1.45 Georgia,serif}}
-.xw{{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 40px 12px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .xw-k{{display:block;font:600 11.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldt)}} .xw b{{display:block;font:italic 400 19px/1.25 Georgia,serif;margin:5px 0 2px;color:var(--blue)}} .xw small{{display:block;font-size:13.5px;color:var(--soft)}} .xw-go{{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}} .cfm{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .cfm b{{display:block;font:italic 400 21px/1.25 Georgia,serif;color:var(--blue);margin:4px 0 6px}} .cfm .btn{{margin-top:12px}}
+    h,u=hymn(hymn_src('closing')); row('Closing Hymn',h,u,'hy')
+    row('Benediction',E(A.get('benediction','')))
+    note=d.get('p1_special_note') or {}
+    note_title=(note.get('title') or '').strip() if isinstance(note,dict) else ''
+    note_text=(note.get('text') if isinstance(note,dict) else note) or ''
+    note_text=str(note_text).strip()
+    invite=''
+    if note_text:
+        invite=(f'<div class="invite"><b>{E(note_title) if note_title else "Please Remember"}</b>'
+                f'<p>{E(note_text)}</p></div>')
+    rows=[r for r in rows if '<span class="val"></span>' not in r or 'Business' in r]
+    rows=[r.replace('<span class="val"></span>','') for r in rows]
+    ann=[a for a in C.get('announcements',[]) if 'page 4' not in a]
+    up=[]
+    for x in d.get('upcoming',[]):
+        when=x.get('weekly') or (lambda q:f"{q:%a}, {q:%b} {q.day}")(datetime.date.fromisoformat(x['date']))
+        if x.get('date') and x['date']<d['date']: continue
+        sub=(x["title"],clean(x.get("short","")))
+        if up and up[-1][0]==when: up[-1][1].append(sub); continue  # same date: show date once, one line per event
+        up.append((when,[sub]))
+    def li(w,s):
+        if len(s)==1: t,r=s[0]; return f'<li><b>{E(t)}</b><span class="when">{E(w)}</span>'+(f'<span>{E(r)}</span>' if r else '')+'</li>'
+        return f'<li><span class="when">{E(w)}</span>'+''.join(f'<div><b>{E(t)}</b>'+(f'<span>{E(r)}</span>' if r else '')+'</div>' for t,r in s)+'</li>'
+    up=[li(w,s) for w,s in up]
+    cfm=d.get('come_follow_me') or {}
+    kc=d.get('kids_challenge') or {}; mem=d.get('kids_memory_scripture')
+    kimg=''
+    if kids:
+        fn=f'little-disciples-{d["date"]}.png'; dest=f'{R}/this-sunday/{fn}'
+        if os.path.abspath(kids)!=os.path.abspath(dest): shutil.copy(kids,dest)
+        kimg=f'<a class="kids" href="{fn}" data-expires="{d["date"]}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download data-expires="{d["date"]}">Download the kids page</a>'
+    hs=d.get('hymn_spotlight')
+    QUEST=''
+    if d.get('kids_quest_maze'):
+        qtitle=(d.get('kids_quest_maze') or {}).get('title') or 'The Christmas Quest'
+        has_pdf=False
+        if quest_pdf and os.path.exists(quest_pdf):
+            dest=f'{R}/this-sunday/quest-key-{d["date"]}.pdf'
+            if os.path.abspath(quest_pdf)!=os.path.abspath(dest):
+                shutil.copy(quest_pdf, dest)
+            has_pdf=True
+        QUEST=quest_key_block(d['date'], qtitle, has_pdf)
+    S='<div class="sample">SAMPLE · built from the Oct 25 program for preview</div>' if sample else ''
+    CROSSWORD='<a class="xw" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
+    MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meet with the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
+    _cfm=current_week(dt)
+    if _cfm:
+        CFM_CARD=(f'<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json">'
+                  f'<span class="xw-k">Come, Follow Me This Week</span>'
+                  f'<b id="cfm-title">{E(quoted_title(_cfm.get("title","")))}</b>'
+                  f'<small class="note" id="cfm-meta">{E(meta_line(_cfm))}</small>'
+                  f'<a class="btn" id="cfm-link" data-usage-id="cfm:this-week" href="{html.escape(_cfm.get("url",""), quote=True)}" rel="noopener">Open this week’s lesson</a>'
+                  f'</section>')
+    else:
+        CFM_CARD='<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json" hidden></section>'
+    page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow">
+    <title>This Sunday · Farmington Bay 6th Ward</title><meta name="theme-color" content="#005175">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/cover-favicon-32.png?v=cover1">
+    <style>
+    :root{{--ink:#2b2420;--soft:#6d625a;--bg:#faf6f0;--card:#fff;--line:#e8dfd3;--blue:#005175;--gold:#c9a24a;--goldt:#8a6d22}}
+    *{{box-sizing:border-box}} html,body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}}
+    header{{background:linear-gradient(160deg,#005175,#003a55);color:#fff;text-align:center;padding:16px 20px 26px;border-bottom:4px solid var(--gold);border-radius:0 0 22px 22px}}
+    header .back{{display:block;text-align:left;color:#e2c47a;text-decoration:none;font-size:14px;margin-bottom:8px}}
+    .kicker{{font:600 12.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#e2c47a}}
+    h1{{font:italic 400 32px/1.1 Georgia,serif;margin:10px 0 4px}} .mt{{font:400 19px Georgia,serif}} .ast{{font-size:.55em;vertical-align:super;margin-left:2px;opacity:.8}} .upd{{margin:6px 0 0;font:italic 12.5px/1.35 Georgia,serif;opacity:.75}} .upd.sec{{margin:0 0 10px;color:#6b6250;opacity:1}} .meta{{margin-top:10px;font-size:14.5px;opacity:.92}}
+    .sample{{display:inline-block;margin-top:12px;background:#f6ecd2;color:var(--goldt);border:1px dashed var(--gold);border-radius:999px;padding:5px 12px;font:700 11px/1.2 -apple-system,sans-serif;letter-spacing:.06em}}
+    main{{max-width:600px;margin:0 auto;padding:16px 14px 30px}}
+    .lead{{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}}
+    .lead div span{{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}} .lead div b{{font-size:15.5px}}
+    details{{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}}
+    summary{{list-style:none;cursor:pointer;padding:14px 16px;font:italic 400 21px/1.2 Georgia,serif;display:flex;align-items:center;gap:10px}}
+    summary::-webkit-details-marker{{display:none}} summary::after{{content:"›";margin-left:auto;color:var(--gold);font:400 26px/1 sans-serif;transform:rotate(90deg);transition:.2s}}
+    details:not([open]) summary::after{{transform:none}} .in{{padding:0 16px 14px}}
+    ol.order{{list-style:none;margin:0;padding:0}} .order li{{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}}
+    .order .lab{{color:var(--soft);font-size:14px;flex:0 0 auto}} .order .val{{text-align:right;font-weight:600}} .order a{{color:var(--blue);text-decoration:none}}
+    li.hy{{flex-direction:column;gap:3px}} li.hy .val{{text-align:left}}
+    .num{{display:inline-block;min-width:34px;padding:1px 6px;margin-right:4px;border-radius:7px;background:#e3eef4;color:var(--blue);font-size:13px;text-align:center}} .ext{{color:var(--gold)}}
+    .order li.div{{justify-content:center;font:italic 16px Georgia,serif;color:var(--goldt);background:#fbf6ea;border-radius:10px;margin:6px 0;border-top:0}}
+    ul.list{{list-style:none;margin:0;padding:0}} .list li{{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}} .list b{{display:block}} .list .when{{display:block;color:var(--blue);font-weight:600;font-size:13.5px}}
+    .btn{{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px}}
+    .kids img{{display:block;width:100%;max-width:340px;margin:4px auto 0;border:1px solid var(--line);border-radius:10px}}
+    .steps{{margin:8px 0 0;padding-left:20px}} .steps li{{margin:5px 0}} .q{{font:italic 15px/1.45 Georgia,serif}} .note{{color:var(--soft);font-size:13.5px}}
+    .invite{{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbf6ea;text-align:center}}
+    .invite b{{display:block;font:italic 400 18px/1.25 Georgia,serif;color:var(--goldt);margin:0 0 6px}}
+    .invite p{{margin:0;font:italic 15px/1.45 Georgia,serif}}
+    .xw{{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 40px 12px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .xw-k{{display:block;font:600 11.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldt)}} .xw b{{display:block;font:italic 400 19px/1.25 Georgia,serif;margin:5px 0 2px;color:var(--blue)}} .xw small{{display:block;font-size:13.5px;color:var(--soft)}} .xw-go{{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}} .cfm{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .cfm b{{display:block;font:italic 400 21px/1.25 Georgia,serif;color:var(--blue);margin:4px 0 6px}} .cfm .btn{{margin-top:12px}}
+    .quest-key-wrap{{margin:12px 0 4px}} .quest-key{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px}} .quest-key b{{display:block;font:italic 400 19px/1.25 Georgia,serif;color:var(--blue);margin:5px 0 2px}} .quest-key small{{display:block;font-size:13.5px;color:var(--soft)}} .quest-key .btn{{margin-top:12px}} .quest-key.locked b{{color:var(--goldt)}}
 footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36px}}
-@media(min-width:760px){{main{{max-width:720px}} h1{{font-size:40px}}}}
-</style><script src="../expire.js" defer></script><script src="../cfm.js" defer></script><script src="../nav.js" defer></script><script src="../usage.js" defer></script></head><body>
-<header><a class="back" href="../">‹ The Bay 6 Hub</a><div class="kicker">Farmington Bay 6th Ward · This Sunday</div>
-<h1>{E(f"{dt:%A}, {dt:%B} {dt.day}")}<sup class="ast" aria-hidden="true">*</sup></h1><div class="mt">{mtitle}</div><p class="upd"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>
-<div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
-<main>
-<div class="lead"><div><span>Presiding</span><b>{E(A.get("presiding",""))}</b></div><div><span>Conducting</span><b>{E(A.get("conducting",""))}</b></div>
-<div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div></div>
-{MEET}
-<details open><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
-{CFM_CARD}
-<details open><summary><span>Announcements<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ul class="list">{"".join(up)}</ul><a class="btn" href="../events/">See all Upcoming Events</a></div></details>
-<details open><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">A page for children. Think about Jesus as you solve each puzzle.</p>
-{"<ol class='steps'>"+"".join(f"<li>{E(s)}</li>" for s in kc.get("steps",[]))+"</ol>" if kc.get("steps") else ""}
-{f'<p class="q">Scripture to Remember: “{E(mem[0])}” {E(mem[1])}</p>' if mem else ""}{kimg}</div></details>
-'''+(CROSSWORD if os.path.exists(f'{R}/data/crossword/index.json') else '')+f'''
-{f'<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ""}
+    @media(min-width:760px){{main{{max-width:720px}} h1{{font-size:40px}}}}
+    </style><script src="../expire.js" defer></script><script src="../cfm.js" defer></script><script src="../nav.js" defer></script><script src="../usage.js" defer></script></head><body>
+    <header><a class="back" href="../">‹ The Bay 6 Hub</a><div class="kicker">Farmington Bay 6th Ward · This Sunday</div>
+    <h1>{E(f"{dt:%A}, {dt:%B} {dt.day}")}<sup class="ast" aria-hidden="true">*</sup></h1><div class="mt">{mtitle}</div><p class="upd"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>
+    <div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
+    <main>
+    <div class="lead"><div><span>Presiding</span><b>{E(A.get("presiding",""))}</b></div><div><span>Conducting</span><b>{E(A.get("conducting",""))}</b></div>
+    <div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div></div>
+    {MEET}
+    <details open><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
+    {CFM_CARD}
+    <details open><summary><span>Announcements<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ul class="list">{"".join(up)}</ul><a class="btn" href="../events/">See all Upcoming Events</a></div></details>
+    <details open><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">A page for children. Think about Jesus as you solve each puzzle.</p>
+    {"<ol class='steps'>"+"".join(f"<li>{E(s)}</li>" for s in kc.get("steps",[]))+"</ol>" if kc.get("steps") else ""}
+    {f'<p class="q">Scripture to Remember: “{E(mem[0])}” {E(mem[1])}</p>' if mem else ""}{kimg}</div></details>
+    '''+(CROSSWORD if os.path.exists(f'{R}/data/crossword/index.json') else '')+f'''
+    {f'<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ""}
+    {QUEST}
 </main><footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer></body></html>'''
-low=page.lower(); assert not any(b in low for b in BLOCK), 'blocked name present'
-assert not re.search(r'\d{3}[-. ]\d{3}[-. ]\d{4}',re.sub(r'<[^>]+>','',page)), 'phone number present'
-open(f'{R}/this-sunday/index.html','w').write(page)
-# home banner
-p=f'{R}/index.html'; s=open(p).read()
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from build_icons import ICONS
-ban=(f'<!--TS--><a class="ts" href="this-sunday/">{ICONS["this-sunday"]}<span class="ts-k"><span class="ts-label">This Sunday</span>{" · SAMPLE" if sample else ""}<span class="ast" aria-hidden="true">*</span></span>'
-     f'<b>{E(label)} · {mtitle}</b><small>12:00 PM · Program, Hymns, Announcements and Little Disciples</small><em class="ts-upd"><span aria-hidden="true">* </span><span class="ts-note">Updates Saturday evening for Sunday’s sacrament meeting.</span></em><span class="ts-go">›</span></a><!--/TS-->')
-s=re.sub(r'<!--TS-->.*?<!--/TS-->\n?','',s,flags=re.S)
-s=s.replace('<main>\n','<main>\n  '+ban+'\n',1)
-if '.ts .badge' not in s: s=s.replace('  .ts-k {','  .ts .badge { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:54px; height:54px; } .ts { padding-left:80px !important; }\n  .ts-k {',1)
-if '.ts {' not in s: s=s.replace('</style>\n</head>','''  .ts { position:relative; display:block; text-decoration:none; color:#fff; background:linear-gradient(150deg,#005175,#003a55); border:1px solid #c9a24a;
-    border-left:6px solid #c9a24a; border-radius:16px; padding:14px 40px 14px 16px; margin:0 0 12px; box-shadow:0 4px 14px rgba(0,58,85,.25); }
-  .ts-k { display:block; font:600 11.5px/1 Georgia, serif; letter-spacing:.16em; text-transform:uppercase; color:#e2c47a; }
-  .ts b { display:block; font:italic 400 21px/1.25 Georgia, serif; margin:6px 0 3px; } .ts small { display:block; font-size:13.5px; opacity:.9; } .ts-k .ast { margin-left:1px; } .ts-upd { display:block; margin-top:5px; font:italic 11.5px/1.3 Georgia, serif; color:#e2c47a; opacity:.9; }
-  .ts-go { position:absolute; right:14px; top:50%; transform:translateY(-50%); color:#e2c47a; font-size:30px; }
-</style>
-</head>''',1)
-open(p,'w').write(s)
-print('built',d['date'],mtitle)
+    low=page.lower(); assert not any(b in low for b in BLOCK), 'blocked name present'
+    assert not re.search(r'\d{3}[-. ]\d{3}[-. ]\d{4}',re.sub(r'<[^>]+>','',page)), 'phone number present'
+    open(f'{R}/this-sunday/index.html','w').write(page)
+    # home banner
+    p=f'{R}/index.html'; s=open(p).read()
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from build_icons import ICONS
+    ban=(f'<!--TS--><a class="ts" href="this-sunday/">{ICONS["this-sunday"]}<span class="ts-k"><span class="ts-label">This Sunday</span>{" · SAMPLE" if sample else ""}<span class="ast" aria-hidden="true">*</span></span>'
+         f'<b>{E(label)} · {mtitle}</b><small>12:00 PM · Program, Hymns, Announcements and Little Disciples</small><em class="ts-upd"><span aria-hidden="true">* </span><span class="ts-note">Updates Saturday evening for Sunday’s sacrament meeting.</span></em><span class="ts-go">›</span></a><!--/TS-->')
+    s=re.sub(r'<!--TS-->.*?<!--/TS-->\n?','',s,flags=re.S)
+    s=s.replace('<main>\n','<main>\n  '+ban+'\n',1)
+    if '.ts .badge' not in s: s=s.replace('  .ts-k {','  .ts .badge { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:54px; height:54px; } .ts { padding-left:80px !important; }\n  .ts-k {',1)
+    if '.ts {' not in s: s=s.replace('</style>\n</head>','''  .ts { position:relative; display:block; text-decoration:none; color:#fff; background:linear-gradient(150deg,#005175,#003a55); border:1px solid #c9a24a;
+        border-left:6px solid #c9a24a; border-radius:16px; padding:14px 40px 14px 16px; margin:0 0 12px; box-shadow:0 4px 14px rgba(0,58,85,.25); }
+      .ts-k { display:block; font:600 11.5px/1 Georgia, serif; letter-spacing:.16em; text-transform:uppercase; color:#e2c47a; }
+      .ts b { display:block; font:italic 400 21px/1.25 Georgia, serif; margin:6px 0 3px; } .ts small { display:block; font-size:13.5px; opacity:.9; } .ts-k .ast { margin-left:1px; } .ts-upd { display:block; margin-top:5px; font:italic 11.5px/1.3 Georgia, serif; color:#e2c47a; opacity:.9; }
+      .ts-go { position:absolute; right:14px; top:50%; transform:translateY(-50%); color:#e2c47a; font-size:30px; }
+    </style>
+    </head>''',1)
+    open(p,'w').write(s)
+    print('built',d['date'],mtitle)
+
+if __name__ == "__main__":
+    main()
