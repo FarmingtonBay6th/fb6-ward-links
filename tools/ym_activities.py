@@ -14,7 +14,9 @@ never land in the JSON or the .ics. A home ("Ian's House", "Hiller's") becomes
 Dates: explicit dates are trusted. A 2026 date on a row whose other quorum has
 the same month and day in 2027 is treated as a year typo. Priests dates written
 as "Mon D" stay on that day; the year rolls forward only when their own column
-goes backward (December, then January).
+goes backward (December, then January). A clause after a pipe ("Also Thu Jan 7:
+Basketball", "Same night: Stake Hoedown") is its own event. A month-and-day
+span with no clock ("Mar 5-6", "Jul 7-10") is an all-day event, not a time.
 """
 import csv
 import io
@@ -49,6 +51,18 @@ MONTHS = {
     "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
 }
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+MONTH_NAME = (
+    r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
+    r"aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+)
+SPAN_RE = re.compile(rf"\b({MONTH_NAME})\.?\s+(\d{{1,2}})\s*-\s*(\d{{1,2}})\b", re.I)
+SIDE_DATED = re.compile(
+    rf"^(?:also\s+)?(?P<wd>mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|"
+    rf"fri(?:day)?|sat(?:urday)?|sun(?:day)?)\s+(?P<mon>{MONTH_NAME})\.?\s+(?P<day>\d{{1,2}})"
+    rf"\s*(?:,\s*(?P<clock>\d{{1,2}}(?::\d{{2}})?\s*(?:AM|PM)?))?\s*:\s*(?P<body>.+)$",
+    re.I,
+)
+SIDE_SAME = re.compile(r"^same\s+night\s*:\s*(?P<body>.+)$", re.I)
 CATS = {"social": "Social", "intellectual": "Intellectual", "physical": "Physical", "spiritual": "Spiritual"}
 STOP_TOKENS = {
     "combined", "young", "men", "women", "deacons", "deacon", "teachers", "teacher",
@@ -262,20 +276,36 @@ def parse_time(text):
     return start, None, note
 
 
+def looks_like_street(raw):
+    """A house number plus a direction or a capitalized street name. '13 that' is an age, not an address."""
+    text = raw or ""
+    if re.search(r"549\s+S", text, re.I):
+        return False
+    if re.search(r"\b\d{2,5}\s+(?:[NSEW]\b|north\b|south\b|east\b|west\b)", text, re.I):
+        return True
+    return bool(re.search(r"\b\d{2,5}\s+[A-Z][a-z]{2,}", text))
+
+
 def find_time_range(text):
-    match = re.search(r"\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*-\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\b", text or "", re.I)
-    if not match:
-        return None
-    start_mark = match.group(3) or match.group(6)
-    end_mark = match.group(6) or match.group(3)
-    if not match.group(3) and not match.group(6):
-        # "7-10" on a mutual night is evening, including an end hour of 8, 9, or 10.
-        start_mark = end_mark = "PM"
-    start = _clock(int(match.group(1)), int(match.group(2) or 0), start_mark)
-    end = _clock(int(match.group(4)), int(match.group(5) or 0), end_mark)
-    if end <= start:
-        return None
-    return start, end
+    pattern = re.compile(
+        r"\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*-\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\b",
+        re.I,
+    )
+    for match in pattern.finditer(text or ""):
+        prefix = (text or "")[:match.start()]
+        if re.search(rf"(?:{MONTH_NAME})\.?\s*$", prefix, re.I):
+            continue
+        start_mark = match.group(3) or match.group(6)
+        end_mark = match.group(6) or match.group(3)
+        if not match.group(3) and not match.group(6):
+            # "7-10" on a mutual night is evening, including an end hour of 8, 9, or 10.
+            start_mark = end_mark = "PM"
+        start = _clock(int(match.group(1)), int(match.group(2) or 0), start_mark)
+        end = _clock(int(match.group(4)), int(match.group(5) or 0), end_mark)
+        if end <= start:
+            continue
+        return start, end
+    return None
 
 
 def explicit_clocks(text):
@@ -321,7 +351,7 @@ def sanitize_location(text):
     for pattern, label, query in PLACES:
         if pattern.search(raw):
             return label, "public", query
-    if re.search(r"\d{2,5}\s+\w+", raw) and not re.search(r"549\s+S", raw, re.I):
+    if looks_like_street(raw):
         return HOME_LOCATION, "home", ""
     return spell(raw), "public", ""
 
@@ -414,10 +444,23 @@ def specific_words(title):
     return squash(text)
 
 
+def strip_asides(text):
+    """Drop date spans and audience notes. 'Mar 5-6' is a span, not part of the name."""
+    text = SPAN_RE.sub(" ", text or "")
+    text = re.sub(
+        r"\(\s*(?:for\s+all\s+youth|for\s+high\s+school[^)]*|youth\s+ages[^)]*|trek\s+preparation\s+activity)\s*\)",
+        " ",
+        text,
+        flags=re.I,
+    )
+    text = re.sub(r"\(\s*\)", " ", text)
+    return squash(text)
+
+
 def polish_title(title, kind, status, blob):
     if status in {"holiday", "none"}:
         return polish_cancel(blob or title)
-    title = spell(strip_home_words(title))
+    title = strip_asides(spell(strip_home_words(title)))
     title = title.replace('"', "").replace("?", "")
     title = re.sub(r"\bwith\s+[A-Z][a-z]+\b", "", title)
     title = re.sub(r"\b\d{1,2}(?::\d{2})?\s*(?:AM|PM)\b", "", title, flags=re.I)
@@ -494,9 +537,111 @@ def extract_place(text):
             if label in {"Temple", "Camp", "Park", "Pool"} and is_blankish(raw):
                 continue
             return label, "public", query
-    if re.search(r"\d{2,5}\s+[A-Za-z]", raw) and not re.search(r"549\s+S", raw, re.I):
+    if looks_like_street(raw):
         return HOME_LOCATION, "home", ""
     return "", "", ""
+
+
+def combined_only(text):
+    raw = clean(text)
+    if not raw or specific_words(raw):
+        return False
+    return bool(combined_kind(raw))
+
+
+def unpack_side_body(body):
+    """Split 'Basketball 6:30pm (Church)' into a title, a place, and a clock."""
+    text = clean(body)
+    location = ""
+
+    def repl(match):
+        nonlocal location
+        inner = clean(match.group(1))
+        if re.search(r"for all youth|high school|youth ages|trek preparation", inner, re.I):
+            return ""
+        if looks_like_place(inner) or re.fullmatch(r"church|temple|park|pool|camp", inner, re.I):
+            if not location:
+                location = inner
+            return ""
+        if re.fullmatch(r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?", inner):
+            return ""
+        return " " + inner + " "
+
+    text = squash(re.sub(r"\(([^)]*)\)", repl, text))
+    at = re.search(r"\s(?:@|at)\s+(.+)$", text, re.I)
+    if at:
+        if not location:
+            location = clean(re.sub(r"\([^)]*\)", "", at.group(1)))
+        text = clean(text[:at.start()])
+    clock = ""
+    found = re.search(r"\b(\d{1,2}(?::\d{2})?\s*(?:AM|PM))\b", text, re.I)
+    if found:
+        clock = found.group(1)
+        text = squash(text[:found.start()] + " " + text[found.end():])
+    return text, location, clock
+
+
+def parse_side_clause(part):
+    match = SIDE_SAME.match(clean(part))
+    if match:
+        body, location, clock = unpack_side_body(match.group("body"))
+        return {"same": True, "body": body, "location": location, "clock": clock}
+    match = SIDE_DATED.match(clean(part))
+    if not match:
+        return None
+    month = MONTHS.get(match.group("mon").lower())
+    if not month:
+        return None
+    body, location, clock = unpack_side_body(match.group("body"))
+    return {
+        "same": False,
+        "month": month,
+        "day": int(match.group("day")),
+        "body": body,
+        "location": location,
+        "clock": clock or clean(match.group("clock") or ""),
+    }
+
+
+def split_clauses(text):
+    """The text before a pipe is this night. Later 'Also …' and 'Same night:' clauses are separate."""
+    raw = clean(text)
+    parts = [clean(part) for part in re.split(r"\s*\|\s*", raw) if clean(part)]
+    if len(parts) < 2:
+        return raw, []
+    main = [parts[0]]
+    sides = []
+    for part in parts[1:]:
+        side = parse_side_clause(part)
+        if side:
+            sides.append(side)
+        else:
+            main.append(part)
+    return clean(" | ".join(main)), sides
+
+
+def note_date(anchor, month, day):
+    best = None
+    for year in (anchor.year - 1, anchor.year, anchor.year + 1):
+        candidate = safe_date(year, month, day)
+        if candidate is None:
+            continue
+        if best is None or abs((candidate - anchor).days) < abs((best - anchor).days):
+            best = candidate
+    return best
+
+
+def span_end(text, start):
+    match = SPAN_RE.search(text or "")
+    if not match or start is None:
+        return None
+    month = MONTHS.get(match.group(1).lower())
+    if month != start.month:
+        return None
+    end_day = int(match.group(3))
+    if end_day < start.day:
+        return None
+    return safe_date(start.year, month, end_day)
 
 
 def pick_sources(location, description):
@@ -516,9 +661,10 @@ def pick_sources(location, description):
         return loc_text, "", "cancel"
     # A pure place ("Church", "Heber Valley Camp") is not the activity name.
     # "Pool Party at Loves" and "Walk to the Temple" stay the activity name.
+    # "Winter Camp" with only a "Combined YM/YW" note is the activity name.
     if loc_text and looks_like_place(loc_text):
         place_source = loc_text
-        if desc_text or bare_place(loc_text):
+        if (desc_text or bare_place(loc_text)) and not (combined_only(desc_text) and not bare_place(loc_text)):
             loc_text = ""
     if desc_text and looks_like_place(desc_text) and not place_source:
         place_source = desc_text
@@ -582,7 +728,8 @@ def choose_copy(location, category, description, day):
         query = place_query
         title = polish_title(title_source, kind, status, blob)
         # "Service - Beth Jung, UT Food Bank" → drop the person's name, keep the activity.
-        title = re.sub(r"(?:\s*-\s*|,\s*)[A-Z][a-z]+\s+[A-Z][a-z]+(?=\s*,|\s+-|$)", "", title)
+        # A hyphen inside a name ("Pre-Trek") is not that separator.
+        title = re.sub(r"(?:\s+-\s+|,\s+)[A-Z][a-z]+\s+[A-Z][a-z]+(?=\s*,|\s+-|$)", "", title)
         title = squash(title)
         if place and place not in {TBD, HOME_LOCATION, CHURCH, "Temple", "Camp", "Park", "Pool", ""}:
             without_place = squash(re.sub(re.escape(place), " ", title, flags=re.I))
@@ -624,6 +771,73 @@ def choose_copy(location, category, description, day):
         "details": "" if status in {"none", "holiday", "tbd"} else details,
         "blob": blob,
     }
+
+
+def raw_event_from_cell(cell, start, end):
+    """One quorum cell, or one 'Also' / 'Same night' clause, as a raw event. None when the cell is blank."""
+    copy = choose_copy(cell["location"], cell["category"], cell["description"], start)
+    for field in ("title", "location", "details"):
+        copy[field] = scrub_coordinator_words(copy[field], cell.get("coordinator") or "")
+    if copy["title"].islower():
+        copy["title"] = copy["title"].title()
+    if copy["status"] == "skip":
+        return None, True
+    if copy["status"] == "activity" and copy["title"] in {"", "Young Men Activity"} and not clean(cell["location"]) and not clean(cell["description"]):
+        return None, True
+    if not any(clean(cell.get(key)) for key in ("location", "category", "description")):
+        return None, True
+    start_clock, end_clock, time_note = parse_time(cell["time"])
+    # Clocks written on the activity itself ("6:30pm", "7-10") override the
+    # default mutual time. A discarded description must not move the clock.
+    body_text = " ".join(part for part in (cell["description"], cell["location"], copy["title"]) if part)
+    if weekday_conflict(cell["description"], start):
+        body_text = " ".join(part for part in (cell["location"], copy["title"]) if part)
+    ranged = find_time_range(body_text) if not time_note else None
+    clocks = explicit_clocks(body_text)
+    if ranged:
+        start_clock, end_clock = ranged
+    elif clocks and not time_note:
+        start_clock = clocks[0]
+        end_clock = None
+    if time_note and not weekday_conflict(time_note, start):
+        copy["details"] = squash(" ".join(part for part in (copy["details"], time_note) if part))
+    spanned = span_end(f"{cell['location']} {cell['description']}", start) if not start_clock and not clean(cell["time"]) else None
+    assumed = False
+    if spanned:
+        end = spanned
+        all_day = True
+        start_clock = None
+        end_clock = None
+    else:
+        all_day = start != end and not start_clock
+        if not all_day and not start_clock:
+            start_clock = (19, 0)
+            assumed = True
+        if start_clock and not end_clock and not all_day:
+            end_hour = start_clock[0] + 1
+            end_clock = (end_hour, start_clock[1]) if end_hour < 24 else (23, 59)
+    label = ""
+    if all_day:
+        label = ""
+    elif start_clock and end_clock and (end_clock[0] != start_clock[0] + 1 or end_clock[1] != start_clock[1] or ranged):
+        label = f"{format_clock(*start_clock)} – {format_clock(*end_clock)}"
+    elif start_clock:
+        label = format_clock(*start_clock)
+        if assumed:
+            label += " (Usual Mutual Time)"
+    return {
+        "date": start.isoformat(),
+        "endDate": end.isoformat() if end != start else "",
+        "quorums": [cell["quorum"]],
+        "allDay": all_day,
+        "startClock": start_clock,
+        "endClock": end_clock,
+        "time": label,
+        "timeAssumed": assumed,
+        "corrected": bool(cell.get("corrected")),
+        "note": bool(cell.get("note")),
+        **{key: copy[key] for key in ("title", "location", "map", "category", "status", "combined", "details")},
+    }, False
 
 
 def parse_sheet(text):
@@ -705,66 +919,39 @@ def parse_sheet(text):
                     )
                 else:
                     end = end_guess
-            copy = choose_copy(cell["location"], cell["category"], cell["description"], start)
-            for field in ("title", "location", "details"):
-                copy[field] = scrub_coordinator_words(copy[field], cell["coordinator"])
-            if copy["title"].islower():
-                copy["title"] = copy["title"].title()
-            if copy["status"] == "skip":
+            loc_main, loc_sides = split_clauses(cell["location"])
+            desc_main, desc_sides = split_clauses(cell["description"])
+            main = dict(cell)
+            main["location"] = loc_main
+            main["description"] = desc_main
+            built, blank = raw_event_from_cell(main, start, end)
+            if blank:
                 skipped_blank += 1
-                continue
-            if copy["status"] == "activity" and copy["title"] in {"", "Young Men Activity"} and not clean(cell["location"]) and not clean(cell["description"]):
-                skipped_blank += 1
-                continue
-            if not any(clean(cell[key]) for key in ("location", "category", "description")):
-                skipped_blank += 1
-                continue
-            start_clock, end_clock, time_note = parse_time(cell["time"])
-            # Clocks written on the activity itself ("6:30pm", "7-10") override the
-            # default mutual time. A discarded description must not move the clock.
-            body_text = " ".join(part for part in (cell["description"], cell["location"], copy["title"]) if part)
-            if weekday_conflict(cell["description"], start):
-                body_text = " ".join(part for part in (cell["location"], copy["title"]) if part)
-            ranged = find_time_range(body_text) if not time_note else None
-            clocks = explicit_clocks(body_text)
-            if ranged:
-                start_clock, end_clock = ranged
-            elif clocks and not time_note:
-                start_clock = clocks[0]
-                end_clock = None
-            if time_note and not weekday_conflict(time_note, start):
-                copy["details"] = squash(" ".join(part for part in (copy["details"], time_note) if part))
-            all_day = start != end and not start_clock
-            assumed = False
-            if not all_day and not start_clock:
-                start_clock = (19, 0)
-                assumed = True
-            if start_clock and not end_clock and not all_day:
-                end_hour = start_clock[0] + 1
-                end_clock = (end_hour, start_clock[1]) if end_hour < 24 else (23, 59)
-            label = ""
-            if all_day:
-                label = ""
-            elif start_clock and end_clock and (end_clock[0] != start_clock[0] + 1 or end_clock[1] != start_clock[1] or ranged):
-                label = f"{format_clock(*start_clock)} – {format_clock(*end_clock)}"
-            elif start_clock:
-                label = format_clock(*start_clock)
-                if assumed:
-                    label += " (Usual Mutual Time)"
-            if cell.get("corrected"):
-                pass
-            raw_events.append({
-                "date": start.isoformat(),
-                "endDate": end.isoformat() if end != start else "",
-                "quorums": [cell["quorum"]],
-                "allDay": all_day,
-                "startClock": start_clock,
-                "endClock": end_clock,
-                "time": label,
-                "timeAssumed": assumed,
-                "corrected": bool(cell.get("corrected")),
-                **{key: copy[key] for key in ("title", "location", "map", "category", "status", "combined", "details")},
-            })
+            elif built:
+                raw_events.append(built)
+            for side in loc_sides + desc_sides:
+                if side["same"]:
+                    side_start = start
+                else:
+                    side_start = note_date(start, side["month"], side["day"])
+                if side_start is None:
+                    uninterpreted.append(
+                        f"{QUORUM_LABEL[cell['quorum']]} extra date not a real day: {side.get('month')}/{side.get('day')}"
+                    )
+                    continue
+                side_cell = {
+                    "quorum": cell["quorum"],
+                    "time": side["clock"],
+                    "location": side["location"],
+                    "coordinator": cell["coordinator"],
+                    "category": "",
+                    "description": side["body"],
+                    "note": True,
+                    "corrected": False,
+                }
+                built, blank = raw_event_from_cell(side_cell, side_start, side_start)
+                if built:
+                    raw_events.append(built)
 
     events = combine_events(raw_events)
     for event in events:
@@ -773,6 +960,7 @@ def parse_sheet(text):
         event.pop("startClock", None)
         event.pop("endClock", None)
         event.pop("corrected", None)
+        event.pop("note", None)
     events.sort(key=lambda event: (event["date"], event.get("start") or "", event["title"], event["id"]))
     # De-duplicate ids after the sort.
     seen = {}
@@ -929,14 +1117,17 @@ def merge_bucket(bucket):
     location, map_query = pick_location(bucket)
     category = next((event["category"] for event in bucket if event["category"]), "")
     details = next((event["details"] for event in bucket if event["details"]), "")
-    timed = [event for event in bucket if not event["allDay"] and not event["timeAssumed"]]
+    # A dated row's clock wins over a clock that was only mentioned in an "Also" note.
+    pool = [event for event in bucket if not event.get("note")] or bucket
+    timed = [event for event in pool if not event["allDay"] and not event["timeAssumed"]]
     ranged = [event for event in timed if event.get("endClock") and event.get("startClock") and event["endClock"] != (event["startClock"][0] + 1, event["startClock"][1])]
-    chosen = ranged[0] if ranged else (timed[0] if timed else bucket[0])
+    chosen = ranged[0] if ranged else (timed[0] if timed else pool[0])
     if kind in {"ym", "ymyw", "stake"} or status == "holiday":
         quorums = list(ALL_QUORUMS)
     if re.search(r"stake\s+(youth|young men)", title, re.I):
         kind = kind or "stake"
         quorums = list(ALL_QUORUMS)
+    quorums = [quorum for quorum in QUORUMS if quorum in quorums]
     return {
         "date": chosen["date"],
         "endDate": chosen["endDate"],
@@ -1208,7 +1399,8 @@ def main(argv):
     if argv[1] == "--ics":
         document = load_document()
         ICS_PATH.write_text(to_ics(document["events"]), encoding="utf-8")
-        errors = validate_ics(ICS_PATH.read_text(encoding="utf-8"))
+        # read_text translates CRLF to LF, so the line-break check has to see the bytes.
+        errors = validate_ics(ICS_PATH.read_bytes().decode("utf-8"))
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1

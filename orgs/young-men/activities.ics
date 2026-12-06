@@ -56,7 +56,7 @@ DTSTART:20260206T013000Z
 DTEND:20260206T023000Z
 SUMMARY:Basketball
 LOCATION:Ward Meetinghouse\, 549 S 1525 W\, Farmington
-DESCRIPTION:Priests · Physical
+DESCRIPTION:Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2026-02-07-baptisms@bay6hub
@@ -65,7 +65,7 @@ DTSTART:20260208T020000Z
 DTEND:20260208T030000Z
 SUMMARY:Baptisms
 LOCATION:Layton Utah Temple
-DESCRIPTION:Priests · Spiritual
+DESCRIPTION:Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2026-02-11-lifting-night@bay6hub
@@ -171,7 +171,7 @@ DTSTART:20260307T144500Z
 DTEND:20260307T154500Z
 SUMMARY:Baptisms Bountiful
 LOCATION:Bountiful Utah Temple
-DESCRIPTION:Priests · Spiritual
+DESCRIPTION:Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2026-03-11-lunch@bay6hub
@@ -742,19 +742,11 @@ SUMMARY:Volleyball
 DESCRIPTION:Teachers
 END:VEVENT
 BEGIN:VEVENT
-UID:ym-2026-11-18-combined-young-men-and-young-women-turkey-bowl@bay6hub
+UID:ym-2026-11-18-combined-young-men-relay-races@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20261119T020000Z
 DTEND:20261119T030000Z
-SUMMARY:Combined Young Men and Young Women: Turkey Bowl
-DESCRIPTION:Deacons\, Teachers\, Priests
-END:VEVENT
-BEGIN:VEVENT
-UID:ym-2026-11-18-combined-young-men-relay-race@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20261119T020000Z
-DTEND:20261119T030000Z
-SUMMARY:Combined Young Men: Relay Race
+SUMMARY:Combined Young Men: Relay Races
 DESCRIPTION:Deacons\, Teachers\, Priests · Social
 END:VEVENT
 BEGIN:VEVENT
@@ -766,20 +758,12 @@ SUMMARY:No Activity — Thanksgiving
 DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
-UID:ym-2026-12-02-combined-young-men-scavenger-hunt@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20261203T020000Z
-DTEND:20261203T030000Z
-SUMMARY:Combined Young Men: Scavenger Hunt
-DESCRIPTION:Deacons\, Teachers\, Priests · Social
-END:VEVENT
-BEGIN:VEVENT
 UID:ym-2026-12-02-combined-young-men-service-scavenger-hunt@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20261203T020000Z
 DTEND:20261203T030000Z
 SUMMARY:Combined Young Men: Service Scavenger Hunt
-DESCRIPTION:Deacons\, Teachers\, Priests · Spiritual
+DESCRIPTION:Deacons\, Teachers\, Priests · Social
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2026-12-09-flo-rider@bay6hub
@@ -808,11 +792,11 @@ LOCATION:Temple Square
 DESCRIPTION:Teachers
 END:VEVENT
 BEGIN:VEVENT
-UID:ym-2026-12-16-service-scavenger-hunt@bay6hub
+UID:ym-2026-12-16-combined-young-men-and-young-women-service-proje@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20261217T020000Z
 DTEND:20261217T030000Z
-SUMMARY:Service Scavenger Hunt
+SUMMARY:Combined Young Men and Young Women: Service Project
 DESCRIPTION:Deacons\, Teachers\, Priests · Spiritual
 END:VEVENT
 BEGIN:VEVENT
@@ -846,15 +830,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270107T020000Z
 DTEND:20270107T030000Z
 SUMMARY:Combined Young Men: Glow in the Dark Volleyball
-DESCRIPTION:Deacons\, Teachers\, Priests
-END:VEVENT
-BEGIN:VEVENT
-UID:ym-2027-01-06-winter-camp@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20270107T020000Z
-DTEND:20270107T030000Z
-SUMMARY:Winter Camp
-DESCRIPTION:Deacons · Physical
+DESCRIPTION:Deacons\, Teachers\, Priests · Physical
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-01-07-basketball@bay6hub
@@ -881,21 +857,13 @@ SUMMARY:Basketball
 DESCRIPTION:Priests
 END:VEVENT
 BEGIN:VEVENT
-UID:ym-2027-01-20-combined-young-men-and-young-women@bay6hub
+UID:ym-2027-01-20-combined-young-men-and-young-women-winter-camp@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20270121T020000Z
 DTEND:20270121T030000Z
-SUMMARY:Combined Young Men and Young Women
+SUMMARY:Combined Young Men and Young Women: Winter Camp
 LOCATION:Camp
-DESCRIPTION:Deacons\, Teachers\, Priests
-END:VEVENT
-BEGIN:VEVENT
-UID:ym-2027-01-20-glow-in-the-dark-volleyball@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20270121T020000Z
-DTEND:20270121T030000Z
-SUMMARY:Glow in the Dark Volleyball
-DESCRIPTION:Deacons · Physical
+DESCRIPTION:Deacons\, Teachers\, Priests · Physical
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-01-21-basketball@bay6hub
@@ -906,12 +874,12 @@ SUMMARY:Basketball
 DESCRIPTION:Priests
 END:VEVENT
 BEGIN:VEVENT
-UID:ym-2027-01-24-trek-fireside@bay6hub
+UID:ym-2027-01-24-pre-trek-fireside@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20270125T020000Z
 DTEND:20270125T030000Z
-SUMMARY:Trek Fireside
-DESCRIPTION:Priests
+SUMMARY:Pre-Trek Fireside
+DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-01-28-basketball@bay6hub
@@ -927,15 +895,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270204T020000Z
 DTEND:20270204T030000Z
 SUMMARY:Combined Young Men: Pizza Making
-DESCRIPTION:Deacons\, Teachers\, Priests
-END:VEVENT
-BEGIN:VEVENT
-UID:ym-2027-02-03-flowrider@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20270204T020000Z
-DTEND:20270204T030000Z
-SUMMARY:FlowRider
-DESCRIPTION:Deacons · Physical
+DESCRIPTION:Deacons\, Teachers\, Priests · Intellectual
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-02-17-combined-young-men-and-young-women-flowrider@bay6hub
@@ -943,23 +903,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270218T020000Z
 DTEND:20270218T030000Z
 SUMMARY:Combined Young Men and Young Women: FlowRider
-DESCRIPTION:Deacons\, Teachers\, Priests
-END:VEVENT
-BEGIN:VEVENT
-UID:ym-2027-02-17-pizza-making@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20270218T020000Z
-DTEND:20270218T030000Z
-SUMMARY:Pizza Making
-DESCRIPTION:Deacons · Intellectual
-END:VEVENT
-BEGIN:VEVENT
-UID:ym-2027-03-03-career-night@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20270304T020000Z
-DTEND:20270304T030000Z
-SUMMARY:Career Night
-DESCRIPTION:Deacons · Intellectual
+DESCRIPTION:Deacons\, Teachers\, Priests · Physical
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-03-03-combined-young-men-fsy-magazine@bay6hub
@@ -967,7 +911,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270304T020000Z
 DTEND:20270304T030000Z
 SUMMARY:Combined Young Men: FSY Magazine
-DESCRIPTION:Deacons\, Teachers\, Priests
+DESCRIPTION:Deacons\, Teachers\, Priests · Spiritual
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-03-05-camp-helaman@bay6hub
@@ -975,7 +919,7 @@ DTSTAMP:20261110T160000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270307
 SUMMARY:Camp Helaman
-DESCRIPTION:Priests
+DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-03-17-combined-young-men-and-young-women-career-night@bay6hub
@@ -983,15 +927,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270318T010000Z
 DTEND:20270318T020000Z
 SUMMARY:Combined Young Men and Young Women: Career Night
-DESCRIPTION:Deacons\, Teachers\, Priests
-END:VEVENT
-BEGIN:VEVENT
-UID:ym-2027-03-17-fsy-magazine-activity@bay6hub
-DTSTAMP:20261110T160000Z
-DTSTART:20270318T010000Z
-DTEND:20270318T020000Z
-SUMMARY:FSY Magazine Activity
-DESCRIPTION:Deacons · Spiritual
+DESCRIPTION:Deacons\, Teachers\, Priests · Intellectual
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-03-31-slip-n-slide-kickball@bay6hub
@@ -1007,7 +943,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270408T010000Z
 DTEND:20270408T020000Z
 SUMMARY:Combined Young Men: FSY Magazine
-DESCRIPTION:Deacons\, Teachers\, Priests
+DESCRIPTION:Deacons\, Teachers\, Priests · Spiritual
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-04-14-fsy-magazine-activity@bay6hub
@@ -1026,12 +962,12 @@ SUMMARY:Combined Young Men and Young Women: Missionary Night
 DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
-UID:ym-2027-04-21-trek-hoedown@bay6hub
+UID:ym-2027-04-21-stake-hoedown@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20270422T010000Z
 DTEND:20270422T020000Z
-SUMMARY:Trek Hoedown
-DESCRIPTION:Priests
+SUMMARY:Stake Hoedown
+DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-05-05-combined-young-men-fsy-magazine@bay6hub
@@ -1039,7 +975,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270506T010000Z
 DTEND:20270506T020000Z
 SUMMARY:Combined Young Men: FSY Magazine
-DESCRIPTION:Deacons\, Teachers\, Priests
+DESCRIPTION:Deacons\, Teachers\, Priests · Spiritual
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-05-05-stake-youth-sports-night@bay6hub
@@ -1055,7 +991,7 @@ DTSTAMP:20261110T160000Z
 DTSTART:20270520T010000Z
 DTEND:20270520T020000Z
 SUMMARY:Combined Young Men and Young Women: Slip 'n Slide Kickball
-DESCRIPTION:Deacons\, Teachers\, Priests
+DESCRIPTION:Deacons\, Teachers\, Priests · Social
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-06-02-stake-youth-pool-party@bay6hub
@@ -1066,12 +1002,12 @@ SUMMARY:Stake Youth Pool Party
 DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
-UID:ym-2027-06-27-temple-open-house@bay6hub
+UID:ym-2027-06-27-salt-lake-temple-open-house@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20270628T010000Z
 DTEND:20270628T020000Z
-SUMMARY:Temple Open House
-DESCRIPTION:Priests
+SUMMARY:Salt Lake Temple Open House
+DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-07-07-trek@bay6hub
@@ -1079,14 +1015,14 @@ DTSTAMP:20261110T160000Z
 DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270711
 SUMMARY:Trek
-DESCRIPTION:Priests
+DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 BEGIN:VEVENT
 UID:ym-2027-08-22-post-trek-fireside@bay6hub
 DTSTAMP:20261110T160000Z
 DTSTART:20270823T010000Z
 DTEND:20270823T020000Z
-SUMMARY:Post Trek Fireside
-DESCRIPTION:Priests
+SUMMARY:Post-Trek Fireside
+DESCRIPTION:Deacons\, Teachers\, Priests
 END:VEVENT
 END:VCALENDAR

@@ -69,6 +69,69 @@ class DateNormalizationTests(unittest.TestCase):
         self.assertEqual(day[0]["quorums"], list(ym.ALL_QUORUMS))
 
 
+NOTES = """Activity Date,Time,Location,Coordinators (YM/Advisor),Category,Activity Description,Activity Date,Time,Location,Coordinators (YM/Advisor),Category,Activity Description,Activity Date,Time,Location,Coordinators (YM/Advisor),Category,Activity Description
+1/6/2027,7:00 PM,Glow in the Dark Volleyball,Deacons,Physical,Combined YM,1/6/2027,,Glow in the Dark Vball,Deacons,,Combined YM,1/6/2027,7:00 PM,,Deacons,Physical,Combined YM: Glow in the Dark Volleyball | Also Thu Jan 7: Basketball
+1/20/2027,7:00 PM,Winter Camp,N/A,Physical,Combined YM/YW,1/20/2027,,Camp,N/A,,Combined YM/YW,1/20/2027,,,N/A,Physical,Combined YM/YW: Camp | Also Thu Jan 21: Basketball
+1/24/2027,,Pre-Trek Fireside,,,,1/24/2027,,Pre-Trek Fireside,,,,1/24/2027,,,,,Pre-Trek Fireside
+3/5/2027,,"Camp Helaman, Mar 5-6 (for high school age youth)",,,,3/5/2027,,"Camp Helaman, Mar 5-6 (for high school age youth)",,,,3/5/2027,,,,,"Camp Helaman, Mar 5-6 (for high school age youth)"
+4/21/2027,7:00 PM,Missionary Night,Gatherers,,Combined YM/YW | Same night: Stake Hoedown (trek preparation activity),4/21/2027,,Missionary Night,Gatherers,,Combined YM/YW | Same night: Stake Hoedown (trek preparation activity),4/21/2027,7:00 PM,,Gatherers,,Combined YM/YW: Missionary Night | Same night: Stake Hoedown (trek preparation activity)
+7/7/2027,,"Trek, Jul 7-10 (Youth ages 13 that turn 14 in 2027 - age 18)",,,,7/7/2027,,"Trek, Jul 7-10 (Youth ages 13 that turn 14 in 2027 - age 18)",,,,7/7/2027,,,,,"Trek, Jul 7-10 (Youth ages 13 that turn 14 in 2027 - age 18)"
+8/22/2027,,Post-Trek Fireside,,,,8/22/2027,,Post-Trek Fireside,,,,8/22/2027,,,,,Post-Trek Fireside
+"""
+
+
+class SheetNoteTests(unittest.TestCase):
+    def setUp(self):
+        self.events = ym.parse_sheet(NOTES)["events"]
+
+    def on(self, day):
+        return [event for event in self.events if event["date"] == day]
+
+    def test_also_clause_is_its_own_night_and_does_not_rename_the_combined_activity(self):
+        glow = self.on("2027-01-06")
+        self.assertEqual(len(glow), 1)
+        self.assertEqual(glow[0]["title"], "Combined Young Men: Glow in the Dark Volleyball")
+        self.assertNotIn("Winter", glow[0]["title"])
+        ball = self.on("2027-01-07")
+        self.assertEqual(len(ball), 1)
+        self.assertEqual(ball[0]["quorums"], ["priests-quorum"])
+        self.assertEqual(ball[0]["title"], "Basketball")
+        camp = self.on("2027-01-20")
+        self.assertEqual(len(camp), 1)
+        self.assertIn("Winter Camp", camp[0]["title"])
+        self.assertNotIn("Volleyball", camp[0]["title"])
+        self.assertEqual(self.on("2027-01-21")[0]["title"], "Basketball")
+
+    def test_pre_and_post_trek_keep_their_names_for_every_quorum(self):
+        pre = self.on("2027-01-24")
+        self.assertEqual(pre[0]["title"], "Pre-Trek Fireside")
+        self.assertEqual(pre[0]["quorums"], list(ym.ALL_QUORUMS))
+        post = self.on("2027-08-22")
+        self.assertEqual(post[0]["title"], "Post-Trek Fireside")
+        self.assertEqual(post[0]["quorums"], list(ym.ALL_QUORUMS))
+
+    def test_month_span_is_all_day_and_an_age_is_not_a_home(self):
+        camp = self.on("2027-03-05")[0]
+        self.assertEqual(camp["title"], "Camp Helaman")
+        self.assertEqual(camp["endDate"], "2027-03-06")
+        self.assertTrue(camp["allDay"])
+        self.assertNotEqual(camp["location"], ym.HOME_LOCATION)
+        trek = self.on("2027-07-07")[0]
+        self.assertEqual(trek["title"], "Trek")
+        self.assertEqual(trek["endDate"], "2027-07-10")
+        self.assertTrue(trek["allDay"])
+        self.assertNotEqual(trek["location"], ym.HOME_LOCATION)
+
+    def test_same_night_clause_stays_a_second_event(self):
+        night = self.on("2027-04-21")
+        titles = sorted(event["title"] for event in night)
+        self.assertEqual(titles, [
+            "Combined Young Men and Young Women: Missionary Night",
+            "Stake Hoedown",
+        ])
+        self.assertTrue(all(event["quorums"] == list(ym.ALL_QUORUMS) for event in night))
+
+
 class PrivacyTests(unittest.TestCase):
     def setUp(self):
         self.events = ym.parse_sheet(SHEET)["events"]
@@ -85,7 +148,8 @@ class PrivacyTests(unittest.TestCase):
 
     def test_published_file_has_no_home_nicknames(self):
         text = (ROOT / "data" / "ym-activities.json").read_text(encoding="utf-8")
-        for secret in ("Ian's", "Hiller", "Christensen", "Haun", "Daily's", "Loves", "Beth Jung", "Jenkins", "Hyatt"):
+        for secret in ("Ian's", "Hiller", "Christensen", "Haun", "Daily's", "Loves", "Beth Jung", "Jenkins", "Hyatt",
+                       "Williams", "Wyatt Williams", "Justin Huff", "Cody Sorenson"):
             self.assertNotIn(secret, text)
         events = json.dumps(json.loads(text)["events"])
         self.assertNotIn("Coordinator", events)

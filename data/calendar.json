@@ -127,16 +127,6 @@
    "ymQuorum": "all"
   },
   {
-   "id": "ym20261216servicescavengerhunt",
-   "title": "Service Scavenger Hunt",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-16T19:00:00-07:00",
-   "end": "2026-12-16T20:00:00-07:00",
-   "ymQuorum": "all"
-  },
-  {
    "id": "0000000000000000000000175810952calendarC",
    "title": "Ward Temple Night",
    "calendar": "Farmington 6th Ward",
@@ -258,16 +248,6 @@
    "start": "2027-01-06T19:00:00-07:00",
    "end": "2027-01-06T20:00:00-07:00",
    "ymQuorum": "all"
-  },
-  {
-   "id": "ym20270106wintercamp",
-   "title": "Deacons: Winter Camp",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2027-01-06T19:00:00-07:00",
-   "end": "2027-01-06T20:00:00-07:00",
-   "ymQuorum": "deacons-quorum"
   },
   {
    "id": "0000000000000000000000177613152calendarC",
@@ -400,24 +380,14 @@
    "end": "2027-01-19T19:00:00-07:00"
   },
   {
-   "id": "ym20270120combinedyoungmenandyoungwomen",
-   "title": "Combined Young Men and Young Women",
+   "id": "ym20270120combinedyoungmenandyoungwomenw",
+   "title": "Combined Young Men and Young Women: Winter Camp",
    "calendar": "Young Men",
    "location": "Camp",
    "allDay": false,
    "start": "2027-01-20T19:00:00-07:00",
    "end": "2027-01-20T20:00:00-07:00",
    "ymQuorum": "all"
-  },
-  {
-   "id": "ym20270120glowinthedarkvolleyball",
-   "title": "Deacons: Glow in the Dark Volleyball",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2027-01-20T19:00:00-07:00",
-   "end": "2027-01-20T20:00:00-07:00",
-   "ymQuorum": "deacons-quorum"
   },
   {
    "id": "0000000000000000000000177613154calendarC",
@@ -558,16 +528,6 @@
    "ymQuorum": "all"
   },
   {
-   "id": "ym20270203flowrider",
-   "title": "Deacons: FlowRider",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2027-02-03T19:00:00-07:00",
-   "end": "2027-02-03T20:00:00-07:00",
-   "ymQuorum": "deacons-quorum"
-  },
-  {
    "id": "0000000000000000000000177613156calendarC",
    "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
@@ -669,16 +629,6 @@
    "ymQuorum": "all"
   },
   {
-   "id": "ym20270217pizzamaking",
-   "title": "Deacons: Pizza Making",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2027-02-17T19:00:00-07:00",
-   "end": "2027-02-17T20:00:00-07:00",
-   "ymQuorum": "deacons-quorum"
-  },
-  {
    "id": "0000000000000000000000177613158calendarC",
    "title": "Interfaith Holy Week Choir and Orchestra rehearsal",
    "calendar": "Stake Activities",
@@ -722,16 +672,6 @@
    "allDay": false,
    "start": "2027-03-02T18:00:00-07:00",
    "end": "2027-03-02T19:00:00-07:00"
-  },
-  {
-   "id": "ym20270303careernight",
-   "title": "Deacons: Career Night",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2027-03-03T19:00:00-07:00",
-   "end": "2027-03-03T20:00:00-07:00",
-   "ymQuorum": "deacons-quorum"
   },
   {
    "id": "ym20270303combinedyoungmenfsymagazine",
@@ -861,16 +801,6 @@
    "start": "2027-03-17T19:00:00-06:00",
    "end": "2027-03-17T20:00:00-06:00",
    "ymQuorum": "all"
-  },
-  {
-   "id": "ym20270317fsymagazineactivity",
-   "title": "Deacons: FSY Magazine Activity",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2027-03-17T19:00:00-06:00",
-   "end": "2027-03-17T20:00:00-06:00",
-   "ymQuorum": "deacons-quorum"
   },
   {
    "id": "0000000000000000000000178007330calendarC",
@@ -1005,6 +935,16 @@
   {
    "id": "ym20270421combinedyoungmenandyoungwomenm",
    "title": "Combined Young Men and Young Women: Missionary Night",
+   "calendar": "Young Men",
+   "location": "",
+   "allDay": false,
+   "start": "2027-04-21T19:00:00-06:00",
+   "end": "2027-04-21T20:00:00-06:00",
+   "ymQuorum": "all"
+  },
+  {
+   "id": "ym20270421stakehoedown",
+   "title": "Stake Hoedown",
    "calendar": "Young Men",
    "location": "",
    "allDay": false,
@@ -1155,13 +1095,13 @@
   },
   {
    "id": "ym20270707trek",
-   "title": "Priests: Trek",
+   "title": "Trek",
    "calendar": "Young Men",
    "location": "",
    "allDay": true,
    "start": "2027-07-07T00:00:00-06:00",
    "end": "2027-07-11T00:00:00-06:00",
-   "ymQuorum": "priests-quorum"
+   "ymQuorum": "all"
   },
   {
    "id": "0000000000000000000000176732856calendarC",
