@@ -12,56 +12,14 @@
       "flyer": "flyers/2026-11-01-ward-choir-practice.jpg"
     },
     {
-      "id": "2026-11-01-family-search-invitations",
-      "title": "Family Search Invitations",
-      "date": "2026-11-01",
-      "endDate": "2026-11-29",
-      "place": "",
-      "details": "November: log into FamilySearch and see what's new. Monthly ideas at helpgatherisrael.org.",
-      "flyer": "flyers/2026-11-01-family-search-invitations.jpg?v=20261030",
-      "link": "https://www.helpgatherisrael.org/",
-      "linkLabel": "helpgatherisrael.org"
-    },
-    {
-      "id": "2026-11-04-yw-news-anchor-night",
-      "title": "Young Women: News Anchor Night",
-      "date": "2026-11-04",
-      "time": "4:45 PM",
-      "place": "Meet at the church to leave together",
-      "details": "Combined Young Women activity: meet a real-life news anchor and get an inside look at broadcasting.",
-      "flyer": "flyers/2026-11-04-yw-news-anchor-night.jpg"
-    },
-    {
       "id": "2027-01-07-stake-ym-basketball",
       "title": "Stake Young Men Basketball Season",
       "date": "2027-01-07",
       "endDate": "2027-02-18",
       "time": "Thursdays, 6:30 to 8:45 PM",
-      "place": "Deacons: Green's Building \u00b7 Priests: Stake Center",
+      "place": "Deacons: Green's Building · Priests: Stake Center",
       "details": "Stake YM basketball every Thursday, Jan 7 to Feb 18, 2027. Teacher-age young men may play with either team.",
       "flyer": "flyers/2027-01-07-stake-ym-basketball.jpg"
-    },
-    {
-      "id": "2026-11-07-ucap-st-george",
-      "title": "Utah Coalition Against Pornography: 2026 St. George Conference",
-      "date": "2026-11-07",
-      "endDate": "2026-11-07",
-      "time": "9:00 AM to 1:30 PM",
-      "place": "Hilton Garden Inn, 1731 South Convention Center Drive, St. George",
-      "details": "Tickets $15 in person, $10 online \u00b7 registration required \u00b7 keynotes Curtis Morley and Jenet Erickson, PhD",
-      "flyer": "flyers/2026-11-07-ucap-st-george.jpg",
-      "link": "https://utahcoalition.org",
-      "linkLabel": "Register at utahcoalition.org"
-    },
-    {
-      "id": "2026-12-05-journey-through-bethlehem",
-      "title": "Journey Through Bethlehem",
-      "date": "2026-12-05",
-      "endDate": "2026-12-06",
-      "time": "10:00 AM to 11:30 AM",
-      "place": "Stake Center, 549 S 1525 W, Farmington",
-      "details": "Neighborhood Christmas celebration. Join us for an unforgettable Journey Through Bethlehem.",
-      "flyer": "flyers/2026-12-05-journey-through-bethlehem.jpg"
     },
     {
       "id": "2026-12-07-jr-snap-christmas-program",
@@ -71,24 +29,6 @@
       "place": "1282 West 1875 North, Farmington",
       "details": "Annual Christmas program for children, youth, and young adults with special needs. Families, friends, and ward members are invited.",
       "flyer": "flyers/2026-12-07-jr-snap-christmas-program.jpg"
-    },
-    {
-      "id": "2026-11-21-yw-saturday-brunch",
-      "title": "Young Women Saturday Brunch (Gatherers of Light)",
-      "date": "2026-11-21",
-      "time": "10:00 AM",
-      "place": "Traci's House",
-      "details": "Join us Saturday morning for a yummy cr\u00eape brunch! Come comfy, casual, and ready for a fun morning together.",
-      "flyer": "flyers/2026-11-21-yw-saturday-brunch.jpg"
-    },
-    {
-      "id": "2026-11-18-yw-builders-be-you-tiful",
-      "title": "Builders of Faith Activity: Be YOU Tiful!",
-      "date": "2026-11-18",
-      "time": "7:00 PM",
-      "place": "Lori's House",
-      "details": "Young Women Builders of Faith activity: Be YOU Tiful!",
-      "flyer": "flyers/2026-11-18-yw-builders-be-you-tiful.jpg"
     }
   ]
 }
