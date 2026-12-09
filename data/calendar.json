@@ -1,17 +1,8 @@
 {
- "generated": "2026-12-08T17:12:09-07:00",
+ "generated": "2026-12-09T05:58:42-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
-  {
-   "id": "0000000000000000000000179079752calendarC",
-   "title": "6th Ward Boys Valiant 9-10 Activity Days",
-   "calendar": "Primary",
-   "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
-   "allDay": false,
-   "start": "2026-12-08T18:00:00-07:00",
-   "end": "2026-12-08T19:00:00-07:00"
-  },
   {
    "id": "0000000000000000000000180714466calendarC",
    "title": "Temple & Table",
