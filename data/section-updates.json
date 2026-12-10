@@ -17,14 +17,14 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "936ec1a171cacc0154f5780c0c99b1598aab72cc819eb217a5464a61c6aa9e2a",
-      "updated": "2026-12-06T03:26:55Z"
+      "hash": "954956eef11418febf5b26199f367bfb4c56d84e14d9d9876627dad708a26a97",
+      "updated": "2026-12-10T04:21:19Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "40e66dedd12e9c8cb8ae58c02ba1e9ddc0431c3e5423df73242622b1204f3861",
-      "updated": "2026-12-06T17:38:20Z"
+      "hash": "00a8fc62c9a66453ec3412a65df5efceff182f7f1696f153b19bec5cc9026f60",
+      "updated": "2026-12-10T15:27:55Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -35,14 +35,14 @@
     "color": {
       "title": "Crayons & Covenants",
       "path": "color/",
-      "hash": "cc7e54a86504cbec857581eb9746dacc25a82940330fc3ce48f00daa962f69fc",
-      "updated": "2026-12-06T00:29:31Z"
+      "hash": "d0830927f7ac008f9e0721c5688b81ec0dc7365ac5bb2beda77ad14291af71f5",
+      "updated": "2026-12-07T23:53:22Z"
     },
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "e6b79db870b04ed22367f695ab8a1c30f5e074ba339925ccd982d163bfa99fe2",
-      "updated": "2026-12-06T17:38:20Z"
+      "hash": "6b987bdb0b03dd05e7b7b770949fccdefe85e5d8958dacd3cf31a5499b1937cf",
+      "updated": "2026-12-10T15:27:55Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
@@ -59,8 +59,8 @@
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "9144b19579b04074abfeee21c278193ac30ee118f7479e536ddaafb5d0d79dc2",
-      "updated": "2026-12-06T17:38:20Z"
+      "hash": "f6f7e15d856e0d8d46011b2feec068f4b16b7d2aa252d6ff0c55123633b10ff1",
+      "updated": "2026-12-10T04:21:19Z"
     },
     "sunday-school": {
       "title": "Sunday School",
@@ -71,8 +71,8 @@
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "94865317768ef80a677b19846709dd7c0d2d527cceca873f46a6d3501e56f9ed",
-      "updated": "2026-12-06T17:38:20Z"
+      "hash": "2aef1ac7be6c50b55ad1cda57331b48e8f0f48404b2773de1d2e90c6274a4efc",
+      "updated": "2026-12-09T12:58:42Z"
     },
     "temple-and-family-history": {
       "title": "Temple And Family History",

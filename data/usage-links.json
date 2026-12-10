@@ -44,20 +44,6 @@
    ]
   },
   {
-   "id": "/color/coloring-2026-12-06.pdf",
-   "label": "⬇ Download & Print (PDF)",
-   "pages": [
-    "/color/"
-   ]
-  },
-  {
-   "id": "/color/coloring-2026-12-06.png",
-   "label": "Download picture (PNG)",
-   "pages": [
-    "/color/"
-   ]
-  },
-  {
    "id": "/crossword/",
    "label": "Sunday Crossword",
    "pages": [
@@ -78,6 +64,14 @@
     "/orgs/young-men/",
     "/orgs/young-women/",
     "/this-sunday/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-01-23-stake-rs-you-belong-here.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/relief-society/"
    ]
   },
   {
@@ -323,7 +317,7 @@
   },
   {
    "id": "maps.google.com",
-   "label": "Temple Map",
+   "label": "Map",
    "pages": [
     "/events/",
     "/orgs/primary/",
