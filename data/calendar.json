@@ -1,38 +1,8 @@
 {
- "generated": "2026-12-09T21:21:19-07:00",
+ "generated": "2026-12-10T08:29:38-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
-  {
-   "id": "ym20261209florider",
-   "title": "Priests: Flo Rider",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-09T19:00:00-07:00",
-   "end": "2026-12-09T20:00:00-07:00",
-   "ymQuorum": "priests-quorum"
-  },
-  {
-   "id": "ym20261209service",
-   "title": "Deacons: Service",
-   "calendar": "Young Men",
-   "location": "Utah Food Bank",
-   "allDay": false,
-   "start": "2026-12-09T19:00:00-07:00",
-   "end": "2026-12-09T20:00:00-07:00",
-   "ymQuorum": "deacons-quorum"
-  },
-  {
-   "id": "ym20261209templesquarelights",
-   "title": "Teachers: Temple Square Lights",
-   "calendar": "Young Men",
-   "location": "Temple Square",
-   "allDay": false,
-   "start": "2026-12-09T19:00:00-07:00",
-   "end": "2026-12-09T20:00:00-07:00",
-   "ymQuorum": "teachers-quorum"
-  },
   {
    "id": "0000000000000000000000148591486calendarC",
    "title": "Farmington Bay Stake Baptism Day",
