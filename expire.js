@@ -2,7 +2,8 @@
    data-expires="YYYY-MM-DD" stays visible through that day, then hides.
    data-end="ISO datetime" hides once that instant has passed.
    data-starts="ISO datetime" stays hidden until that instant, then shows
-   (until data-expires / data-end, if set).
+   (until data-expires / data-end, if set). Event cards use data-start only as a
+   sort key, so data-start never hides them.
    Optional: an element with data-expire-fallback="id" is shown when #id has expired.
    Optional: an element with data-start-fallback="id" is shown when #id has not started yet.
    After start, any [data-href] inside the revealed block is copied to href so the
@@ -25,7 +26,7 @@
     return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).format(now || new Date());
   }
   function startTime(el) {
-    var start = el.getAttribute("data-starts") || el.getAttribute("data-start");
+    var start = el.getAttribute("data-starts");
     if (!start) return null;
     var t = Date.parse(start);
     return isNaN(t) ? null : t;

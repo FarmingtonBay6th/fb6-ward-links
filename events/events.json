@@ -78,6 +78,31 @@
       "orgs": [
         "relief-society"
       ]
+    },
+    {
+      "title": "You Belong Here",
+      "alt": "You Belong Here – Stake Relief Society, Food, Service, Fun",
+      "subtitle": "Stake Relief Society · food, service, and fun · lunch provided",
+      "when": "Sat, Jan 23 · 10:00 AM",
+      "where": "Stake Center, 549 S 1525 W, Farmington",
+      "start": "2027-01-23T10:00:00-07:00",
+      "end": "2027-01-23T23:59:59-07:00",
+      "flyer": "flyers/2027-01-23-stake-rs-you-belong-here.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-01-23-stake-rs-you-belong-here.jpg",
+          "primary": true
+        },
+        {
+          "label": "Map",
+          "href": "https://maps.google.com/?q=549+S+1525+W,+Farmington+UT",
+          "primary": false
+        }
+      ],
+      "orgs": [
+        "relief-society"
+      ]
     }
   ]
 }
