@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T08:29:38-07:00",
+ "generated": "2026-12-10T23:41:13-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -195,6 +195,15 @@
    "end": "2027-01-06T21:45:00-07:00"
   },
   {
+   "id": "0000000000000000000000181852441calendarC",
+   "title": "Quarterly Cleaning at Beth Jung\u2019s",
+   "calendar": "Relief Society",
+   "location": "",
+   "allDay": false,
+   "start": "2027-01-07T09:30:00-07:00",
+   "end": "2027-01-07T10:30:00-07:00"
+  },
+  {
    "id": "0000000000000000000000177111227calendarC",
    "title": "Stake YM Basketball",
    "calendar": "Stake Activities",
@@ -259,6 +268,15 @@
    "allDay": false,
    "start": "2027-01-13T20:00:00-07:00",
    "end": "2027-01-13T21:45:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000181852891calendarC",
+   "title": "Relief Society Temple & Table",
+   "calendar": "Relief Society",
+   "location": "Bountiful Temple",
+   "allDay": false,
+   "start": "2027-01-14T10:30:00-07:00",
+   "end": "2027-01-14T13:00:00-07:00"
   },
   {
    "id": "0000000000000000000000181623616calendarC",
