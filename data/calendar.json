@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T23:41:13-07:00",
+ "generated": "2026-12-12T08:42:11-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -13,17 +13,6 @@
    "end": "2026-12-12T14:00:00-07:00",
    "kind": "baptism",
    "note": "Maggie Loock and Kai Jenkins from our ward are being baptized."
-  },
-  {
-   "id": "0000000000000000000000181337641calendarC",
-   "title": "Priests: Baptisms",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-12T06:50:00-07:00",
-   "end": "2026-12-12T08:30:00-07:00",
-   "kind": "baptism",
-   "ymQuorum": "priests-quorum"
   },
   {
    "id": "0000000000000000000000174312402calendarC",
