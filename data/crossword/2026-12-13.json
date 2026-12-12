@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-13",
+ "title": "Holiness unto the Lord",
+ "subtitle": "Haggai; Zechariah · Church History · Hymns",
+ "rows": 15,
+ "cols": 15,
+ "grid": [
+  "###Z###W##C#T##",
+  "HOLES##A#JOSHUA",
+  "O##C#COLT#M#I##",
+  "L##H#O#L#SPIRIT",
+  "I##A#N##M#A#T#R",
+  "N#PRISONERS#Y#U",
+  "E##I#I##A#S###T",
+  "S#CANDLESTICK#H",
+  "S##H#E##U#O####",
+  "##M##R#BRANCH##",
+  "##Y###B#I#S#A#P",
+  "##R#STRONG##G#E",
+  "##T###A#G###G#A",
+  "##L###N#####A#C",
+  "PIERCED##DESIRE"
+ ],
+ "across": [
+  {
+   "n": 5,
+   "row": 1,
+   "col": 0,
+   "answer": "HOLES",
+   "clue": "He that earneth wages puts it “into a bag with ___” (Hag. 1:6)"
+  },
+  {
+   "n": 6,
+   "row": 1,
+   "col": 9,
+   "answer": "JOSHUA",
+   "clue": "High priest given clean garments in place of filthy ones (Zech. 3:1–4)"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 5,
+   "answer": "COLT",
+   "clue": "“…and upon a ___ the foal of an ass” (Zech. 9:9; Matt. 21:5)"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 9,
+   "answer": "SPIRIT",
+   "clue": "“Not by might, nor by power, but by my ___” (Zech. 4:6)"
+  },
+  {
+   "n": 11,
+   "row": 5,
+   "col": 2,
+   "answer": "PRISONERS",
+   "clue": "“Turn you to the strong hold, ye ___ of hope” (Zech. 9:12)"
+  },
+  {
+   "n": 12,
+   "row": 7,
+   "col": 2,
+   "answer": "CANDLESTICK",
+   "clue": "“Behold a ___ all of gold, with a bowl upon the top of it” (Zech. 4:2)"
+  },
+  {
+   "n": 14,
+   "row": 9,
+   "col": 7,
+   "answer": "BRANCH",
+   "clue": "“I will bring forth my servant the ___” (Zech. 3:8)"
+  },
+  {
+   "n": 18,
+   "row": 11,
+   "col": 4,
+   "answer": "STRONG",
+   "clue": "“Yet now be ___, O Zerubbabel… and work: for I am with you” (Hag. 2:4)"
+  },
+  {
+   "n": 19,
+   "row": 14,
+   "col": 0,
+   "answer": "PIERCED",
+   "clue": "“They shall look upon me whom they have ___” (Zech. 12:10)"
+  },
+  {
+   "n": 20,
+   "row": 14,
+   "col": 9,
+   "answer": "DESIRE",
+   "clue": "“And the ___ of all nations shall come” (Hag. 2:7)"
+  }
+ ],
+ "down": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 3,
+   "answer": "ZECHARIAH",
+   "clue": "Son of Berechiah, prophet of eight night visions (Zech. 1:1)"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 7,
+   "answer": "WALL",
+   "clue": "“I, saith the Lord, will be unto her a ___ of fire round about” (Zech. 2:5)"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 10,
+   "answer": "COMPASSIONS",
+   "clue": "“Shew mercy and ___ every man to his brother” (Zech. 7:9)"
+  },
+  {
+   "n": 4,
+   "row": 0,
+   "col": 12,
+   "answer": "THIRTY",
+   "clue": "“So they weighed for my price ___ pieces of silver” (Zech. 11:12)"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 0,
+   "answer": "HOLINESS",
+   "clue": "“___ unto the Lord,” engraved on every pot in Jerusalem (Zech. 14:20–21)"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 5,
+   "answer": "CONSIDER",
+   "clue": "“Thus saith the Lord of hosts; ___ your ways” (Hag. 1:5, 7)"
+  },
+  {
+   "n": 9,
+   "row": 3,
+   "col": 14,
+   "answer": "TRUTH",
+   "clue": "“Jerusalem shall be called a city of ___” (Zech. 8:3)"
+  },
+  {
+   "n": 10,
+   "row": 4,
+   "col": 8,
+   "answer": "MEASURING",
+   "clue": "“A man with a ___ line in his hand” (Zech. 2:1)"
+  },
+  {
+   "n": 13,
+   "row": 9,
+   "col": 2,
+   "answer": "MYRTLE",
+   "clue": "A man on a red horse “stood among the ___ trees” (Zech. 1:8)"
+  },
+  {
+   "n": 15,
+   "row": 9,
+   "col": 12,
+   "answer": "HAGGAI",
+   "clue": "Prophet whose word came “in the second year of Darius the king” (Hag. 1:1)"
+  },
+  {
+   "n": 16,
+   "row": 10,
+   "col": 6,
+   "answer": "BRAND",
+   "clue": "“Is not this a ___ plucked out of the fire?” (Zech. 3:2)"
+  },
+  {
+   "n": 17,
+   "row": 10,
+   "col": 14,
+   "answer": "PEACE",
+   "clue": "“And in this place will I give ___, saith the Lord of hosts” (Hag. 2:9)"
+  }
+ ]
+}
