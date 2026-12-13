@@ -5,8 +5,8 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "f790344505537768d6b67cfe56ddfaad732f88a0fa08d469f05c709b3d809bf2",
-      "updated": "2026-12-06T04:09:15Z"
+      "hash": "c1117ed3af06e91799c72b30a3c3bd24638aaac3fea395a78afc0cc1327f9ac1",
+      "updated": "2026-12-13T16:03:29Z"
     },
     "meet": {
       "title": "Meet With The Bishop",
@@ -17,14 +17,14 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "954956eef11418febf5b26199f367bfb4c56d84e14d9d9876627dad708a26a97",
-      "updated": "2026-12-10T04:21:19Z"
+      "hash": "ee44763ba267f46a2aa721f7765f99655fbfce104bda51ddda878a32a6879edd",
+      "updated": "2026-12-13T05:17:51Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "00a8fc62c9a66453ec3412a65df5efceff182f7f1696f153b19bec5cc9026f60",
-      "updated": "2026-12-10T15:27:55Z"
+      "hash": "b5e92b8a2f7afbe0456d0386ad265b5367e67ebab2ffc6aaf7f2ddf72c8f44ef",
+      "updated": "2026-12-13T18:18:43Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -35,14 +35,14 @@
     "color": {
       "title": "Crayons & Covenants",
       "path": "color/",
-      "hash": "d0830927f7ac008f9e0721c5688b81ec0dc7365ac5bb2beda77ad14291af71f5",
-      "updated": "2026-12-07T23:53:22Z"
+      "hash": "2bbab6a6c2bf632515ab02e874d8ce90bc33470e417d6f56fd13365307006ae6",
+      "updated": "2026-12-13T00:20:51Z"
     },
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "6b987bdb0b03dd05e7b7b770949fccdefe85e5d8958dacd3cf31a5499b1937cf",
-      "updated": "2026-12-10T15:27:55Z"
+      "hash": "3ab549daea0f4cb6abab58e56a995ddecd0cef2a1edef1dc51d6ddf087b1b297",
+      "updated": "2026-12-13T18:24:00Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
@@ -59,8 +59,8 @@
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "f6f7e15d856e0d8d46011b2feec068f4b16b7d2aa252d6ff0c55123633b10ff1",
-      "updated": "2026-12-10T04:21:19Z"
+      "hash": "016c2873ee3e5b6f930fcb130ccadc06b275f645c1e65d7e061e7a3e7d90a314",
+      "updated": "2026-12-12T15:42:11Z"
     },
     "sunday-school": {
       "title": "Sunday School",

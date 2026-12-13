@@ -44,6 +44,20 @@
    ]
   },
   {
+   "id": "/color/coloring-2026-12-13.pdf",
+   "label": "⬇ Download & Print (PDF)",
+   "pages": [
+    "/color/"
+   ]
+  },
+  {
+   "id": "/color/coloring-2026-12-13.png",
+   "label": "Download picture (PNG)",
+   "pages": [
+    "/color/"
+   ]
+  },
+  {
    "id": "/crossword/",
    "label": "Sunday Crossword",
    "pages": [
@@ -257,7 +271,7 @@
    ]
   },
   {
-   "id": "/this-sunday/little-disciples-2026-12-06.png",
+   "id": "/this-sunday/little-disciples-2026-12-13.png",
    "label": "Download the kids page",
    "pages": [
     "/this-sunday/"
@@ -338,6 +352,13 @@
    "label": "missionaryrecommendation.churchofjesuschrist.org",
    "pages": [
     "/meet/"
+   ]
+  },
+  {
+   "id": "quest-key:2026-12-13",
+   "label": "Download the answer key",
+   "pages": [
+    "/this-sunday/"
    ]
   },
   {
@@ -428,22 +449,22 @@
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/away-in-a-manger",
-   "label": "Away in a Manger",
+   "id": "www.churchofjesuschrist.org/media/music/songs/god-our-father-hear-us-pray",
+   "label": "God, Our Father, Hear Us Pray",
    "pages": [
     "/this-sunday/"
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/in-humility-our-savior",
-   "label": "In Humility, Our Savior",
+   "id": "www.churchofjesuschrist.org/media/music/songs/it-came-upon-the-midnight-clear",
+   "label": "It Came upon the Midnight Clear",
    "pages": [
     "/this-sunday/"
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/silent-night",
-   "label": "Silent Night",
+   "id": "www.churchofjesuschrist.org/media/music/songs/with-wondering-awe",
+   "label": "With Wondering Awe",
    "pages": [
     "/this-sunday/"
    ]
