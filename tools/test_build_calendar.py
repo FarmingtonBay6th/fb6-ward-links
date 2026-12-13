@@ -105,5 +105,40 @@ class Baptisms(unittest.TestCase):
         self.assertNotIn("Williams", json.dumps(events))
 
 
+class ReliefSocietyDescriptions(unittest.TestCase):
+    build = WardAndStakeFilter.build
+    RS = " - Farmington Bay 6th Ward - Relief Society"
+
+    def test_only_relief_society_keeps_description_as_plain_text(self):
+        d = datetime.now() + timedelta(days=10)
+        close = "<" + "/script>"
+        events, _ = self.build([
+            vevent("rs1", "Relief Society Temple & Table" + self.RS, d,
+                   desc="<p>Temple session</p><script>alert(1)" + close + "<br>Lunch after. Sign up: https://example.com/rs"),
+            vevent("rs2", "Quarterly Cleaning" + self.RS, d + timedelta(days=1), desc=r"Bring gloves\nand bags"),
+            vevent("pr", "Valiant 9-10 Girls Activity" + UNIT, d + timedelta(days=2), desc="Primary notes stay private"),
+            vevent("ym", "Priests: Basketball - Farmington Bay 6th Ward - Young Men", d + timedelta(days=3), desc="YM notes stay private"),
+        ])
+        by = {e["title"]: e for e in events}
+        rs = by["Relief Society Temple & Table"]
+        self.assertEqual(rs["description"], "Temple session\n\nLunch after. Sign up: https://example.com/rs")
+        self.assertNotIn("alert", rs["description"])
+        self.assertEqual(by["Quarterly Cleaning"]["description"], "Bring gloves\nand bags")
+        for title in ("Valiant 9-10 Girls Activity", "Priests: Basketball"):
+            self.assertNotIn("description", by[title])
+        self.assertNotIn("stay private", json.dumps(events))
+
+    def test_relief_society_attachment_links(self):
+        d = datetime.now() + timedelta(days=10)
+        ev = vevent("rsa", "RS Activity" + self.RS, d, desc="See flyer")
+        ev = ev.replace("END:VEVENT", "ATTACH:https://example.com/flyer.pdf\nATTACH;VALUE=BINARY;ENCODING=BASE64:AAAA\nEND:VEVENT")
+        other = vevent("pra", "Primary Activity" + UNIT, d + timedelta(days=1))
+        other = other.replace("END:VEVENT", "ATTACH:https://example.com/primary.pdf\nEND:VEVENT")
+        events, _ = self.build([ev, other])
+        by = {e["title"]: e for e in events}
+        self.assertEqual(by["RS Activity"]["attachments"], ["https://example.com/flyer.pdf"])
+        self.assertNotIn("attachments", by["Primary Activity"])
+
+
 if __name__ == "__main__":
     unittest.main()

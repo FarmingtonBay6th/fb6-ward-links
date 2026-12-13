@@ -172,6 +172,19 @@ function fullWhen(e){
  return d+" · "+clock(e.start)+(e.end&&e.end>e.start?" – "+clock(e.end):"");
 }
 function row(box,label,text){var p=el("p");p.appendChild(el("span","lbl",label+": "));p.appendChild(document.createTextNode(text));box.appendChild(p);return p;}
+// Add text safely (never as HTML); web links become clickable and open in a new tab.
+function linkify(box,text){
+ var re=/(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)/gi,last=0,m;
+ while((m=re.exec(text))){
+  var url=m[0],trail="";
+  while(/[.,;:!?)]$/.test(url)){trail=url.slice(-1)+trail;url=url.slice(0,-1);}
+  if(m.index>last)box.appendChild(document.createTextNode(text.slice(last,m.index)));
+  var a=document.createElement("a");a.href=/^www\./i.test(url)?"https://"+url:url;a.textContent=url;a.target="_blank";a.rel="noopener noreferrer";
+  box.appendChild(a);if(trail)box.appendChild(document.createTextNode(trail));
+  last=m.index+m[0].length-trail.length;
+ }
+ if(last<text.length)box.appendChild(document.createTextNode(text.slice(last)));
+}
 function makeOpenable(art,cal){
  if(art.dataset.openable)return; art.dataset.openable="1"; art.classList.add("openable");
  var tx=art.querySelector(".evtx")||art;
@@ -187,7 +200,7 @@ function makeOpenable(art,cal){
  else if(cal){row(det,"Where","No location is listed on the calendar.");}
  var desc=cal&&(cal.description||cal.note)||"";
  var sub=((tx.querySelector("small")||{}).textContent||"").trim();
- if(desc){var dp=el("p","desc");dp.appendChild(el("span","lbl","Details: "));dp.appendChild(document.createTextNode(desc));det.appendChild(dp);}
+ if(desc){var dp=el("p","desc");dp.appendChild(el("span","lbl","Details: "));linkify(dp,String(desc));det.appendChild(dp);}
  if(sub&&sub!==desc){var sp=el("p","desc");sp.appendChild(document.createTextNode(sub));det.appendChild(sp);}
  var links=[];
  [].slice.call(art.querySelectorAll("a.thumb, .acts a")).forEach(function(a){if(/flyer|\.(pdf|jpg|jpeg|png)(\?|$)/i.test(a.getAttribute("href")||"")||a.classList.contains("thumb"))links.push(a);});

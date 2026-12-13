@@ -153,6 +153,10 @@ def events(lines, calname):
             k, v = ln.split(":", 1); name = k.split(";")[0]
             if name in ("DTSTART", "DTEND"): ev[name] = parse_dt(k, v)
             elif name in ("SUMMARY", "LOCATION", "CATEGORIES", "UID", "CLASS", "DESCRIPTION"): ev[name] = v
+            elif name in ("ATTACH", "URL"):
+                # Attachment links (Relief Society events only publish these). Inline binary attachments are skipped.
+                if "VALUE=BINARY" in k.upper(): continue
+                ev.setdefault("ATTACHMENTS", []).append(v.strip())
     return
 
 # Young Women class tags. Type one in the Church calendar title or description:
@@ -245,6 +249,33 @@ def drop_other_ward_prep_copies(evs):
     return kept, extra
 
 
+# Relief Society events keep their calendar description and attachment links (Adam, Dec 13, 2026).
+# Every other calendar still publishes no descriptions. Stored as plain text: HTML is removed,
+# line breaks are kept, and the page turns web links into clickable links itself.
+def rs_description(raw):
+    import html as _html
+    t = raw or ""
+    t = t.replace("\\\\", "\\x00").replace("\\n", "\n").replace("\\N", "\n").replace("\\,", ",").replace("\\;", ";").replace("\\x00", "\\\\")
+    t = t.replace("\r\n", "\n").replace("\r", "\n")
+    t = re.sub(r"(?is)<(script|style)[\s>].*?</\1\s*>", "", t)
+    t = re.sub(r"(?i)<br\s*/?>", "\n", t)
+    t = re.sub(r"(?i)</(p|div|li|h[1-6]|tr)\s*>", "\n", t)
+    t = re.sub(r"(?i)<li\b[^>]*>", "• ", t)
+    t = re.sub(r"<[^>]*>", "", t)
+    t = _html.unescape(t).replace("\xa0", " ")
+    t = re.sub(r"<[^>]*>", "", t)  # tags that were written as entities
+    t = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in t.split("\n"))
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    return t[:4000]
+
+def rs_attachments(e):
+    out = []
+    for u in e.get("ATTACHMENTS", []):
+        u = u.strip()
+        if re.match(r"https?://", u, re.I) and u not in out:
+            out.append(u[:1000])
+    return out
+
 def main():
     if len(sys.argv) < 2: sys.exit(__doc__)
     text = read(sys.argv[1]); lines = unfold(text)
@@ -276,9 +307,15 @@ def main():
             dropped.append(f"{title} [{cal}]"); continue
         st, allday = e["DTSTART"]; en = e.get("DTEND", (st, allday))[0]
         ywc = yw_class(title, desc, cal); title = YW_TAG.sub("", title).strip(" -")
+        extra = {}
+        if cal == "Relief Society":
+            rs_desc = rs_description(e.get("DESCRIPTION", ""))
+            if rs_desc: extra["description"] = rs_desc
+            rs_att = rs_attachments(e)
+            if rs_att: extra["attachments"] = rs_att
         out.append({"id": re.sub(r"\W", "", e.get("UID", title))[:40], "title": title, "calendar": cal,
                     "location": e["LOCATION"], "allDay": allday,
-                    "start": st.isoformat(), "end": en.isoformat(), **({"ywClass": ywc} if ywc else {})})
+                    "start": st.isoformat(), "end": en.isoformat(), **({"ywClass": ywc} if ywc else {}), **extra})
     out, prep_dropped = drop_other_ward_prep_copies(out)
     dropped.extend(prep_dropped)
     preview = "--preview" in sys.argv
