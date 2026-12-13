@@ -24,12 +24,22 @@ class RefreshColorTests(unittest.TestCase):
         self.assertIn("The Wise Men Follow the Star", html)
 
     def test_monday_dec_7_drops_the_expired_page(self):
-        week = refresh.current_week(datetime.date(2026, 12, 7))
-        # No later coloring files are in the repo yet.
-        self.assertIsNone(week)
-        html = refresh.build(today=datetime.date(2026, 12, 7))
+        today = datetime.date(2026, 12, 7)
+        week = refresh.current_week(today)
+        html = refresh.build(today=today)
+        # The expired Dec 6 page is gone.
         self.assertNotIn("coloring-2026-12-06.pdf", html)
-        self.assertIn("will be posted soon", html)
+        # Whatever later week is on disk becomes current; with none, the page says so.
+        # (This used to assume no later coloring files existed, which stopped being true
+        # once the Dec 13 page was added.)
+        later = sorted(d for d in refresh.weeks_on_disk() if d >= today.isoformat())
+        if later:
+            self.assertIsNotNone(week)
+            self.assertEqual(week["date"], later[0])
+            self.assertIn("coloring-" + later[0], html)
+        else:
+            self.assertIsNone(week)
+            self.assertIn("will be posted soon", html)
 
 if __name__ == "__main__":
     unittest.main()

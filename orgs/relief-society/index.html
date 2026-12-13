@@ -153,6 +153,7 @@ fetch("../../data/rs-birthdays.json",{cache:"no-cache"}).then(function(r){return
 <script>/*rs-calendar*/(function(){
 // Relief Society events entered on the ward's own "Relief Society" calendar (Bay 6 Calendar data) show here
 // automatically, so the presidency only posts them once. Cards already listed above (same day) are not repeated.
+// Each activity opens (tap or click) to show its details from the Relief Society calendar.
 var TZ="America/Denver";
 function ymd(iso){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso));}
 function fmt(iso,o){return new Intl.DateTimeFormat("en-US",Object.assign({timeZone:TZ},o)).format(new Date(iso));}
@@ -160,12 +161,52 @@ function clock(iso){return fmt(iso,{hour:"numeric",minute:"2-digit"});}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 var endMark=null; (function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_COMMENT);var n;while(n=w.nextNode()){if(n.nodeValue.trim()==="/EV"){endMark=n;break;}}})();
 if(!endMark)return;
-fetch("../../data/calendar.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){
+var css=document.createElement("style");
+css.textContent=".ev.openable{cursor:pointer}.ev .rsmore{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--navy);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline}"+
+".ev .rsdet{margin-top:8px;padding:10px 12px;border-radius:12px;background:#f4f8fa;border:1px solid var(--line);font-size:15px;line-height:1.45}.ev .rsdet[hidden]{display:none}"+
+".ev .rsdet p{margin:4px 0}.ev .rsdet .lbl{font-weight:700;color:var(--navy)}.ev .rsdet .desc{white-space:pre-line}";
+document.head.appendChild(css);
+function fullWhen(e){
+ var d=fmt(e.start,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+ if(e.allDay)return d+" · All day";
+ return d+" · "+clock(e.start)+(e.end&&e.end>e.start?" – "+clock(e.end):"");
+}
+function row(box,label,text){var p=el("p");p.appendChild(el("span","lbl",label+": "));p.appendChild(document.createTextNode(text));box.appendChild(p);return p;}
+function makeOpenable(art,cal){
+ if(art.dataset.openable)return; art.dataset.openable="1"; art.classList.add("openable");
+ var tx=art.querySelector(".evtx")||art;
+ var btn=el("button","rsmore","See details ▾");btn.type="button";btn.setAttribute("aria-expanded","false");
+ var det=el("div","rsdet");det.hidden=true;
+ var id="rsdet-"+Math.random().toString(36).slice(2,8);det.id=id;btn.setAttribute("aria-controls",id);
+ var title=cal?cal.title:(tx.querySelector("b")||{}).textContent||"";
+ row(det,"Event",title);
+ if(cal){row(det,"When",fullWhen(cal));}
+ else{var w=tx.querySelector(".when");if(w&&w.textContent.trim())row(det,"When",w.textContent.trim());}
+ var loc=cal&&cal.location?cal.location:((tx.querySelector(".where")||{}).textContent||"").trim();
+ if(loc){var p=row(det,"Where",loc);var m=el("a","btn alt","Map");m.href="https://maps.google.com/?q="+encodeURIComponent(loc);m.rel="noopener";m.target="_blank";m.style.marginLeft="8px";p.appendChild(m);}
+ else if(cal){row(det,"Where","No location is listed on the calendar.");}
+ var desc=cal&&(cal.description||cal.note)||"";
+ var sub=((tx.querySelector("small")||{}).textContent||"").trim();
+ if(desc){var dp=el("p","desc");dp.appendChild(el("span","lbl","Details: "));dp.appendChild(document.createTextNode(desc));det.appendChild(dp);}
+ if(sub&&sub!==desc){var sp=el("p","desc");sp.appendChild(document.createTextNode(sub));det.appendChild(sp);}
+ var links=[];
+ [].slice.call(art.querySelectorAll("a.thumb, .acts a")).forEach(function(a){if(/flyer|\.(pdf|jpg|jpeg|png)(\?|$)/i.test(a.getAttribute("href")||"")||a.classList.contains("thumb"))links.push(a);});
+ var atts=cal&&Array.isArray(cal.attachments)?cal.attachments:[];
+ if(links.length||atts.length){var ap=el("p");ap.appendChild(el("span","lbl","Flyer & attachments: "));
+  var seen={};links.forEach(function(a){if(seen[a.href])return;seen[a.href]=1;var t=a.classList.contains("thumb")?"View flyer":(a.textContent.trim()||"View flyer");var l=el("a","btn alt",t);l.href=a.href;l.target="_blank";l.rel="noopener";ap.appendChild(l);});
+  atts.forEach(function(a){var u=typeof a==="string"?a:a&&a.url;if(!/^https?:\/\//.test(u||""))return;var l=el("a","btn alt",(a&&a.name)||"Attachment");l.href=u;l.target="_blank";l.rel="noopener";ap.appendChild(l);});
+  det.appendChild(ap);}
+ function toggle(){var open=det.hidden;det.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"Hide details ▴":"See details ▾";}
+ btn.addEventListener("click",function(ev){ev.stopPropagation();toggle();});
+ art.addEventListener("click",function(ev){if(ev.target.closest("a, button, .rsdet"))return;toggle();});
+ tx.appendChild(btn);tx.appendChild(det);
+}
+fetch("../../data/calendar.json",{cache:"no-cache"}).then(function(r){return r.json()}).catch(function(){return null;}).then(function(j){
  var now=Date.now();
+ var all=((j&&j.events)||[]);
  var listed=[].slice.call(document.querySelectorAll("article.ev")).map(function(a){return a.dataset.start?ymd(a.dataset.start):"";});
- var evs=((j&&j.events)||[]).filter(function(e){return e.calendar==="Relief Society"&&e.start&&new Date(e.end||e.start)>=now&&listed.indexOf(ymd(e.start))<0;})
+ var evs=all.filter(function(e){return e.calendar==="Relief Society"&&e.start&&new Date(e.end||e.start)>=now&&listed.indexOf(ymd(e.start))<0;})
   .sort(function(a,b){return a.start<b.start?-1:1;});
- if(!evs.length)return;
  evs.forEach(function(e){
   var art=el("article","ev");art.dataset.start=e.start;art.dataset.end=e.end||e.start;art.dataset.cal="rs";
   var tx=el("div","evtx");tx.style.paddingLeft="0";
@@ -176,7 +217,6 @@ fetch("../../data/calendar.json",{cache:"no-cache"}).then(function(r){return r.j
   if(e.location){tx.appendChild(el("p","where",e.location));
    var acts=el("div","acts"),m=el("a","btn alt","Map");m.href="https://maps.google.com/?q="+encodeURIComponent(e.location);m.rel="noopener";acts.appendChild(m);tx.appendChild(acts);}
   art.appendChild(tx);
-  // place in date order among the listed cards
   var cards=[].slice.call(document.querySelectorAll("article.ev")),before=null;
   for(var i=0;i<cards.length;i++){if(cards[i].dataset.start&&cards[i].dataset.start>e.start){before=cards[i];break;}}
   if(before)before.parentNode.insertBefore(art,before);else endMark.parentNode.insertBefore(art,endMark);
@@ -184,6 +224,14 @@ fetch("../../data/calendar.json",{cache:"no-cache"}).then(function(r){return r.j
  var k=[].slice.call(document.querySelectorAll("article.ev")).filter(function(a){return !a.hidden;}).length;
  var empty=document.getElementById("empty"),more=document.getElementById("more");
  if(k){if(empty)empty.hidden=true;if(more)more.hidden=false;}
-}).catch(function(){});
-})();</script>
-</body></html>
+ // Match each card to its calendar event on the same day: the Relief Society calendar first, then a Relief Society event on another calendar (e.g. the stake activity).
+ [].slice.call(document.querySelectorAll("article.ev")).forEach(function(art){
+  var day=art.dataset.start?ymd(art.dataset.start):"",match=null;
+  if(day){
+   var same=all.filter(function(e){return e.start&&ymd(e.start)===day;});
+   match=same.filter(function(e){return e.calendar==="Relief Society";})[0]||same.filter(function(e){return /relief society/i.test(e.title||"");})[0]||null;
+  }
+  makeOpenable(art,match);
+ });
+});
+})();</script></body></html>

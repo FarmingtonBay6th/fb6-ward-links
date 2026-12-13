@@ -61,7 +61,9 @@ class T(unittest.TestCase):
             self.assertTrue(1 <= b["month"] <= 12 and 1 <= b["day"] <= 31)
             names.append(b["name"])
         self.assertTrue(names)
-        self.assertTrue(all(" " in n for n in names))
+        # Last names are shown when the presidency entered one; a sister entered with only a
+        # first name (e.g. "Marissa", synced Dec 13) is published as the first name alone.
+        self.assertTrue(all(n.strip() for n in names))
 
     def test_presidency_note_names_last_names_not_years(self):
         page = (ROOT / "orgs/relief-society/index.html").read_text(encoding="utf-8")
