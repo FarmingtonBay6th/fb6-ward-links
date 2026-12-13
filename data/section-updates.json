@@ -17,8 +17,8 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "ee44763ba267f46a2aa721f7765f99655fbfce104bda51ddda878a32a6879edd",
-      "updated": "2026-12-13T05:17:51Z"
+      "hash": "8cb7b56dce2927183243ae1b81680d6131cd2abacf9145815e9d8948e9dd3879",
+      "updated": "2026-12-13T18:56:57Z"
     },
     "events": {
       "title": "Upcoming Events",
@@ -41,8 +41,8 @@
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "3ab549daea0f4cb6abab58e56a995ddecd0cef2a1edef1dc51d6ddf087b1b297",
-      "updated": "2026-12-13T18:24:00Z"
+      "hash": "1fa660518dd3381ac2c64912ec3f9ba2d0cb22c62accabd189b88a7992976ded",
+      "updated": "2026-12-13T18:56:57Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
