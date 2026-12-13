@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build this-sunday/index.html + the home-page 'This Sunday' banner from one week's program JSON.
-Usage: python3 tools/build_this_sunday.py PROGRAM_JSON [--kids PAGE3_PNG] [--quest-key ANSWER_KEY_PDF] [--sample]
+Usage: python3 tools/build_this_sunday.py PROGRAM_JSON [--kids PAGE3_PNG] [--quest-key ANSWER_KEY_PDF] [--music-csv WEEKLY_MUSIC_CSV] [--sample]
+Hymns, the musical number, chorister and organist come from the program JSON when it lists them;
+otherwise from the Weekly Music CSV the printed program reads (default: weekly_music.csv next to PROGRAM_JSON).
 Only items printed on the paper program are used. Phone numbers are stripped."""
 import json,os,re,sys,html,shutil,datetime,urllib.request
 from zoneinfo import ZoneInfo
@@ -47,10 +49,48 @@ def quest_key_block(day, title="The Christmas Quest", has_pdf=False):
     return f'<section class="quest-key-wrap" data-expires="{date}">{locked}{key}</section>'
 
 
+def music_row(day, csv_path):
+    """Sunday's row from the Weekly Music CSV export (the same sheet the printed program reads),
+    keyed by header name. Returns {} when the file or the Sunday's row is missing."""
+    import csv
+    if not csv_path or not os.path.exists(csv_path): return {}
+    with open(csv_path, newline='', encoding='utf-8-sig') as fh: rows = list(csv.reader(fh))
+    hi = next((i for i, r in enumerate(rows) if r and r[0].strip().lower() == 'date'), None)
+    if hi is None: return {}
+    hdr = [h.strip().lower() for h in rows[hi]]
+    def col(name):
+        for i, h in enumerate(hdr):
+            if h == name or h.startswith(name + ' '): return i
+        return None
+    months = {m: i for i, m in enumerate(['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'], 1)}
+    for r in rows[hi + 1:]:
+        if not r or not r[0].strip(): continue
+        m = re.search(r'([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})', r[0])
+        try:
+            if m: rd = datetime.date(int(m.group(3)), months[m.group(1).lower()], int(m.group(2)))
+            else: rd = datetime.date.fromisoformat(r[0].strip())
+        except (KeyError, ValueError): continue
+        if rd != day: continue
+        def get(*names):
+            for n in names:
+                i = col(n)
+                if i is not None and i < len(r) and r[i].strip(): return r[i].strip()
+            return ''
+        special = get('special musical number', 'special music')
+        if special.lower() in ('', 'none'): special = ''
+        else:
+            extra = ', '.join(x for x in (get('type'), get('leader')) if x)
+            if extra: special = f'{special} ({extra})'
+        return dict(opening=get('opening hymn'), sacrament=get('sacrament hymn'), closing=get('closing hymn'),
+                    special=special, chorister=get('chorister'), organist=get('organist'))
+    return {}
+
+
 def main():
     a=sys.argv[1:]; src=a[0]; sample='--sample' in a
     kids=a[a.index('--kids')+1] if '--kids' in a else None
     quest_pdf=a[a.index('--quest-key')+1] if '--quest-key' in a else None
+    music_csv=a[a.index('--music-csv')+1] if '--music-csv' in a else os.path.join(os.path.dirname(os.path.abspath(src)),'weekly_music.csv')
     d=json.load(open(src)); E=lambda s:html.escape(str(s),quote=False)
     BLOCK=('justin huff','cody sorenson','williams')
     PHONE=re.compile(r'[;,]?\s*(?:[A-Z][a-z]+ [A-Z][a-z]+,\s*)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
@@ -71,6 +111,23 @@ def main():
         except Exception: ok=False
         return f'<span class="num">{n}</span> {E(t)}',(url if ok else None)
     A=d['agenda']; C=d.get('conducting') or {}
+    # 2026-12-12: since Nov 22 the weekly program JSON no longer repeats the hymns (the printed program
+    # reads them from the Weekly Music sheet), so the Saturday This Sunday builds lost every hymn row.
+    # Fill anything the JSON leaves out from that same sheet, the way build_program_4page.py does.
+    MU=music_row(dt, music_csv)
+    PRIMARY=isinstance(d.get('primary_presentation'), dict)
+    for name in ('opening','sacrament','closing'):
+        if C.get(f'{name}_hymn') or A.get(f'{name}_hymn') or C.get(name) or A.get(name): continue
+        ov=d.get(f'{name}_hymn_override')
+        if ov: C[f'{name}_hymn']=ov
+        elif MU.get(name) and not (name=='closing' and PRIMARY): C[f'{name}_hymn']=MU[name]
+    for name in ('chorister','organist'):
+        if not (C.get(name) or A.get(name)) and MU.get(name): C[name]=MU[name]
+    SD=d.get('special_display') if isinstance(d.get('special_display'), dict) else None
+    if not C.get('special') and not fast:
+        if SD and SD.get('title'):
+            C['special']=SD['title'] + (f" — {SD['performers']}" if SD.get('performers') else '')
+        elif MU.get('special'): C['special']=MU['special']
     def pick(*keys):
         for k in keys:
             for src in (C, A):
@@ -87,22 +144,32 @@ def main():
     def row(label,val,url=None,kind=''):
         v=f'<a href="{url}" rel="noopener">{val} <span class="ext">♪</span></a>' if url else val
         rows.append(f'<li class="{kind}"><span class="lab">{E(label)}</span><span class="val">{v}</span></li>')
+    def special_row_hub():
+        # a special that is itself a hymn ("#140 — Did You Think to Pray? (Ward Choir, ...)") links like the hymns
+        sp=str(C['special'])
+        if re.match(r'#\d', sp):
+            m=re.match(r'(#\d+\s*[—–-]\s*[^()]+?)\s*(\(.*\))?$', sp)
+            h,u=hymn(m.group(1) if m else sp)
+            row('Musical Number', h + (f' {E(m.group(2))}' if m and m.group(2) else ''), u, 'hy')
+        else: row('Musical Number',E(sp))
     h,u=hymn(hymn_src('opening')); row('Opening Hymn',h,u,'hy')
     row('Invocation',E(A.get('invocation','')))
     row('Ward and Stake Business','')
     h,u=hymn(hymn_src('sacrament')); row('Sacrament Hymn',h,u,'hy')
     for it in d.get('program',[]):
         if it[0]=='divider': rows.append(f'<li class="div"><span>{E(it[1])}</span></li>')
-        elif it[0]=='special' and C.get('special'):
-            row('Musical Number',E(C['special']))
+        elif it[0]=='special' and C.get('special') and not fast:
+            special_row_hub()
+        elif it[0]=='hymn':
+            h,u=hymn(it[2] if len(it)>2 else ''); row(it[1],h,u,'hy')
         elif it[0]=='row':
             lab=it[1]; val=it[2] if len(it)>2 else ''
             if 'hymn' in lab.lower(): h,u=hymn(val); row(lab,h,u,'hy')
             else: row(lab,E(val))
     if fast and not any(it[0]=='divider' and 'testimony' in str(it[1]).lower() for it in d.get('program',[])):
         rows.append('<li class="div"><span>Fast and Testimony Meeting</span></li>')
-    if C.get('special') and not any(it[0]=='special' for it in d.get('program',[])):
-        row('Musical Number',E(C['special']))
+    if C.get('special') and not fast and not any(it[0]=='special' for it in d.get('program',[])):
+        special_row_hub()
     h,u=hymn(hymn_src('closing')); row('Closing Hymn',h,u,'hy')
     row('Benediction',E(A.get('benediction','')))
     note=d.get('p1_special_note') or {}
@@ -231,6 +298,9 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     </head>''',1)
     open(p,'w').write(s)
     print('built',d['date'],mtitle)
+    page_now=open(f'{R}/this-sunday/index.html').read()
+    missing=[lab for lab in ('Opening Hymn','Sacrament Hymn','Closing Hymn') if f'<span class="lab">{lab}</span>' not in page_now]
+    if missing and not PRIMARY: print('WARNING: This Sunday page has no', ', '.join(missing), '- check', music_csv, file=sys.stderr)
 
 if __name__ == "__main__":
     main()
