@@ -92,6 +92,16 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
   </section>
   <section><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Activity calendar"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="34" width="60" height="54" rx="7" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><rect x="30" y="34" width="60" height="16" rx="7" fill="#c9a24a"/><path d="M44 28v12M76 28v12" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><path d="M60 56l4 8 9 1-6.5 6 2 9-8.5-4.5-8.5 4.5 2-9-6.5-6 9-1z" fill="#005175"/></svg>Upcoming Activities</h2>
 <!--EV-->
+  <article class="ev" data-start="2027-01-07T09:30:00-07:00" data-end="2027-01-07T10:30:00-07:00">
+    <div class="evtx" style="padding-left:0"><b>Quarterly Cleaning at Beth Jung’s</b><small>Relief Society quarterly building cleaning</small>
+      <p class="when">Thu, Jan 7 · 9:30 – 10:30 AM</p><p class="where"></p>
+      <div class="acts"></div></div>
+  </article>
+  <article class="ev" data-start="2027-01-14T10:30:00-07:00" data-end="2027-01-14T13:00:00-07:00">
+    <div class="evtx" style="padding-left:0"><b>RS Temple &amp; Table</b><small>Temple session, then lunch together</small>
+      <p class="when">Thu, Jan 14 · 10:30 AM temple · Lunch after</p><p class="where">Bountiful Temple</p>
+      <div class="acts"><a class="btn alt" href="https://maps.google.com/?q=Bountiful+Utah+Temple" rel="noopener">Temple Map</a></div></div>
+  </article>
   <article class="ev" data-start="2027-01-23T10:00:00-07:00" data-end="2027-01-23T23:59:59-07:00">
     <a class="thumb" href="../../events/flyers/2027-01-23-stake-rs-you-belong-here.jpg"><img src="../../events/flyers/2027-01-23-stake-rs-you-belong-here.jpg" alt="Flyer: You Belong Here – Stake Relief Society, Food, Service, Fun" loading="lazy"></a>
     <div class="evtx"><b>You Belong Here</b><small>Stake Relief Society · food, service, and fun · lunch provided</small>
@@ -140,4 +150,40 @@ fetch("../../data/rs-birthdays.json",{cache:"no-cache"}).then(function(r){return
  document.getElementById("bdtitle").textContent=title;var ul=document.getElementById("bdlist");
  list.forEach(function(b){var li=el("li");li.appendChild(el("b",b.name));li.appendChild(el("span",M[mm-1]+" "+b.day));ul.appendChild(li);});
 }).catch(function(){document.getElementById("birthdays").hidden=true;});})();</script>
+<script>/*rs-calendar*/(function(){
+// Relief Society events entered on the ward's own "Relief Society" calendar (Bay 6 Calendar data) show here
+// automatically, so the presidency only posts them once. Cards already listed above (same day) are not repeated.
+var TZ="America/Denver";
+function ymd(iso){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso));}
+function fmt(iso,o){return new Intl.DateTimeFormat("en-US",Object.assign({timeZone:TZ},o)).format(new Date(iso));}
+function clock(iso){return fmt(iso,{hour:"numeric",minute:"2-digit"});}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var endMark=null; (function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_COMMENT);var n;while(n=w.nextNode()){if(n.nodeValue.trim()==="/EV"){endMark=n;break;}}})();
+if(!endMark)return;
+fetch("../../data/calendar.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){
+ var now=Date.now();
+ var listed=[].slice.call(document.querySelectorAll("article.ev")).map(function(a){return a.dataset.start?ymd(a.dataset.start):"";});
+ var evs=((j&&j.events)||[]).filter(function(e){return e.calendar==="Relief Society"&&e.start&&new Date(e.end||e.start)>=now&&listed.indexOf(ymd(e.start))<0;})
+  .sort(function(a,b){return a.start<b.start?-1:1;});
+ if(!evs.length)return;
+ evs.forEach(function(e){
+  var art=el("article","ev");art.dataset.start=e.start;art.dataset.end=e.end||e.start;art.dataset.cal="rs";
+  var tx=el("div","evtx");tx.style.paddingLeft="0";
+  tx.appendChild(el("b",null,e.title));
+  var day=fmt(e.start,{weekday:"short",month:"short",day:"numeric"});
+  var when=e.allDay?day:day+" · "+clock(e.start)+(e.end&&e.end>e.start?" – "+clock(e.end):"");
+  tx.appendChild(el("p","when",when));
+  if(e.location){tx.appendChild(el("p","where",e.location));
+   var acts=el("div","acts"),m=el("a","btn alt","Map");m.href="https://maps.google.com/?q="+encodeURIComponent(e.location);m.rel="noopener";acts.appendChild(m);tx.appendChild(acts);}
+  art.appendChild(tx);
+  // place in date order among the listed cards
+  var cards=[].slice.call(document.querySelectorAll("article.ev")),before=null;
+  for(var i=0;i<cards.length;i++){if(cards[i].dataset.start&&cards[i].dataset.start>e.start){before=cards[i];break;}}
+  if(before)before.parentNode.insertBefore(art,before);else endMark.parentNode.insertBefore(art,endMark);
+ });
+ var k=[].slice.call(document.querySelectorAll("article.ev")).filter(function(a){return !a.hidden;}).length;
+ var empty=document.getElementById("empty"),more=document.getElementById("more");
+ if(k){if(empty)empty.hidden=true;if(more)more.hidden=false;}
+}).catch(function(){});
+})();</script>
 </body></html>
