@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T22:17:51-07:00",
+ "generated": "2026-12-13T11:56:57-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -179,7 +179,8 @@
    "location": "",
    "allDay": false,
    "start": "2027-01-07T09:30:00-07:00",
-   "end": "2027-01-07T10:30:00-07:00"
+   "end": "2027-01-07T10:30:00-07:00",
+   "description": "Please join us to help clean her house for a morning of service."
   },
   {
    "id": "0000000000000000000000177111227calendarC",
@@ -254,7 +255,8 @@
    "location": "Bountiful Temple",
    "allDay": false,
    "start": "2027-01-14T10:30:00-07:00",
-   "end": "2027-01-14T13:00:00-07:00"
+   "end": "2027-01-14T13:00:00-07:00",
+   "description": "Please join us at the temple for the endowment session and lunch after. We will meet at the Bountiful temple for the 10:30 am session.\n\nAfter, we will be going to Culver\u2019s in Bountiful for lunch."
   },
   {
    "id": "0000000000000000000000181623616calendarC",
