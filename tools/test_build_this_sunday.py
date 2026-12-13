@@ -127,7 +127,8 @@ class WelcomeBaptizedTests(unittest.TestCase):
         self.assertIn("Welcome, Newly Baptized", card)
         self.assertIn("Kai Jenkins and Magnolia Loock", card)
         self.assertIn("Baptized Saturday, December 12.", card)
-        self.assertIn("Welcome to the fold of God!", card)
+        self.assertIn("We rejoice with you as you follow Jesus Christ.", card)
+        self.assertNotIn("fold of God", card)
         self.assertEqual(mod.welcome_card([]), "")
 
     def test_built_page_has_the_welcome_above_the_lead_and_keeps_the_quest_lock(self):

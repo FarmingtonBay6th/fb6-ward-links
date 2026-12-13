@@ -51,7 +51,7 @@ def quest_key_block(day, title="The Christmas Quest", has_pdf=False):
 
 RECENT_BAPTISM_DAYS = 7   # 2026-12-12 (Adam: "this is important. Don't forget next time")
 WELCOME_BLOCKED = ('justin huff', 'cody sorenson', 'williams')
-WELCOME_CLOSE = "We rejoice with you as you follow Jesus Christ. Welcome to the fold of God!"
+WELCOME_CLOSE = "We rejoice with you as you follow Jesus Christ."
 
 def _bap_names(val):
     parts = [str(x).strip() for x in val] if isinstance(val, (list, tuple)) else [p.strip() for p in re.split(r'\s*(?:,| and )\s*', str(val or '')) if p.strip()]
