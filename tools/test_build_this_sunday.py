@@ -95,6 +95,64 @@ class MusicRowTests(unittest.TestCase):
         finally:
             shutil.rmtree(work)
 
+class WelcomeBaptizedTests(unittest.TestCase):
+    """2026-12-12 (Adam): members baptized in the 7 days before the Sunday are welcomed by name on This Sunday."""
+    import datetime as _dt
+    SUN = _dt.date(2026, 12, 13)
+
+    def test_data_entries_in_the_past_7_days_are_welcomed(self):
+        items = [{"date": "2026-12-12", "names": ["Kai Jenkins", "Magnolia Loock"]},
+                 {"date": "2026-12-19", "names": ["James Burton"]},      # upcoming, not welcomed
+                 {"date": "2026-12-05", "names": ["Too Old"]},           # 8 days back
+                 {"date": "2026-12-13", "names": ["Same Day"]}]
+        got = mod.recent_baptisms(items, self.SUN)
+        self.assertEqual([g["names"] for g in got], [["Kai Jenkins", "Magnolia Loock"]])
+        self.assertEqual(mod.recent_baptisms([{"date": "2026-12-06", "names": ["A One"]}], self.SUN)[0]["names"], ["A One"])
+
+    def test_hub_calendar_note_supplies_names_and_dedupes_with_data(self):
+        ev = [{"title": "Farmington Bay Stake Baptism Day", "kind": "baptism", "start": "2026-12-12T06:00:00-07:00",
+               "note": "Maggie Loock and Kai Jenkins from our ward are being baptized."}]
+        self.assertEqual(mod.recent_baptisms([], self.SUN, ev)[0]["names"], ["Maggie Loock", "Kai Jenkins"])
+        both = mod.recent_baptisms([{"date": "2026-12-12", "names": ["Kai Jenkins", "Magnolia Loock"]}], self.SUN, ev)
+        self.assertEqual(sorted(both[0]["names"]), ["Kai Jenkins", "Magnolia Loock"])
+        nameless = [{"title": "Farmington Bay Stake Baptism Day", "kind": "baptism", "start": "2026-12-12T06:00:00-07:00"}]
+        self.assertEqual(mod.recent_baptisms([], self.SUN, nameless), [])
+
+    def test_blocked_names_and_titles_never_appear(self):
+        got = mod.recent_baptisms([{"date": "2026-12-12", "names": ["Sister Ann Lee", "Justin Huff"]}], self.SUN)
+        self.assertEqual(got[0]["names"], ["Ann Lee"])
+
+    def test_card_wording_and_empty_week(self):
+        card = mod.welcome_card(mod.recent_baptisms([{"date": "2026-12-12", "names": ["Kai Jenkins", "Magnolia Loock"]}], self.SUN))
+        self.assertIn("Welcome, Newly Baptized", card)
+        self.assertIn("Kai Jenkins and Magnolia Loock", card)
+        self.assertIn("Baptized Saturday, December 12.", card)
+        self.assertIn("Welcome to the fold of God!", card)
+        self.assertEqual(mod.welcome_card([]), "")
+
+    def test_built_page_has_the_welcome_above_the_lead_and_keeps_the_quest_lock(self):
+        import json, os, shutil, subprocess, sys, tempfile
+        repo = Path(__file__).resolve().parent.parent
+        work = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(repo, work / "repo", ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            (work / "data").mkdir()
+            (work / "data" / "2026-12-13.json").write_text(json.dumps({
+                "date": "2026-12-13", "agenda": {"presiding": "Bishop Drommond", "conducting": "Cal Squires"}, "conducting": {},
+                "program": [], "kids_quest_maze": {"title": "The Christmas Quest"},
+                "baptisms": [{"date": "2026-12-12", "names": ["Kai Jenkins", "Magnolia Loock"]}, {"date": "2026-12-19", "names": ["James Burton"]}],
+            }), encoding="utf-8")
+            env = dict(os.environ, no_proxy="*", NO_PROXY="*", PYTHONDONTWRITEBYTECODE="1")
+            subprocess.run([sys.executable, "tools/build_this_sunday.py", str(work / "data" / "2026-12-13.json")],
+                           cwd=work / "repo", check=True, capture_output=True, env=env)
+            page = (work / "repo" / "this-sunday" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="welcome-baptized"', page)
+            self.assertLess(page.index('id="welcome-baptized"'), page.index('class="lead"'))
+            self.assertNotIn("James Burton", page.split('id="welcome-baptized"')[1].split("</section>")[0])
+            self.assertIn('data-starts="2026-12-13T13:00:00-07:00"', page)
+        finally:
+            shutil.rmtree(work)
+
 
 if __name__ == "__main__":
     unittest.main()

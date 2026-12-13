@@ -49,6 +49,68 @@ def quest_key_block(day, title="The Christmas Quest", has_pdf=False):
     return f'<section class="quest-key-wrap" data-expires="{date}">{locked}{key}</section>'
 
 
+RECENT_BAPTISM_DAYS = 7   # 2026-12-12 (Adam: "this is important. Don't forget next time")
+WELCOME_BLOCKED = ('justin huff', 'cody sorenson', 'williams')
+WELCOME_CLOSE = "We rejoice with you as you follow Jesus Christ. Welcome to the fold of God!"
+
+def _bap_names(val):
+    parts = [str(x).strip() for x in val] if isinstance(val, (list, tuple)) else [p.strip() for p in re.split(r'\s*(?:,| and )\s*', str(val or '')) if p.strip()]
+    out = []
+    for p in parts:
+        p = re.sub(r'^(brother|sister|bro\.?|sis\.?)\s+', '', re.sub(r'\s+', ' ', p).strip(), flags=re.I)
+        if p and not any(b in p.lower() for b in WELCOME_BLOCKED): out.append(p)
+    return out
+
+def _name_key(n):
+    p = n.lower().split()
+    return (p[-1], p[0][:1]) if p else ('', '')
+
+def calendar_baptism_names(ev):
+    """Names on a Hub calendar baptism event: 'names', the Hub note ('A and B from our ward are being baptized.'), or a personal title."""
+    if isinstance(ev.get('names'), list): return _bap_names(ev['names'])
+    m = re.search(r'^(.*?)\s+(?:from our ward\s+)?(?:are|is|were|was)\s+(?:being\s+)?baptized', ev.get('note') or '', re.I)
+    if m: return _bap_names(m.group(1))
+    t = ev.get('title') or ''
+    m = re.match(r'^baptisms?\s*[:\-–]\s*(.+?)(?:\s+[-–]\s+.*)?$', t, re.I)
+    if m: return _bap_names(m.group(1))
+    m = re.match(r'^(.+?)\s+baptisms?$', t, re.I)
+    if m and not re.search(r'stake|day|temple|ward|upcoming', m.group(1), re.I): return _bap_names(m.group(1))
+    return []
+
+def recent_baptisms(items, sunday, events=()):
+    """Ward members baptized in the RECENT_BAPTISM_DAYS days before this Sunday: [{date, label, names}]. Program JSON 'baptisms' entries
+    ({date: ISO, names: [...]}) win; Hub calendar baptism events add anyone the program data does not list."""
+    lo = sunday - datetime.timedelta(days=RECENT_BAPTISM_DAYS)
+    by = {}
+    def add(d, names):
+        g = by.setdefault(d, {'date': d, 'label': f"{d:%A, %B} {d.day}", 'names': []})
+        have = {_name_key(x) for x in g['names']}
+        for n in names:
+            if _name_key(n) not in have: g['names'].append(n); have.add(_name_key(n))
+    for it in (items or []):
+        if not isinstance(it, dict): continue
+        try: d = datetime.date.fromisoformat(str(it.get('date'))[:10])
+        except ValueError: continue
+        if lo <= d < sunday: add(d, _bap_names(it.get('names') or it.get('name') or []))
+    for ev in (events or []):
+        if not (ev.get('kind') == 'baptism' or re.search(r'baptism', ev.get('title') or '', re.I)) or re.search(r'temple', ev.get('title') or '', re.I): continue
+        try: d = datetime.date.fromisoformat(str(ev.get('start'))[:10])
+        except ValueError: continue
+        if lo <= d < sunday: add(d, calendar_baptism_names(ev))
+    return [g for _, g in sorted(by.items()) if g['names']]
+
+def _join_names(ns):
+    return ns[0] if len(ns) == 1 else (' and '.join(ns) if len(ns) == 2 else ', '.join(ns[:-1]) + ', and ' + ns[-1])
+
+def welcome_card(groups, esc=html.escape):  # esc: html.escape-compatible
+    """'Welcome, Newly Baptized' card at the top of This Sunday. '' when nobody was baptized in the past 7 days."""
+    if not groups: return ''
+    one = len(groups) == 1
+    body = ''.join(f'<p class="wn">{esc(_join_names(g["names"]), quote=False)}</p>' + ('' if one else f'<p class="wd">Baptized {esc(g["label"], quote=False)}</p>') for g in groups)
+    msg = (f'Baptized {esc(groups[0]["label"], quote=False)}. ' if one else '') + WELCOME_CLOSE
+    return f'<section class="welcome" id="welcome-baptized"><span class="xw-k">Welcome, Newly Baptized</span>{body}<p class="wm">{msg}</p></section>'
+
+
 def music_row(day, csv_path):
     """Sunday's row from the Weekly Music CSV export (the same sheet the printed program reads),
     keyed by header name. Returns {} when the file or the Sunday's row is missing."""
@@ -96,6 +158,10 @@ def main():
     PHONE=re.compile(r'[;,]?\s*(?:[A-Z][a-z]+ [A-Z][a-z]+,\s*)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
     def clean(s): return PHONE.sub('',str(s)).strip(' ;,')
     dt=datetime.date.fromisoformat(d['date'])
+    CAL=[]
+    try: CAL=json.load(open(f'{R}/data/calendar.json')).get('events',[])
+    except Exception: CAL=[]
+    WELCOME=welcome_card(recent_baptisms(d.get('baptisms'), dt, CAL))
     fast=d['fast_sunday'] if 'fast_sunday' in d else dt.day<=7
     label=f"{dt:%a}, {dt:%b} {dt.day}"
     mtitle='Fast and Testimony Meeting' if fast else 'Sacrament Meeting'
@@ -257,6 +323,7 @@ def main():
     .invite b{{display:block;font:italic 400 18px/1.25 Georgia,serif;color:var(--goldt);margin:0 0 6px}}
     .invite p{{margin:0;font:italic 15px/1.45 Georgia,serif}}
     .xw{{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 40px 12px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .xw-k{{display:block;font:600 11.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldt)}} .xw b{{display:block;font:italic 400 19px/1.25 Georgia,serif;margin:5px 0 2px;color:var(--blue)}} .xw small{{display:block;font-size:13.5px;color:var(--soft)}} .xw-go{{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}} .cfm{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .cfm b{{display:block;font:italic 400 21px/1.25 Georgia,serif;color:var(--blue);margin:4px 0 6px}} .cfm .btn{{margin-top:12px}}
+    .welcome{{margin:12px 0;padding:14px 16px;border:1px solid var(--gold);border-radius:16px;background:#fbf6ea;text-align:center;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .welcome .wn{{margin:6px 0 0;font:600 20px/1.25 Georgia,serif;color:var(--blue)}} .welcome .wd{{margin:2px 0 0;font:italic 14px/1.35 Georgia,serif;color:var(--soft)}} .welcome .wm{{margin:8px 0 0;font:italic 15.5px/1.45 Georgia,serif}}
     .quest-key-wrap{{margin:12px 0 4px}} .quest-key{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px}} .quest-key b{{display:block;font:italic 400 19px/1.25 Georgia,serif;color:var(--blue);margin:5px 0 2px}} .quest-key small{{display:block;font-size:13.5px;color:var(--soft)}} .quest-key .btn{{margin-top:12px}} .quest-key.locked b{{color:var(--goldt)}}
 footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36px}}
     @media(min-width:760px){{main{{max-width:720px}} h1{{font-size:40px}}}}
@@ -265,6 +332,7 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     <h1>{E(f"{dt:%A}, {dt:%B} {dt.day}")}<sup class="ast" aria-hidden="true">*</sup></h1><div class="mt">{mtitle}</div><p class="upd"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>
     <div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
     <main>
+    {WELCOME}
     <div class="lead"><div><span>Presiding</span><b>{E(A.get("presiding",""))}</b></div><div><span>Conducting</span><b>{E(A.get("conducting",""))}</b></div>
     <div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div></div>
     {MEET}
