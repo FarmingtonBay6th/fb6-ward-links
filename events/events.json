@@ -134,6 +134,27 @@
       "orgs": [
         "relief-society"
       ]
+    },
+    {
+      "title": "Youth Christmas Caroling",
+      "alt": "Youth Christmas Caroling – Wednesday, December 16th, 7:00 – 8:00 p.m.",
+      "subtitle": "The youth will be coming through the neighborhood caroling",
+      "when": "Wed, Dec 16 · 7:00 – 8:00 PM",
+      "where": "Ward neighborhood",
+      "start": "2026-12-16T19:00:00-07:00",
+      "end": "2026-12-16T23:59:59-07:00",
+      "flyer": "flyers/2026-12-16-youth-christmas-caroling.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2026-12-16-youth-christmas-caroling.jpg",
+          "primary": true
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
     }
   ]
 }
