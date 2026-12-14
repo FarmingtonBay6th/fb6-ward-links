@@ -17,14 +17,14 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "8cb7b56dce2927183243ae1b81680d6131cd2abacf9145815e9d8948e9dd3879",
-      "updated": "2026-12-13T18:56:57Z"
+      "hash": "2739ca9b640b349b6dcecbcc22b6fed96059ce3aef325a559c03c2781763076b",
+      "updated": "2026-12-14T04:29:20Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "b5e92b8a2f7afbe0456d0386ad265b5367e67ebab2ffc6aaf7f2ddf72c8f44ef",
-      "updated": "2026-12-13T18:18:43Z"
+      "hash": "9856d557336c81761db0e6838d046e5c9e8bc888faa82ea30925e2541a619aa8",
+      "updated": "2026-12-14T18:14:20Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -53,14 +53,14 @@
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "c93319b5b94d5e4ababd04b15ce0ba245d703995cbe3f74a0ef4080e310df7fe",
-      "updated": "2026-12-06T17:38:20Z"
+      "hash": "f264a4ad62a5318bcba743eee8a711475225eaa063b27053aab9d9d5473fbd6e",
+      "updated": "2026-12-14T18:14:20Z"
     },
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "016c2873ee3e5b6f930fcb130ccadc06b275f645c1e65d7e061e7a3e7d90a314",
-      "updated": "2026-12-12T15:42:11Z"
+      "hash": "20872ce4c101367cd049f625d5627a63a3c0a7747ce9dfa5d09588481e5fb425",
+      "updated": "2026-12-14T18:14:20Z"
     },
     "sunday-school": {
       "title": "Sunday School",
@@ -71,8 +71,8 @@
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "2aef1ac7be6c50b55ad1cda57331b48e8f0f48404b2773de1d2e90c6274a4efc",
-      "updated": "2026-12-09T12:58:42Z"
+      "hash": "e1dff6cd178644520cdeccb3e9e58d7646d085af0bd543e922f8ea13714daeb6",
+      "updated": "2026-12-14T04:29:20Z"
     },
     "temple-and-family-history": {
       "title": "Temple And Family History",
