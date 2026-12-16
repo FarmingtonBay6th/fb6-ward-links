@@ -44,20 +44,6 @@
    ]
   },
   {
-   "id": "/color/coloring-2026-12-13.pdf",
-   "label": "⬇ Download & Print (PDF)",
-   "pages": [
-    "/color/"
-   ]
-  },
-  {
-   "id": "/color/coloring-2026-12-13.png",
-   "label": "Download picture (PNG)",
-   "pages": [
-    "/color/"
-   ]
-  },
-  {
    "id": "/crossword/",
    "label": "Sunday Crossword",
    "pages": [
@@ -95,26 +81,6 @@
    "pages": [
     "/events/",
     "/orgs/relief-society/"
-   ]
-  },
-  {
-   "id": "/events/flyers/jr-snap-calendar.jpg",
-   "label": "Fall calendar",
-   "pages": [
-    "/events/",
-    "/orgs/primary/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
-   ]
-  },
-  {
-   "id": "/events/flyers/jr-snap.jpg",
-   "label": "View flyer",
-   "pages": [
-    "/events/",
-    "/orgs/primary/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
    ]
   },
   {
@@ -340,13 +306,10 @@
   },
   {
    "id": "maps.google.com",
-   "label": "Map",
+   "label": "Temple Map",
    "pages": [
     "/events/",
-    "/orgs/primary/",
-    "/orgs/relief-society/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
+    "/orgs/relief-society/"
    ]
   },
   {

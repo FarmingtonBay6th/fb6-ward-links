@@ -23,8 +23,8 @@
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "9856d557336c81761db0e6838d046e5c9e8bc888faa82ea30925e2541a619aa8",
-      "updated": "2026-12-14T18:14:20Z"
+      "hash": "6d7b5524629f8af1ea0afc252bc17dc27fdd680345bb9a841411343daee82bc0",
+      "updated": "2026-12-15T07:46:08Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -35,8 +35,8 @@
     "color": {
       "title": "Crayons & Covenants",
       "path": "color/",
-      "hash": "2bbab6a6c2bf632515ab02e874d8ce90bc33470e417d6f56fd13365307006ae6",
-      "updated": "2026-12-13T00:20:51Z"
+      "hash": "26ef2a27d80a5caa4d55b0cd240799d1dcd4f9dc4d40daaf2f360a134b39caed",
+      "updated": "2026-12-15T07:46:08Z"
     },
     "relief-society": {
       "title": "Relief Society",
@@ -53,14 +53,14 @@
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "f264a4ad62a5318bcba743eee8a711475225eaa063b27053aab9d9d5473fbd6e",
-      "updated": "2026-12-14T18:14:20Z"
+      "hash": "2d89daa3077d711ed601e5c3eee6c86c62631fb5d404bd822a0f4f7cd441f5cb",
+      "updated": "2026-12-15T07:46:08Z"
     },
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "20872ce4c101367cd049f625d5627a63a3c0a7747ce9dfa5d09588481e5fb425",
-      "updated": "2026-12-14T18:14:20Z"
+      "hash": "0c902d7c3078ddb077cb11191ed45ec4cd0c12b962b1f778f2ffd75b29d9fe47",
+      "updated": "2026-12-15T07:46:08Z"
     },
     "sunday-school": {
       "title": "Sunday School",
@@ -71,8 +71,8 @@
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "e1dff6cd178644520cdeccb3e9e58d7646d085af0bd543e922f8ea13714daeb6",
-      "updated": "2026-12-14T04:29:20Z"
+      "hash": "0c5a3faaa6a3d97c625b4e0186190b1558d9a5a42558873e448dc2b0b5ef940f",
+      "updated": "2026-12-15T07:46:08Z"
     },
     "temple-and-family-history": {
       "title": "Temple And Family History",
