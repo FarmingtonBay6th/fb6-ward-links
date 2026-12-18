@@ -51,6 +51,146 @@
    ]
   },
   {
+   "id": "/data/",
+   "label": "‹ The Bay 6 Hub",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-page.html"
+   ]
+  },
+  {
+   "id": "/data/crossword/",
+   "label": "Sunday Crossword",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-page.html"
+   ]
+  },
+  {
+   "id": "/data/meet/",
+   "label": "Bishopric",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-page.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/announce/",
+   "label": "Submit an Announcement",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/calendar/",
+   "label": "Bay 6 Calendar",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/color/",
+   "label": "Crayons & Covenants",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/events/",
+   "label": "See All Upcoming Events ›",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/events/flyers/stake-palm-sunday-concert.png",
+   "label": "View flyer",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/inspiration/",
+   "label": "I need some inspiration",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/meet/",
+   "label": "Meet With the Bishop",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/missionaries/",
+   "label": "Our Missionaries Serving Worldwide",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/elders-quorum/",
+   "label": "Elders Quorum",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/missionaries-in-our-area/",
+   "label": "Missionaries in Our Area",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/primary/",
+   "label": "Primary",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/relief-society/",
+   "label": "Relief Society",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/sunday-school/",
+   "label": "Sunday School",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/temple-and-family-history/",
+   "label": "Temple and Family History",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/young-men/",
+   "label": "Young Men",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/orgs/young-women/",
+   "label": "Young Women",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
+   "id": "/data/this-sunday/this-sunday/",
+   "label": "This Sunday",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
+   ]
+  },
+  {
    "id": "/events/",
    "label": "See All Upcoming Events ›",
    "pages": [
@@ -62,8 +202,7 @@
     "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
     "/orgs/young-men/",
-    "/orgs/young-women/",
-    "/this-sunday/"
+    "/orgs/young-women/"
    ]
   },
   {
@@ -339,13 +478,6 @@
    ]
   },
   {
-   "id": "/this-sunday/little-disciples-2026-12-13.png",
-   "label": "Download the kids page",
-   "pages": [
-    "/this-sunday/"
-   ]
-  },
-  {
    "id": "6thward-fh-pdfs.s3.amazonaws.com/df4deee1-73f5-4aeb-bb1e-30189ead3aea-Jim_Daly.pdf",
    "label": "Family History Stories: Gathering our families to Christ ›",
    "pages": [
@@ -364,6 +496,7 @@
    "id": "calendly.com/farmingtonbaystake/stake-recommends",
    "label": "Stake Recommends",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html",
     "/",
     "/orgs/temple-and-family-history/2027-plan/"
    ]
@@ -372,6 +505,7 @@
    "id": "cfm:this-week",
    "label": "Open this week’s lesson",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
@@ -379,6 +513,7 @@
    "id": "docs.google.com/forms/d/e/~/viewform",
    "label": "Share your talents",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html",
     "/events/",
     "/"
    ]
@@ -411,6 +546,7 @@
    "id": "meet:tithing",
    "label": "Still Need a Tithing Declaration?",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html",
     "/"
    ]
   },
@@ -419,13 +555,6 @@
    "label": "missionaryrecommendation.churchofjesuschrist.org",
    "pages": [
     "/meet/"
-   ]
-  },
-  {
-   "id": "quest-key:2026-12-13",
-   "label": "Download the answer key",
-   "pages": [
-    "/this-sunday/"
    ]
   },
   {
@@ -440,6 +569,13 @@
    "label": "💬 Text Adam Bingham",
    "pages": [
     "/announce/"
+   ]
+  },
+  {
+   "id": "sms:/data/this-sunday/2026-12-20.approved-home.html",
+   "label": "Share Feedback",
+   "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html"
    ]
   },
   {
@@ -503,6 +639,7 @@
    "label": "official ward calendar",
    "pages": [
     "/calendar/",
+    "/data/this-sunday/2026-12-20.approved-home.html",
     "/events/",
     "/",
     "/orgs/elders-quorum/",
@@ -516,23 +653,26 @@
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/god-our-father-hear-us-pray",
-   "label": "God, Our Father, Hear Us Pray",
+   "id": "www.churchofjesuschrist.org/media/music/songs/god-loved-us-so-he-sent-his-son",
+   "label": "God Loved Us, So He Sent His Son",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/it-came-upon-the-midnight-clear",
-   "label": "It Came upon the Midnight Clear",
+   "id": "www.churchofjesuschrist.org/media/music/songs/joy-to-the-world",
+   "label": "Joy to the World",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/with-wondering-awe",
-   "label": "With Wondering Awe",
+   "id": "www.churchofjesuschrist.org/media/music/songs/oh-come-all-ye-faithful",
+   "label": "Oh, Come, All Ye Faithful",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
@@ -667,6 +807,7 @@
    "id": "www.churchofjesuschrist.org/tools/help/using-the-calendar",
    "label": "Church help: Using the Calendar",
    "pages": [
+    "/data/this-sunday/2026-12-20.approved-home.html",
     "/"
    ]
   },
