@@ -155,6 +155,262 @@
         "young-women",
         "young-men"
       ]
+    },
+    {
+      "title": "2027 Easter Interfaith Choir Concert: The Light of the World",
+      "alt": "2027 Easter Interfaith Choir Concert, The Light of the World, Sunday, March 14th, 7:30pm, Ogden Tabernacle",
+      "subtitle": "Easter Interfaith Choir and Orchestra Concert · no tickets required",
+      "when": "Sun, Mar 14 · 7:30 PM",
+      "where": "Ogden Tabernacle, 2145 Washington Blvd, Ogden, UT",
+      "start": "2027-03-14T19:30:00-06:00",
+      "end": "2027-03-14T21:00:00-06:00",
+      "flyer": "flyers/2027-03-14-easter-interfaith-choir-concert-flyer.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-03-14-easter-interfaith-choir-concert-flyer.jpg",
+          "primary": true
+        },
+        {
+          "label": "Sign-up poster",
+          "href": "flyers/2027-03-14-easter-interfaith-choir-concert-signup-poster.jpg",
+          "primary": false
+        },
+        {
+          "label": "Map",
+          "href": "https://maps.google.com/?q=2145+Washington+Blvd,+Ogden+UT",
+          "primary": false
+        }
+      ],
+      "orgs": []
+    },
+    {
+      "title": "Stake YW Pickleball",
+      "alt": "Stake YW Pickleball, Thursdays January 7, 14, 21 & 28, 7:00 – 8:00 PM",
+      "subtitle": "Stake Young Women pickleball",
+      "when": "Thu, Jan 7 – Thu, Jan 28 · Thursdays, 7:00 – 8:00 PM",
+      "where": "",
+      "start": "2027-01-07T19:00:00-07:00",
+      "end": "2027-01-28T20:00:00-07:00",
+      "flyer": "flyers/2027-01-07-stake-yw-pickleball.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-01-07-stake-yw-pickleball.jpg",
+          "primary": true
+        }
+      ],
+      "orgs": [
+        "young-women"
+      ]
+    },
+    {
+      "title": "Stake Young Men Basketball Season",
+      "alt": "Farmington Bay Stake Young Men Basketball Season, January 7 – February 18, 2027",
+      "subtitle": "Stake YM basketball every Thursday, Jan 7 to Feb 18, 2027. Teacher-age young men may play with either team.",
+      "when": "Thu, Jan 7 – Thu, Feb 18 · Thursdays, 6:30 to 8:45 PM",
+      "where": "Deacons: Green's Building · Priests: Stake Center",
+      "start": "2027-01-07T18:30:00-07:00",
+      "end": "2027-02-18T21:30:00-07:00",
+      "flyer": "flyers/2027-01-07-stake-ym-basketball.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-01-07-stake-ym-basketball.jpg",
+          "primary": true
+        }
+      ],
+      "orgs": [
+        "young-men"
+      ]
+    },
+    {
+      "title": "Pre-Trek Fireside",
+      "alt": "Pre-Trek Fireside, Sunday, January 24, 5:00 – 10:00 PM, Eagle Shore Meetinghouse",
+      "subtitle": "Stake youth fireside",
+      "when": "Sun, Jan 24 · 5:00 – 10:00 PM",
+      "where": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
+      "start": "2027-01-24T17:00:00-07:00",
+      "end": "2027-01-24T22:00:00-07:00",
+      "flyer": "flyers/2027-01-24-pre-trek-fireside.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-01-24-pre-trek-fireside.jpg",
+          "primary": true
+        },
+        {
+          "label": "Map",
+          "href": "https://maps.google.com/?q=549+S+1525+W,+Farmington+UT",
+          "primary": false
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
+    },
+    {
+      "title": "Camp Helaman",
+      "alt": "Camp Helaman, March 5 – 6, Eagle Shore Meetinghouse",
+      "subtitle": "Stake youth camp",
+      "when": "Fri, Mar 5 – Sat, Mar 6 · All day",
+      "where": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
+      "start": "2027-03-05T00:00:00-07:00",
+      "end": "2027-03-06T23:59:59-07:00",
+      "flyer": "flyers/2027-03-05-camp-helaman.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-03-05-camp-helaman.jpg",
+          "primary": true
+        },
+        {
+          "label": "Map",
+          "href": "https://maps.google.com/?q=549+S+1525+W,+Farmington+UT",
+          "primary": false
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
+    },
+    {
+      "title": "Hoedown",
+      "alt": "Hoedown, trek preparation activity, Wednesday, April 21, 5:00 – 10:00 PM, Eagle Shore Meetinghouse",
+      "subtitle": "Stake trek preparation activity",
+      "when": "Wed, Apr 21 · 5:00 – 10:00 PM",
+      "where": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
+      "start": "2027-04-21T17:00:00-06:00",
+      "end": "2027-04-21T22:00:00-06:00",
+      "flyer": "flyers/2027-04-21-hoedown.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-04-21-hoedown.jpg",
+          "primary": true
+        },
+        {
+          "label": "Map",
+          "href": "https://maps.google.com/?q=549+S+1525+W,+Farmington+UT",
+          "primary": false
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
+    },
+    {
+      "title": "Stake Youth Sports Night",
+      "alt": "Stake Youth Sports Night, Wednesday, May 5, 7:00 – 8:00 PM",
+      "subtitle": "All youth",
+      "when": "Wed, May 5 · 7:00 – 8:00 PM",
+      "where": "",
+      "start": "2027-05-05T19:00:00-06:00",
+      "end": "2027-05-05T20:00:00-06:00",
+      "flyer": "flyers/2027-05-05-stake-youth-sports-night.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-05-05-stake-youth-sports-night.jpg",
+          "primary": true
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
+    },
+    {
+      "title": "Stake Youth Pool Party",
+      "alt": "Stake Youth Pool Party, Wednesday, June 2, 7:00 – 8:00 PM",
+      "subtitle": "Stake youth activity",
+      "when": "Wed, Jun 2 · 7:00 – 8:00 PM",
+      "where": "",
+      "start": "2027-06-02T19:00:00-06:00",
+      "end": "2027-06-02T20:00:00-06:00",
+      "flyer": "flyers/2027-06-02-stake-youth-pool-party.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-06-02-stake-youth-pool-party.jpg",
+          "primary": true
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
+    },
+    {
+      "title": "Salt Lake Temple Open House for All Youth",
+      "alt": "Salt Lake Temple Open House, Sunday, June 27, 6:40 – 9:00 PM",
+      "subtitle": "Stake Young Women and Young Men",
+      "when": "Sun, Jun 27 · 6:40 – 9:00 PM",
+      "where": "",
+      "start": "2027-06-27T18:40:00-06:00",
+      "end": "2027-06-27T21:00:00-06:00",
+      "flyer": "flyers/2027-06-27-salt-lake-temple-open-house.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-06-27-salt-lake-temple-open-house.jpg",
+          "primary": true
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
+    },
+    {
+      "title": "Trek",
+      "alt": "Trek, July 7 – 10",
+      "subtitle": "Stake youth trek",
+      "when": "Wed, Jul 7 – Sat, Jul 10 · All day",
+      "where": "",
+      "start": "2027-07-07T00:00:00-06:00",
+      "end": "2027-07-10T23:59:59-06:00",
+      "flyer": "flyers/2027-07-07-trek.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-07-07-trek.jpg",
+          "primary": true
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
+    },
+    {
+      "title": "Post-Trek Fireside",
+      "alt": "Post-Trek Fireside, Sunday, August 22, 5:00 – 10:00 PM, Eagle Shore Meetinghouse",
+      "subtitle": "Stake youth fireside",
+      "when": "Sun, Aug 22 · 5:00 – 10:00 PM",
+      "where": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
+      "start": "2027-08-22T17:00:00-06:00",
+      "end": "2027-08-22T22:00:00-06:00",
+      "flyer": "flyers/2027-08-22-post-trek-fireside.jpg",
+      "buttons": [
+        {
+          "label": "View flyer",
+          "href": "flyers/2027-08-22-post-trek-fireside.jpg",
+          "primary": true
+        },
+        {
+          "label": "Map",
+          "href": "https://maps.google.com/?q=549+S+1525+W,+Farmington+UT",
+          "primary": false
+        }
+      ],
+      "orgs": [
+        "young-women",
+        "young-men"
+      ]
     }
   ]
 }
