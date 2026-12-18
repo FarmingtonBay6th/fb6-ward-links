@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-20",
+  "_comment": "PREVIEW input for the Dec 20, 2026 This Sunday page on The Bay 6 Hub (built Dec 18, 2026 for Adam's review; not published). Content follows the digital Christmas program: /workspace/christmas-2026/program/digital-mammon/Christmas Sacrament Program 2026-12-20 DIGITAL (reading order).pdf. One-hour Christmas Worship Service: no announcements, no kids page. James Burton (baptized Dec 19) is NOT welcomed on Dec 20; he is welcomed on Dec 27.",
+  "christmas_worship": true,
+  "meeting_title": "Christmas Worship Service",
+  "fast_sunday": false,
+  "agenda": {
+    "presiding": "Bishop Drommond",
+    "conducting": "Cal Squires",
+    "invocation": "Scott Thurgood",
+    "benediction": "Pati Adamson",
+    "chorister": "Brandon John",
+    "organist": "Joann Barber",
+    "opening_hymn": "#202 — Oh, Come, All Ye Faithful",
+    "sacrament_hymn": "#187 — God Loved Us, So He Sent His Son",
+    "closing_hymn": "#201 — Joy to the World"
+  },
+  "conducting": {
+    "pianist": "Denise Evans"
+  },
+  "sacrament_hymn_note": "All five verses",
+  "program": [
+    [
+      "divider",
+      "Administration of the Sacrament"
+    ],
+    [
+      "piece",
+      "Silent Night",
+      [
+        "The Mammon family, singing · ukuleles"
+      ]
+    ],
+    [
+      "piece",
+      "Little Baby in a Manger / A Quiet Night",
+      [
+        "Junior & Senior Primary · Kati Barlow, piano"
+      ]
+    ],
+    [
+      "piece",
+      "Oh Come, Oh Come, Emmanuel",
+      [
+        "Alia Wood, flute · Melissa Mills, piano"
+      ]
+    ],
+    [
+      "piece",
+      "Lo, How a Rose E’er Blooming",
+      [
+        "Ward Choir"
+      ]
+    ],
+    [
+      "piece",
+      "The First Noel & Angels We Have Heard on High",
+      [
+        "Medley",
+        "Brooklyn & Madison Morrey, piano duet"
+      ]
+    ],
+    [
+      "piece",
+      "He Is the Gift",
+      [
+        "Kate Drommond, Xander Drommond, Brooke Bitton, Colby Huff, Jed Barber & Brynnlee Bingham",
+        "Denise Evans, piano"
+      ]
+    ],
+    [
+      "piece",
+      "What Child Is This?",
+      [
+        "Mariah & Sarah, violin · Aaron, piano"
+      ]
+    ],
+    [
+      "piece",
+      "Once in Royal David’s City",
+      [
+        "Ward Choir"
+      ]
+    ],
+    [
+      "row",
+      "Closing Remarks",
+      "Wes Christensen"
+    ],
+    [
+      "closing_hymn_christmas",
+      "#201 — Joy to the World",
+      [
+        "The congregation joins when directed",
+        "Brandon John, conducting",
+        "Joann Barber, organ · Denise Evans, piano"
+      ]
+    ]
+  ],
+  "postlude": [
+    "Silent Night",
+    "Joann Barber & Denise Evans, postlude"
+  ],
+  "welcome_exclude": [
+    "James Burton"
+  ],
+  "_welcome_note": "Adam (Dec 14, 2026): James Burton is welcomed on the Dec 27 program and that week's Hub This Sunday page, not on Dec 20.",
+  "baptisms": [],
+  "upcoming": [],
+  "hymn_spotlight": null
+}

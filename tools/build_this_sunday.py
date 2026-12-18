@@ -154,17 +154,33 @@ def main():
     quest_pdf=a[a.index('--quest-key')+1] if '--quest-key' in a else None
     music_csv=a[a.index('--music-csv')+1] if '--music-csv' in a else os.path.join(os.path.dirname(os.path.abspath(src)),'weekly_music.csv')
     d=json.load(open(src)); E=lambda s:html.escape(str(s),quote=False)
+    # Dec 20, 2026 (Adam approved Dec 18, 4:42 PM MT): the Dec 20 This Sunday page is the approved Christmas Worship
+    # Service preview. Any build whose program JSON is dated Dec 20, 2026 uses the approved input kept in the repo,
+    # so the Saturday automatic publish keeps the Mammon family, closing hymn #201, no announcements/kids page, and
+    # no James Burton welcome. Other weeks are not affected. Remove this block after Dec 20, 2026.
+    _approved=os.path.join(R,'data','this-sunday','2026-12-20.approved.json')
+    if str(d.get('date',''))[:10]=='2026-12-20' and os.path.exists(_approved) and os.path.abspath(src)!=os.path.abspath(_approved):
+        d=json.load(open(_approved)); print('Dec 20, 2026: using the approved This Sunday input', _approved)
     BLOCK=('justin huff','cody sorenson','williams')
     PHONE=re.compile(r'[;,]?\s*(?:[A-Z][a-z]+ [A-Z][a-z]+,\s*)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}')
     def clean(s): return PHONE.sub('',str(s)).strip(' ;,')
     dt=datetime.date.fromisoformat(d['date'])
+    XMAS=bool(d.get('christmas_worship'))
     CAL=[]
     try: CAL=json.load(open(f'{R}/data/calendar.json')).get('events',[])
     except Exception: CAL=[]
-    WELCOME=welcome_card(recent_baptisms(d.get('baptisms'), dt, CAL))
+    _groups=recent_baptisms(d.get('baptisms'), dt, CAL)
+    # Dec 20, 2026 safeguard (Adam, Dec 14): James Burton (baptized Sat Dec 19) is welcomed on Dec 27, not on the
+    # Dec 20 Christmas page. Drop him even if the program data or the Hub calendar baptism event would add him.
+    _excl={_name_key(n) for n in (d.get('welcome_exclude') or [])}
+    if dt == datetime.date(2026, 12, 20): _excl.add(_name_key('James Burton'))
+    if _excl:
+        _groups=[dict(g, names=[n for n in g['names'] if _name_key(n) not in _excl]) for g in _groups]
+        _groups=[g for g in _groups if g['names']]
+    WELCOME=welcome_card(_groups)
     fast=d['fast_sunday'] if 'fast_sunday' in d else dt.day<=7
     label=f"{dt:%a}, {dt:%b} {dt.day}"
-    mtitle='Fast and Testimony Meeting' if fast else 'Sacrament Meeting'
+    mtitle='Fast and Testimony Meeting' if fast else (d.get('meeting_title') or 'Sacrament Meeting')
     def hymn(s):
         m=re.match(r'#?(\d+)\s*[—-]\s*(.+)',s or '')
         if not m: return E(s or ''),None
@@ -207,6 +223,7 @@ def main():
             return f'#{v[0]} — {title}'.strip(' —')
         return v or ''
     rows=[]
+    XMAS_CLOSING_DONE=False
     def row(label,val,url=None,kind=''):
         v=f'<a href="{url}" rel="noopener">{val} <span class="ext">♪</span></a>' if url else val
         rows.append(f'<li class="{kind}"><span class="lab">{E(label)}</span><span class="val">{v}</span></li>')
@@ -220,14 +237,24 @@ def main():
         else: row('Musical Number',E(sp))
     h,u=hymn(hymn_src('opening')); row('Opening Hymn',h,u,'hy')
     row('Invocation',E(A.get('invocation','')))
-    row('Ward and Stake Business','')
-    h,u=hymn(hymn_src('sacrament')); row('Sacrament Hymn',h,u,'hy')
+    if not XMAS: row('Ward and Stake Business','')
+    h,u=hymn(hymn_src('sacrament'))
+    if XMAS and d.get('sacrament_hymn_note'): h = h + '<br><small class="pn">' + E(d['sacrament_hymn_note']) + '</small>'
+    row('Sacrament Hymn',h,u,'hy')
     for it in d.get('program',[]):
         if it[0]=='divider': rows.append(f'<li class="div"><span>{E(it[1])}</span></li>')
         elif it[0]=='special' and C.get('special') and not fast:
             special_row_hub()
         elif it[0]=='hymn':
             h,u=hymn(it[2] if len(it)>2 else ''); row(it[1],h,u,'hy')
+        elif it[0]=='piece':
+            _subs=''.join('<small class="pn">' + E(x) + '</small>' for x in (it[2] if len(it)>2 else []))
+            rows.append('<li class="piece"><span class="pt">' + E(it[1]) + '</span>' + _subs + '</li>')
+        elif it[0]=='closing_hymn_christmas':
+            h,u=hymn(it[1]); v=f'<a href="{u}" rel="noopener">{h} <span class="ext">♪</span></a>' if u else h
+            _subs=''.join('<small class="pn">' + E(x) + '</small>' for x in (it[2] if len(it)>2 else []))
+            rows.append('<li class="hy"><span class="lab">Closing Hymn</span><span class="val">' + v + '</span>' + _subs + '</li>')
+            XMAS_CLOSING_DONE=True
         elif it[0]=='row':
             lab=it[1]; val=it[2] if len(it)>2 else ''
             if 'hymn' in lab.lower(): h,u=hymn(val); row(lab,h,u,'hy')
@@ -236,8 +263,12 @@ def main():
         rows.append('<li class="div"><span>Fast and Testimony Meeting</span></li>')
     if C.get('special') and not fast and not any(it[0]=='special' for it in d.get('program',[])):
         special_row_hub()
-    h,u=hymn(hymn_src('closing')); row('Closing Hymn',h,u,'hy')
+    if not XMAS_CLOSING_DONE:
+        h,u=hymn(hymn_src('closing')); row('Closing Hymn',h,u,'hy')
     row('Benediction',E(A.get('benediction','')))
+    if XMAS and d.get('postlude'):
+        _pl=d['postlude']
+        rows.append('<li class="piece"><span class="pt">' + E(_pl[0]) + '</span>' + ''.join('<small class="pn">' + E(x) + '</small>' for x in _pl[1:]) + '</li>')
     note=d.get('p1_special_note') or {}
     note_title=(note.get('title') or '').strip() if isinstance(note,dict) else ''
     note_text=(note.get('text') if isinstance(note,dict) else note) or ''
@@ -263,7 +294,7 @@ def main():
     cfm=d.get('come_follow_me') or {}
     kc=d.get('kids_challenge') or {}; mem=d.get('kids_memory_scripture')
     kimg=''
-    if kids:
+    if kids and not XMAS:   # Dec 20 Christmas meeting has no kids page
         fn=f'little-disciples-{d["date"]}.png'; dest=f'{R}/this-sunday/{fn}'
         if os.path.abspath(kids)!=os.path.abspath(dest): shutil.copy(kids,dest)
         kimg=f'<a class="kids" href="{fn}" data-expires="{d["date"]}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download data-expires="{d["date"]}">Download the kids page</a>'
@@ -278,6 +309,14 @@ def main():
                 shutil.copy(quest_pdf, dest)
             has_pdf=True
         QUEST=quest_key_block(d['date'], qtitle, has_pdf)
+    XMAS_HYMNS=''
+    if XMAS:
+        _hl=[]
+        for _lab,_nm in (('Opening Hymn','opening'),('Sacrament Hymn','sacrament'),('Closing Hymn','closing')):
+            _h,_u=hymn(hymn_src(_nm))
+            _v=f'<a href="{_u}" rel="noopener">{_h} <span class="ext">♪</span></a>' if _u else _h
+            _hl.append(f'<li class="hy"><span class="lab">{_lab}</span><span class="val">{_v}</span></li>')
+        XMAS_HYMNS=('<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">' + ''.join(_hl) + '</ol><p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>')
     S='<div class="sample">SAMPLE · built from the Oct 25 program for preview</div>' if sample else ''
     CROSSWORD='<a class="xw" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
     MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meet with the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
@@ -324,6 +363,7 @@ def main():
     .invite p{{margin:0;font:italic 15px/1.45 Georgia,serif}}
     .xw{{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:12px 40px 12px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .xw-k{{display:block;font:600 11.5px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--goldt)}} .xw b{{display:block;font:italic 400 19px/1.25 Georgia,serif;margin:5px 0 2px;color:var(--blue)}} .xw small{{display:block;font-size:13.5px;color:var(--soft)}} .xw-go{{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}} .cfm{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .cfm b{{display:block;font:italic 400 21px/1.25 Georgia,serif;color:var(--blue);margin:4px 0 6px}} .cfm .btn{{margin-top:12px}}
     .welcome{{margin:12px 0;padding:14px 16px;border:1px solid var(--gold);border-radius:16px;background:#fbf6ea;text-align:center;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .welcome .wn{{margin:6px 0 0;font:600 20px/1.25 Georgia,serif;color:var(--blue)}} .welcome .wd{{margin:2px 0 0;font:italic 14px/1.35 Georgia,serif;color:var(--soft)}} .welcome .wm{{margin:8px 0 0;font:italic 15.5px/1.45 Georgia,serif}}
+    .order li.piece{{flex-direction:column;align-items:center;gap:2px;text-align:center}} .order li.piece .pt{{font:400 19px/1.3 Georgia,serif;color:#16213e}} .pn{{display:block;font-weight:400;font-size:13.5px;color:var(--soft);text-align:inherit}} li.hy .pn{{text-align:left}}
     .quest-key-wrap{{margin:12px 0 4px}} .quest-key{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px}} .quest-key b{{display:block;font:italic 400 19px/1.25 Georgia,serif;color:var(--blue);margin:5px 0 2px}} .quest-key small{{display:block;font-size:13.5px;color:var(--soft)}} .quest-key .btn{{margin-top:12px}} .quest-key.locked b{{color:var(--goldt)}}
 footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36px}}
     @media(min-width:760px){{main{{max-width:720px}} h1{{font-size:40px}}}}
@@ -334,7 +374,7 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     <main>
     {WELCOME}
     <div class="lead"><div><span>Presiding</span><b>{E(A.get("presiding",""))}</b></div><div><span>Conducting</span><b>{E(A.get("conducting",""))}</b></div>
-    <div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div></div>
+    <div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div>{'<div><span>Pianist</span><b>' + E(C.get('pianist')) + '</b></div>' if XMAS and C.get('pianist') else ''}</div>
     {MEET}
     <details open><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
     {CFM_CARD}
@@ -343,17 +383,22 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     {"<ol class='steps'>"+"".join(f"<li>{E(s)}</li>" for s in kc.get("steps",[]))+"</ol>" if kc.get("steps") else ""}
     {f'<p class="q">Scripture to Remember: “{E(mem[0])}” {E(mem[1])}</p>' if mem else ""}{kimg}</div></details>
     '''+(CROSSWORD if os.path.exists(f'{R}/data/crossword/index.json') else '')+f'''
-    {f'<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ""}
+    {XMAS_HYMNS if XMAS else f'<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ''}
     {QUEST}
 </main><footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer></body></html>'''
+    if XMAS:   # Dec 20 Christmas meeting: no announcements and no kids page
+        for _nm in ('Announcements','Little Disciples'):
+            page=re.sub(r'\n?\s*<details open><summary><span>' + _nm + r'<sup.*?</details>', '', page, flags=re.S)
+        page=page.replace('<br><small class="pn">All five verses</small> <span class="ext">♪</span>',' <span class="ext">♪</span><br><small class="pn">All five verses</small>')
     low=page.lower(); assert not any(b in low for b in BLOCK), 'blocked name present'
     assert not re.search(r'\d{3}[-. ]\d{3}[-. ]\d{4}',re.sub(r'<[^>]+>','',page)), 'phone number present'
     open(f'{R}/this-sunday/index.html','w').write(page)
     # home banner
+    BANNER_SECTIONS='Program and Hymns' if XMAS else 'Program, Hymns, Announcements and Little Disciples'
     p=f'{R}/index.html'; s=open(p).read()
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from build_icons import ICONS
     ban=(f'<!--TS--><a class="ts" href="this-sunday/">{ICONS["this-sunday"]}<span class="ts-k"><span class="ts-label">This Sunday</span>{" · SAMPLE" if sample else ""}<span class="ast" aria-hidden="true">*</span></span>'
-         f'<b>{E(label)} · {mtitle}</b><small>12:00 PM · Program, Hymns, Announcements and Little Disciples</small><em class="ts-upd"><span aria-hidden="true">* </span><span class="ts-note">Updates Saturday evening for Sunday’s sacrament meeting.</span></em><span class="ts-go">›</span></a><!--/TS-->')
+         f'<b>{E(label)} · {mtitle}</b><small>12:00 PM · {BANNER_SECTIONS}</small><em class="ts-upd"><span aria-hidden="true">* </span><span class="ts-note">Updates Saturday evening for Sunday’s sacrament meeting.</span></em><span class="ts-go">›</span></a><!--/TS-->')
     s=re.sub(r'<!--TS-->.*?<!--/TS-->\n?','',s,flags=re.S)
     s=s.replace('<main>\n','<main>\n  '+ban+'\n',1)
     if '.ts .badge' not in s: s=s.replace('  .ts-k {','  .ts .badge { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:54px; height:54px; } .ts { padding-left:80px !important; }\n  .ts-k {',1)
