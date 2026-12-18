@@ -67,11 +67,18 @@
    ]
   },
   {
-   "id": "/events/flyers/2026-12-16-youth-christmas-caroling.jpg",
+   "id": "/events/flyers/2027-01-07-stake-ym-basketball.jpg",
    "label": "View flyer",
    "pages": [
     "/events/",
-    "/orgs/young-men/",
+    "/orgs/young-men/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-01-07-stake-yw-pickleball.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
     "/orgs/young-women/"
    ]
   },
@@ -81,6 +88,92 @@
    "pages": [
     "/events/",
     "/orgs/relief-society/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-01-24-pre-trek-fireside.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-03-05-camp-helaman.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-03-14-easter-interfaith-choir-concert-flyer.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-03-14-easter-interfaith-choir-concert-signup-poster.jpg",
+   "label": "Sign-up poster",
+   "pages": [
+    "/events/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-04-21-hoedown.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-05-05-stake-youth-sports-night.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-06-02-stake-youth-pool-party.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-06-27-salt-lake-temple-open-house.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-07-07-trek.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
+   ]
+  },
+  {
+   "id": "/events/flyers/2027-08-22-post-trek-fireside.jpg",
+   "label": "View flyer",
+   "pages": [
+    "/events/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
    ]
   },
   {
@@ -309,7 +402,9 @@
    "label": "Temple Map",
    "pages": [
     "/events/",
-    "/orgs/relief-society/"
+    "/orgs/relief-society/",
+    "/orgs/young-men/",
+    "/orgs/young-women/"
    ]
   },
   {
