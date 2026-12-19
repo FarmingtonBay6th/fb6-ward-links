@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-20",
+ "title": "Healing in His Wings",
+ "subtitle": "Malachi · Church History · Hymns",
+ "rows": 15,
+ "cols": 15,
+ "grid": [
+  "H#######PROVE#F",
+  "O##M#D##U#####U",
+  "R#REMEMBRANCE#L",
+  "E##S#L##E##H##L",
+  "BLESSING##TABLE",
+  "###E#G##S##N##R",
+  "###N#H##T##G##S",
+  "#RIGHTEOUSNESS#",
+  "#E#E#S##B###I#W",
+  "#F#R#O##B###L#I",
+  "#I###M##L##OVEN",
+  "KNOWLEDGE#L#E#G",
+  "#E#######HEARTS",
+  "#RETURN###V####",
+  "########ELIJAH#"
+ ],
+ "across": [
+  {
+   "n": 2,
+   "row": 0,
+   "col": 8,
+   "answer": "PROVE",
+   "clue": "“___ me now herewith, saith the Lord of hosts” (Mal. 3:10)"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 2,
+   "answer": "REMEMBRANCE",
+   "clue": "“A book of ___ was written before him for them that feared the Lord” (Mal. 3:16)"
+  },
+  {
+   "n": 8,
+   "row": 4,
+   "col": 0,
+   "answer": "BLESSING",
+   "clue": "“…pour you out a ___, that there shall not be room enough to receive it” (Mal. 3:10)"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 10,
+   "answer": "TABLE",
+   "clue": "The priests despised the altar by calling the Lord’s “___” contemptible (Mal. 1:7, 12)"
+  },
+  {
+   "n": 11,
+   "row": 7,
+   "col": 1,
+   "answer": "RIGHTEOUSNESS",
+   "clue": "“Unto you that fear my name shall the Sun of ___ arise” (Mal. 4:2)"
+  },
+  {
+   "n": 14,
+   "row": 10,
+   "col": 11,
+   "answer": "OVEN",
+   "clue": "“The day cometh, that shall burn as an ___” (Mal. 4:1)"
+  },
+  {
+   "n": 15,
+   "row": 11,
+   "col": 0,
+   "answer": "KNOWLEDGE",
+   "clue": "“For the priest’s lips should keep ___” (Mal. 2:7)"
+  },
+  {
+   "n": 17,
+   "row": 12,
+   "col": 9,
+   "answer": "HEARTS",
+   "clue": "Elijah’s mission: “turn the ___ of the fathers to the children” (Mal. 4:6)"
+  },
+  {
+   "n": 18,
+   "row": 13,
+   "col": 1,
+   "answer": "RETURN",
+   "clue": "“___ unto me, and I will return unto you” (Mal. 3:7)"
+  },
+  {
+   "n": 19,
+   "row": 14,
+   "col": 8,
+   "answer": "ELIJAH",
+   "clue": "Prophet promised before “the coming of the great and dreadful day of the Lord” (Mal. 4:5)"
+  }
+ ],
+ "down": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "answer": "HOREB",
+   "clue": "Mount where the Lord commanded the law of Moses (Mal. 4:4)"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 8,
+   "answer": "PURE",
+   "clue": "The Lord asked for “a ___ offering” from the rising of the sun to its going down (Mal. 1:11)"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 14,
+   "answer": "FULLERS",
+   "clue": "“…like a refiner’s fire, and like ___’ soap” (Mal. 3:2)"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 3,
+   "answer": "MESSENGER",
+   "clue": "“Behold, I will send my ___, and he shall prepare the way before me” (Mal. 3:1)"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 5,
+   "answer": "DELIGHTSOME",
+   "clue": "“All nations shall call you blessed: for ye shall be a ___ land” (Mal. 3:12)"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 11,
+   "answer": "CHANGE",
+   "clue": "“For I am the Lord, I ___ not” (Mal. 3:6)"
+  },
+  {
+   "n": 10,
+   "row": 5,
+   "col": 8,
+   "answer": "STUBBLE",
+   "clue": "All the proud and wicked “shall be ___” in that burning day (Mal. 4:1)"
+  },
+  {
+   "n": 11,
+   "row": 7,
+   "col": 1,
+   "answer": "REFINER",
+   "clue": "“He is like a ___’s fire, and like fullers’ soap” (Mal. 3:2)"
+  },
+  {
+   "n": 12,
+   "row": 7,
+   "col": 12,
+   "answer": "SILVER",
+   "clue": "“He shall sit as a refiner and purifier of ___” (Mal. 3:3)"
+  },
+  {
+   "n": 13,
+   "row": 8,
+   "col": 14,
+   "answer": "WINGS",
+   "clue": "“…with healing in his ___” (Mal. 4:2)"
+  },
+  {
+   "n": 16,
+   "row": 11,
+   "col": 10,
+   "answer": "LEVI",
+   "clue": "Tribe whose covenant was “of life and peace” (Mal. 2:4–5)"
+  }
+ ]
+}
