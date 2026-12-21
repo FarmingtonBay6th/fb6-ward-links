@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T00:25:53-07:00",
+ "generated": "2026-12-21T14:44:36-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -294,6 +294,16 @@
    "allDay": false,
    "start": "2027-01-23T10:00:00-07:00",
    "end": "2027-01-23T13:00:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000182988591calendarC",
+   "title": "Baptism and Confirmation Preparation Meeting",
+   "calendar": "Primary",
+   "location": "Eagle Shore Meetinghouse, 549 S 1525 W, Farmington",
+   "allDay": false,
+   "start": "2027-01-24T15:00:00-07:00",
+   "end": "2027-01-24T16:00:00-07:00",
+   "kind": "baptism"
   },
   {
    "id": "0000000000000000000000166567710calendarC",
