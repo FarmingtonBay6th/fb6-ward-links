@@ -1,17 +1,8 @@
 {
- "generated": "2026-12-19T23:40:51-07:00",
+ "generated": "2026-12-21T00:25:53-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
-  {
-   "id": "0000000000000000000000148313627calendarC",
-   "title": "One-Hour Sacrament Meetings",
-   "calendar": "Churchwide",
-   "location": "",
-   "allDay": true,
-   "start": "2026-12-20T00:00:00-07:00",
-   "end": "2026-12-21T00:00:00-07:00"
-  },
   {
    "id": "0000000000000000000000177408777calendarC",
    "title": "All YM No Activity: Christmas",
@@ -397,8 +388,8 @@
    "ymQuorum": "all"
   },
   {
-   "id": "0000000000000000000000181306594calendarC",
-   "title": "Easter Interfaith Choir and Orchestra rehearsal",
+   "id": "0000000000000000000000182889266calendarC",
+   "title": "Choir Practice",
    "calendar": "Stake Activities",
    "location": "",
    "allDay": false,
