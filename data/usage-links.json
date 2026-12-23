@@ -9,6 +9,7 @@
     "/color/",
     "/events/",
     "/inspiration/",
+    "/little-disciples/",
     "/meet/",
     "/missionaries/",
     "/orgs/elders-quorum/",
@@ -40,7 +41,8 @@
    "id": "/color/",
    "label": "Crayons & Covenants",
    "pages": [
-    "/"
+    "/",
+    "/little-disciples/"
    ]
   },
   {
@@ -205,8 +207,15 @@
    ]
   },
   {
+   "id": "/little-disciples/",
+   "label": "Little Disciples",
+   "pages": [
+    "/"
+   ]
+  },
+  {
    "id": "/meet/",
-   "label": "Meet the Bishop",
+   "label": "Meeting w/ the Bishop",
    "pages": [
     "/",
     "/orgs/temple-and-family-history/2027-plan/",
@@ -215,7 +224,7 @@
   },
   {
    "id": "/missionaries/",
-   "label": "Our Missionaries Serving Worldwide",
+   "label": "Missionary Map",
    "pages": [
     "/",
     "/orgs/ward-missionaries/"
@@ -281,7 +290,7 @@
   },
   {
    "id": "/orgs/temple-and-family-history/",
-   "label": "Temple and Family History",
+   "label": "Temple Corner",
    "pages": [
     "/",
     "/orgs/temple-and-family-history/2027-plan/",
@@ -304,7 +313,7 @@
   },
   {
    "id": "/orgs/temple-and-family-history/quest/",
-   "label": "See This Month’s Kids Goal",
+   "label": "Open this month’s challenge",
    "pages": [
     "/orgs/temple-and-family-history/",
     "/orgs/temple-and-family-history/quest/sheets/2026-12.html",
@@ -349,7 +358,8 @@
    "label": "‹ This Sunday",
    "pages": [
     "/crossword/",
-    "/"
+    "/",
+    "/little-disciples/"
    ]
   },
   {
@@ -474,8 +484,9 @@
   },
   {
    "id": "www.churchofjesuschrist.org/media/music/songs/oh-come-all-ye-faithful",
-   "label": "Oh, Come, All Ye Faithful",
+   "label": "Hymn of the Week",
    "pages": [
+    "/",
     "/this-sunday/"
    ]
   },
@@ -547,6 +558,13 @@
    "label": "FamilySearch",
    "pages": [
     "/orgs/temple-and-family-history/2027-plan/"
+   ]
+  },
+  {
+   "id": "www.helpgatherisrael.org",
+   "label": "Help Gather Israel ›",
+   "pages": [
+    "/orgs/temple-and-family-history/"
    ]
   },
   {

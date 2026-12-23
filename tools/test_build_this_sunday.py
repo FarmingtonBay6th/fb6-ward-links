@@ -185,7 +185,9 @@ class WelcomeBaptizedTests(unittest.TestCase):
             live = (repo / "this-sunday" / "index.html").read_text(encoding="utf-8")
             self.assertIn("Opening Hymn", live)
             self.assertIn("Hymns", live)
-            self.assertIn("<details open><summary><span>Hymns", live)
+            self.assertIn('<details open id="hymns"><summary><span>Hymns', live)
+            self.assertIn('href="#program"', live)
+            self.assertIn('href="#hymns"', live)
         finally:
             shutil.rmtree(work)
 

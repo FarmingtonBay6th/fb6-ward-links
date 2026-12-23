@@ -5,8 +5,8 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "91360bc380707e993673cbded71e7f5200bf104d2de5ae81e6982432000a523f",
-      "updated": "2026-12-19T14:38:41Z"
+      "hash": "97ef84699763081ed81f9ab1f0759f590d1f341ce101ac97fa56bab8b1c1f3ea",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "meet": {
       "title": "Meet With The Bishop",
@@ -77,8 +77,8 @@
     "temple-and-family-history": {
       "title": "Temple And Family History",
       "path": "orgs/temple-and-family-history/",
-      "hash": "e61954413a83f51e36831bf9168a6be8d6f079c2f890708a649c9619c35034d5",
-      "updated": "2026-11-19T17:36:45Z"
+      "hash": "ebc74cc1a8e885545e5e39daf5067b0eddc74ad3af33867e32b56b27e1ff1a89",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "ward-missionaries": {
       "title": "Missionaries in Our Area",
@@ -89,7 +89,7 @@
     "missionaries": {
       "title": "Our Missionaries Serving Worldwide",
       "path": "missionaries/",
-      "hash": "a10614a47ff81a7c8a348294ff4e9e8450a9d021653b3a43afeb8004f6f183e2",
+      "hash": "0c6c336dae1808574e9ec12780864a1080f81c476fabd90691e1361067c3ade9",
       "updated": "2026-11-12T18:10:53Z"
     }
   }
