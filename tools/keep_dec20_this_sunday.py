@@ -34,6 +34,9 @@ def main():
     if not (START <= now < END):
         print(f'Outside the Dec 20 hold window ({now:%Y-%m-%d %H:%M %Z}); nothing to do.')
         return 0
+    if not (os.path.exists(APPROVED_PAGE) and os.path.exists(APPROVED_HOME)):
+        print('Approved Dec 20 copies are no longer in the repo; nothing to do.')
+        return 0
     changed = []
     approved_page = open(APPROVED_PAGE, encoding='utf-8').read()
     if open(PAGE, encoding='utf-8').read() != approved_page:

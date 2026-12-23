@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-27",
+  "_comment": "Upcoming Dec 27, 2026 This Sunday input. Not the live This Sunday page. James Burton (baptized Sat Dec 19) is welcomed by name. Kids activity is a simple matching page, not The Christmas Quest hard maze. Hymns stay on the live page when this week is published from the sacrament program.",
+  "fast_sunday": false,
+  "agenda": {
+    "presiding": "Bishop Drommond",
+    "conducting": "Cal Squires",
+    "invocation": "Anders Barker",
+    "benediction": "Molly Todd"
+  },
+  "conducting": {},
+  "program": [],
+  "baptisms": [
+    {
+      "date": "2026-12-19",
+      "names": ["James Burton"]
+    }
+  ],
+  "kids_challenge": {
+    "title": "Match the Christmas Names",
+    "steps": [
+      "Draw a line from each picture to the right word.",
+      "Then color the pictures."
+    ]
+  },
+  "kids_memory_scripture": [
+    "Glory to God in the highest.",
+    "Luke 2:14"
+  ],
+  "kids_page": "this-sunday/little-disciples-2026-12-27.png"
+}

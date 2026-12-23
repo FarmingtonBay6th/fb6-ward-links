@@ -43,16 +43,6 @@
    "ymQuorum": "all"
   },
   {
-   "id": "ym20261230noactivity",
-   "title": "All Young Men: No Activity",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-30T19:00:00-07:00",
-   "end": "2026-12-30T20:00:00-07:00",
-   "ymQuorum": "all"
-  },
-  {
    "id": "0000000000000000000000151153152calendarC",
    "title": "Fast Sunday",
    "calendar": "Stake Activities",

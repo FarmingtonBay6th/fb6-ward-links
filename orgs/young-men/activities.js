@@ -134,7 +134,8 @@
       var dup = out.some(function (have) {
         if (have.date !== row.date) return false;
         var share = (have.quorums || []).some(function (quorum) { return (row.quorums || []).indexOf(quorum) >= 0; });
-        return share && similarTitle(have.title, row.title);
+        var bothNone = /no activity/i.test(have.title || "") && /no activity/i.test(row.title || "");
+        return share && (bothNone || similarTitle(have.title, row.title));
       });
       if (!dup) out.push(row);
     });

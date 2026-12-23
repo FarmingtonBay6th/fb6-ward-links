@@ -5,8 +5,8 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "fb96ec03bcfba7e81eb1ffcabaffe2f4cc5fe0480e94a18faa0752f2994dba76",
-      "updated": "2026-12-18T23:45:58Z"
+      "hash": "91360bc380707e993673cbded71e7f5200bf104d2de5ae81e6982432000a523f",
+      "updated": "2026-12-19T14:38:41Z"
     },
     "meet": {
       "title": "Meet With The Bishop",
@@ -17,13 +17,13 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "cf4d9f83b705cc2706dc6bf2379236d9ea0b061294243f0d706d2372bef4e755",
-      "updated": "2026-12-18T06:49:10Z"
+      "hash": "3410f8f2fca28124176ab2938b8d7ce83295bbc077e501379782e775502cfedd",
+      "updated": "2026-12-21T21:44:36Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "2d849feabfe03366858dea5620c82903e18c0503b3e5958ef3b4379142d599f4",
+      "hash": "41191bbd8afcb4218979f35b239e44e12e48a3f9104bb7a2e86cc01090c5ea07",
       "updated": "2026-12-18T17:35:02Z"
     },
     "announce": {
@@ -35,55 +35,55 @@
     "color": {
       "title": "Crayons & Covenants",
       "path": "color/",
-      "hash": "26ef2a27d80a5caa4d55b0cd240799d1dcd4f9dc4d40daaf2f360a134b39caed",
-      "updated": "2026-12-15T07:46:08Z"
+      "hash": "476e67222b98b5e8e90715635502bda6bfb4f4caebc1f83fc8ecaad5eae699f0",
+      "updated": "2026-12-21T19:51:16Z"
     },
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "1fa660518dd3381ac2c64912ec3f9ba2d0cb22c62accabd189b88a7992976ded",
+      "hash": "ba8f90e0cfb434440787b975ba8992ebb9cc5ada350f87de42a3f66050145f5c",
       "updated": "2026-12-13T18:56:57Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
       "path": "orgs/elders-quorum/",
-      "hash": "5f4cf0cbdb3732aa1c047068d83851835e4bed3e215172b6335a315ca886a584",
+      "hash": "117c2e1ba47042d4cd0978ff86d0fade3a92b4daca2f9ac0732dde2259634ae1",
       "updated": "2026-12-06T17:38:20Z"
     },
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "6f569b9785c4f61e86c7253a07bfdc09a0408ea4994c0d3e0a54e101ae04d178",
+      "hash": "292e9cfb93f3229cc8f9e97d823548b8b39d3e875b0b8f10e3cc3ce0fefa0cc3",
       "updated": "2026-12-18T17:35:02Z"
     },
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "491851e25a27346a8c758a75cdc291be2620d7639e1591084f814af661c2f04c",
+      "hash": "559e6472ec1cda12a36482f1e5d4a428733cdf714807ac0d4f3021f5d3aa6217",
       "updated": "2026-12-18T17:35:02Z"
     },
     "sunday-school": {
       "title": "Sunday School",
       "path": "orgs/sunday-school/",
-      "hash": "f6826f3d586fabf7800834300657dffa8e70dd6ab4de55408ae504db5ca30026",
+      "hash": "2fc64f510ddfb21f9cd59745d773f1627855714806daf868933246e4ca62638e",
       "updated": "2026-11-12T18:10:53Z"
     },
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "9dcd7fe0ea46ea3026e64dc4ca9ef3bb582ae8eb3141f72d6adaefc8861c7cc8",
-      "updated": "2026-12-17T07:25:40Z"
+      "hash": "6ea35de20aaa723535ae7b886aacb473c6145ff7b2f1f9b4ea761c428bc3f537",
+      "updated": "2026-12-21T21:44:36Z"
     },
     "temple-and-family-history": {
       "title": "Temple And Family History",
       "path": "orgs/temple-and-family-history/",
-      "hash": "180dabef3268c4cda394feb23716b2a5bdda447e6894cb683bc8ae5cea4da37c",
+      "hash": "e61954413a83f51e36831bf9168a6be8d6f079c2f890708a649c9619c35034d5",
       "updated": "2026-11-19T17:36:45Z"
     },
     "ward-missionaries": {
       "title": "Missionaries in Our Area",
       "path": "orgs/missionaries-in-our-area/",
-      "hash": "84ce0bc02130b2f3ede26329e93eb617eeb93f122713885bf73f0dd83b8b95b3",
+      "hash": "d480d5cc2b728dc73ea96374cfc79f368a1b05c74fc06d7a1cc82ab989744a76",
       "updated": "2026-12-06T17:38:20Z"
     },
     "missionaries": {

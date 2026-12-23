@@ -14,16 +14,12 @@ for slug,people in D.items():
     for n,role,ph in people:
         name=f'<b>{n}</b>' if n else '<b class="gap">To be confirmed</b>'
         sub=role
-        btn=f'<a class="btn txt" aria-label="Text {n or role}" href="sms:{ph}">Text</a>' if ph else ''
-        lis+=f'\n      <li><div class="who">{name}<span>{sub}</span></div>{btn}</li>'
-    head='Presidency &amp; Contact' if slug not in ('temple-and-family-history','ward-missionaries','young-men') else 'Leaders &amp; Contact'
+        lis+=f'\n      <li><div class="who">{name}<span>{sub}</span></div></li>'
+    head='Presidency' if slug not in ('temple-and-family-history','ward-missionaries','young-men') else 'Leaders'
     badge='' if full else ' <span class="ph">Gaps</span>'
-    note='<p class="note">Tap <b>Text</b> to send a message.</p>' 
-    sec=f'<section class="pc"><h2>{head}{badge}</h2>\n    {note}\n    <ul>{lis}\n    </ul></section>'
+    sec=f'<section class="pc"><h2>{head}{badge}</h2>\n    <ul>{lis}\n    </ul></section>'
     s=re.sub(r'<section( class="pc")?><h2>(Presidency|Leaders) &amp; Contact.*?</section>',lambda m:sec,s,count=1,flags=re.S)
     if '.pc li' not in s: s=s.replace('</style>',CSS+'</style>',1)
     open(p,'w').write(s)
 
-# Group "Text All" button on every card (also covers hand-built pages)
-import importlib.util as _u, os as _o
-_s=_u.spec_from_file_location("ata", _o.path.join(R,"tools","add_text_all.py")); _m=_u.module_from_spec(_s); _s.loader.exec_module(_m); _m.run()
+# Text and Text All buttons were unused; leader cards now list names and callings only.

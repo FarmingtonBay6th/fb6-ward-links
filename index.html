@@ -18,10 +18,10 @@
   * { box-sizing:border-box; }
   html,body { margin:0; background:var(--bg); color:var(--ink);
     font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  header { background:linear-gradient(160deg,#005175,#003a55); color:#fff; padding:28px 20px 30px; text-align:center;
+  header { background:linear-gradient(160deg,#005175,#003a55); color:#fff; padding:16px 16px 18px; text-align:center;
     border-bottom-left-radius:22px; border-bottom-right-radius:22px; }
   header .ward { font:600 13px/1 Georgia, "Times New Roman", serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
-  header h1 { font:italic 400 28px/1.15 Georgia, "Times New Roman", serif; margin:10px 0 12px; }
+  header h1 { font:italic 400 26px/1.15 Georgia, "Times New Roman", serif; margin:8px 0 8px; }
   header p { margin:0 auto; max-width:30em; font:italic 15px/1.45 Georgia, serif; opacity:.92; }
   header cite { display:block; font-style:normal; font-size:12px; opacity:.75; margin-top:6px; }
   main { max-width:560px; margin:0 auto; padding:18px 14px 30px; }
@@ -89,7 +89,7 @@
   .org b { font-size:15.5px; line-height:1.2; } .org i { font:italic 14px/1.3 Georgia, serif; color:#8a6d22; }
   @media (prefers-color-scheme: dark) { .org i { color:#e2c47a; } }
   header .cover { display:block; margin:2px auto 14px; filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
-  @media (min-width:700px) { header .cover { width:180px; height:180px; } }
+  @media (min-width:700px) { header .cover { width:120px; height:120px; } }
   .ts { position:relative; display:block; text-decoration:none; color:#fff; background:linear-gradient(150deg,#005175,#003a55); border:1px solid #c9a24a;
     border-left:6px solid #c9a24a; border-radius:16px; padding:14px 40px 14px 16px; margin:0 0 12px; box-shadow:0 4px 14px rgba(0,58,85,.25); }
   .ts .badge { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:54px; height:54px; } .ts { padding-left:80px !important; }
@@ -156,11 +156,17 @@
     a.inspire { background:#3a3124; color:#f6efe4; box-shadow:none; }
     a.inspire:active { background:#4a3e2e; }
   }
+
+  .quick { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:0 0 12px; }
+  .quick a { display:flex; flex-direction:column; justify-content:center; min-height:72px; padding:10px 8px; border-radius:14px; background:var(--card); border:1px solid var(--line); text-decoration:none; color:inherit; text-align:center; box-shadow:0 1px 2px rgba(59,47,42,.06); }
+  .quick b { font-size:13.5px; line-height:1.2; color:var(--accent2); }
+  .quick small { display:block; margin-top:3px; color:var(--soft); font-size:11.5px; }
+  @media (prefers-color-scheme: dark) { .quick b { color:var(--accent); } }
 </style>
 <script src="nav.js" defer></script><script src="usage.js" defer></script></head>
 <body>
 <header>
-  <svg class="cover" width="150" height="150" viewBox="0 0 200 200" role="img" aria-label="Farmington Bay 6th Ward emblem: the Christus">
+  <svg class="cover" width="96" height="96" viewBox="0 0 200 200" role="img" aria-label="Farmington Bay 6th Ward emblem: the Christus">
 <defs><radialGradient id="cbg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#005175"/><stop offset="1" stop-color="#005175"/></radialGradient>
 <clipPath id="cclip"><circle cx="100" cy="100" r="66"/></clipPath>
 <path id="ctop" d="M100 100m-82 0a82 82 0 0 1 164 0"/><path id="cbot" d="M100 100m-88 0a88 88 0 0 0 176 0"/></defs>
@@ -196,23 +202,21 @@
   else { label.textContent = "Last Sunday"; note.textContent = "The New Program Goes Up Saturday Evening"; }
 })();
 </script>
-  <a class="inspire" href="inspiration/">I need some inspiration</a>
-  <section class="feature" id="palm-sunday-concert" data-until="2027-03-21">
-    <p class="feature-k">Farmington Bay Stake</p>
-    <a class="feature-thumb" href="events/flyers/stake-palm-sunday-concert.png"><img src="events/flyers/stake-palm-sunday-concert.png" width="1102" height="1426" alt="Flyer: Share Your Musical Talents. Farmington Bay Stake."></a>
-    <h2>Stake Palm Sunday Concert: Choir &amp; Orchestra Musicians Needed</h2>
-    <p>The stake needs 80+ choir and 50+ orchestra members, ages 12 and up.</p>
-    <div class="acts"><a class="btn" href="events/flyers/stake-palm-sunday-concert.png">View flyer</a> <a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeVppI56IxyMwSQyYW7LKmx_AgHVcJ08829cQ8F3zjiC6rHxQ/viewform?usp=header" rel="noopener">Share your talents</a></div>
-  </section>
+
+  <nav class="quick" aria-label="Most used">
+    <a href="events/"><b>Upcoming Events</b><small>Flyers and dates</small></a>
+    <a href="calendar/"><b>Bay 6 Calendar</b><small>No sign-in</small></a>
+    <a href="meet/"><b>Meet the Bishop</b><small>Request a time</small></a>
+  </nav>
   <a class="card tithing-note" id="tithing" href="meet/#tithing" data-usage-id="meet:tithing">
       <span class="tx"><b>Still Need a Tithing Declaration?</b><small>You Can Still Schedule Through Meet with the Bishop</small></span><span class="go" aria-hidden="true">›</span>
     </a>
   <section class="coming" id="coming-up">
     <h2>Coming Up</h2>
-    <a class="cu-row tithing-note" href="meet/#tithing" data-usage-id="meet:tithing">Still Need a Tithing Declaration? You Can Still Schedule Through Meet with the Bishop</a>
     <div id="coming-list"><p class="cu-empty">Loading upcoming events…</p></div>
     <a class="cu-all" href="events/">See All Upcoming Events ›</a>
   </section>
+  <a class="inspire" href="inspiration/">I need some inspiration</a>
   <div class="pair">
     <a class="card" id="bishop-meet" href="meet/">
       <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Conversation bubbles"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M24 38h46a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H42l-12 10V70h-6a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M82 52h12a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v8l-10-8H64a6 6 0 0 1-6-6v-2" fill="none" stroke="#f3d98b" stroke-width="3" stroke-linejoin="round"/><g fill="#005175"><circle cx="35" cy="54" r="3.5"/><circle cx="47" cy="54" r="3.5"/><circle cx="59" cy="54" r="3.5"/></g></svg></span>
@@ -271,6 +275,13 @@
 <path d="M44 50v20M72 50v20" stroke="#005175" stroke-width="2.2"/><rect x="26" y="50" width="10" height="20" rx="2" fill="#c9a24a"/></g>
 <path d="M30 92c10-6 20 6 30 0s20 6 30 0" fill="none" stroke="#f3d98b" stroke-width="3" stroke-linecap="round"/></svg><b>Crayons &amp; Covenants</b><i>Heavenly Father Loves Every Scribble!</i><small>A new coloring page each week to print at home.</small><span class="org-go">Print &amp; Color ›</span></a>
   </div>
+  <section class="feature" id="palm-sunday-concert" data-until="2027-03-21">
+    <p class="feature-k">Farmington Bay Stake</p>
+    <a class="feature-thumb" href="events/flyers/stake-palm-sunday-concert.png"><img src="events/flyers/stake-palm-sunday-concert.png" width="1102" height="1426" alt="Flyer: Share Your Musical Talents. Farmington Bay Stake."></a>
+    <h2>Stake Palm Sunday Concert: Choir &amp; Orchestra Musicians Needed</h2>
+    <p>The stake needs 80+ choir and 50+ orchestra members, ages 12 and up.</p>
+    <div class="acts"><a class="btn" href="events/flyers/stake-palm-sunday-concert.png">View flyer</a> <a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeVppI56IxyMwSQyYW7LKmx_AgHVcJ08829cQ8F3zjiC6rHxQ/viewform?usp=header" rel="noopener">Share your talents</a></div>
+  </section>
   <div class="pair">
     <a class="card" href="missionaries/">
       <span class="ic"><svg class="badge" viewBox="0 0 100 100" role="img" aria-label="Globe"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="46" r="24" fill="none" stroke="#c9a24a" stroke-width="4.5"/><path d="M26 46h48M50 22c9 7 9 41 0 48M50 22c-9 7-9 41 0 48M30 34h40M30 58h40" fill="none" stroke="#c9a24a" stroke-width="2.5"/><rect x="30" y="72" width="40" height="12" rx="3" fill="#f3d98b"/><path d="M37 78h26" stroke="#005175" stroke-width="2.5" stroke-linecap="round"/></svg></span>
@@ -278,7 +289,7 @@
     </a>
     <a class="card" href="orgs/missionaries-in-our-area/">
       <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Two missionary name tags with a map pin"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><g transform="rotate(-8 46 66)"><rect x="18" y="52" width="54" height="32" rx="6" fill="#1d1d1f" stroke="#c9a24a" stroke-width="2.2"/><path d="M27 63h34" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M27 72h24" stroke="#c9c9c9" stroke-width="2.2" stroke-linecap="round"/></g><g transform="rotate(7 74 72)"><rect x="48" y="58" width="54" height="32" rx="6" fill="#1d1d1f" stroke="#c9a24a" stroke-width="2.2"/><path d="M57 69h34" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M57 78h24" stroke="#c9c9c9" stroke-width="2.2" stroke-linecap="round"/></g><path d="M60 47c-8-9-13-14-13-21a13 13 0 0 1 26 0c0 7-5 12-13 21z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2"/><circle cx="60" cy="26" r="4.6" fill="#005175"/></svg></span>
-      <span class="tx"><b>Missionaries in Our Area</b><small>Have Them Over, Text or Call, and Events</small></span>
+      <span class="tx"><b>Missionaries in Our Area</b><small>Have Them Over, and Events</small></span>
     </a>
   </div>
   <a class="card feedback-card" id="feedback-sms" href="sms:+18019921414?&amp;body=Bay%206%20Hub%20feedback%3A%20">

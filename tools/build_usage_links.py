@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "data" / "usage-links.json"
 BASE = "https://farmingtonbay6th.github.io/fb6-ward-links/"
 BAD = re.compile(r"[^A-Za-z0-9._~/-]")
-SKIP_PREFIXES = ("preview-shots/", "sp-")
+SKIP_PREFIXES = ("preview-shots/", "sp-", "data/")
 
 
 def page_url(rel):

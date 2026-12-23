@@ -41,5 +41,17 @@ class RefreshColorTests(unittest.TestCase):
             self.assertIsNone(week)
             self.assertIn("will be posted soon", html)
 
+    def test_weekday_shows_the_most_recent_page_until_this_week_is_posted(self):
+        today = datetime.date(2026, 12, 23)
+        week = refresh.current_week(today)
+        html = refresh.build(today=today)
+        self.assertIsNotNone(week)
+        self.assertEqual(week["date"], "2026-12-20")
+        self.assertTrue(week.get("fallback"))
+        self.assertIn("coloring-2026-12-20", html)
+        self.assertIn("Healing in His Wings", html)
+        self.assertIn("most recent page", html)
+        self.assertNotIn('data-expires="2026-12-20"', html)
+
 if __name__ == "__main__":
     unittest.main()

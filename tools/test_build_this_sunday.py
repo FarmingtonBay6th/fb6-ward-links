@@ -154,6 +154,41 @@ class WelcomeBaptizedTests(unittest.TestCase):
         finally:
             shutil.rmtree(work)
 
+    def test_dec_27_welcomes_james_burton_with_the_plain_wording(self):
+        import json, os, shutil, subprocess, sys, tempfile
+        repo = Path(__file__).resolve().parent.parent
+        work = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(repo, work / "repo", ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            (work / "data").mkdir()
+            (work / "data" / "2026-12-27.json").write_text(json.dumps({
+                "date": "2026-12-27",
+                "agenda": {
+                    "presiding": "Bishop Drommond", "conducting": "Cal Squires",
+                    "invocation": "Anders Barker", "benediction": "Molly Todd",
+                },
+                "conducting": {},
+                "program": [],
+                "kids_quest_maze": {"title": "The Christmas Quest", "mode": "Hard mode"},
+                "baptisms": [],
+            }), encoding="utf-8")
+            env = dict(os.environ, no_proxy="*", NO_PROXY="*", PYTHONDONTWRITEBYTECODE="1")
+            subprocess.run([sys.executable, "tools/build_this_sunday.py", str(work / "data" / "2026-12-27.json")],
+                           cwd=work / "repo", check=True, capture_output=True, env=env)
+            page = (work / "repo" / "this-sunday" / "index.html").read_text(encoding="utf-8")
+            welcome = page.split('id="welcome-baptized"')[1].split("</section>")[0]
+            self.assertIn("James Burton", welcome)
+            self.assertIn("We rejoice with you as you follow Jesus Christ.", welcome)
+            self.assertNotIn("fold of God", page)
+            self.assertNotIn("Hard mode", page)
+            self.assertNotIn("quest-key-2026-12-27", page)
+            live = (repo / "this-sunday" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Opening Hymn", live)
+            self.assertIn("Hymns", live)
+            self.assertIn("<details open><summary><span>Hymns", live)
+        finally:
+            shutil.rmtree(work)
+
 
 if __name__ == "__main__":
     unittest.main()

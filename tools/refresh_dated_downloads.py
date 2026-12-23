@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild color/index.html so only the current, unexpired coloring week is linked.
+"""Rebuild color/index.html so the current coloring week is linked.
 
-Coloring pages stay visible through their Sunday (the date in the filename), then
-drop off the live page. Image and PDF files are never deleted.
+This week's page stays visible through its Sunday (the date in the filename).
+If this week's page is not posted yet, the most recent earlier page stays up.
+Image and PDF files are never deleted.
 
     python3 tools/refresh_dated_downloads.py
     python3 tools/refresh_dated_downloads.py --check   # exit 1 if index.html would change
@@ -38,15 +39,21 @@ def weeks_on_disk():
     return found
 
 def current_week(today=None):
-    """Earliest Sunday-dated coloring set that has not yet expired."""
+    """This week's coloring set, or the most recent earlier set if this week is not posted yet."""
     today = today or denver_today()
     key = today.isoformat()
-    for day in sorted(weeks_on_disk()):
+    weeks = weeks_on_disk()
+    for day in sorted(weeks):
         if day >= key:
-            rec = weeks_on_disk()[day]
+            rec = weeks[day]
             if rec["pdf"] or rec["png"]:
                 return rec
-    return None
+    past = [day for day in sorted(weeks) if day < key and (weeks[day]["pdf"] or weeks[day]["png"])]
+    if not past:
+        return None
+    rec = dict(weeks[past[-1]])
+    rec["fallback"] = True
+    return rec
 
 WEEKS = COLOR / "weeks.json"
 
@@ -104,18 +111,25 @@ footer{text-align:center;color:var(--soft);font-size:12px;padding:8px 20px 30px}
     else:
         day = week["date"]
         preview = f"coloring-{day}-preview.png" if week.get("preview") else (f"coloring-{day}.png" if week.get("png") else f"coloring-{day}.pdf")
+        expire = "" if week.get("fallback") else f' data-expires="{day}"'
         links = []
         if week.get("pdf"):
-            links.append(f'<a class="big" href="coloring-{day}.pdf" download data-expires="{day}">⬇ Download &amp; Print (PDF)</a>')
+            links.append(f'<a class="big" href="coloring-{day}.pdf" download{expire}>⬇ Download &amp; Print (PDF)</a>')
         if week.get("png"):
-            links.append(f'<a class="alt" href="coloring-{day}.png" download data-expires="{day}">Download picture (PNG)</a>')
+            links.append(f'<a class="alt" href="coloring-{day}.png" download{expire}>Download picture (PNG)</a>')
+        wrap_open = f'<div id="color-week"{expire}>' if expire else '<div id="color-week">'
+        note = (
+            '<p class="soft">This week’s coloring page will be posted soon. Here is the most recent page.</p>'
+            if week.get("fallback") else ""
+        )
         body = (
-            f'<div id="color-week" data-expires="{day}">'
+            wrap_open + note +
             f'<h2 style="font:italic 400 22px Georgia,serif;margin:6px 0 2px;color:var(--accent)">{esc(title)}</h2>'
             f'<div class="soft">{esc(ref)}</div>'
-            f'<img class="sheet" src="{preview}" alt="Coloring page: {esc(title)}" data-expires="{day}">'
+            f'<img class="sheet" src="{preview}" alt="Coloring page: {esc(title)}"{expire}>'
             + "".join(links) +
-            '<p class="soft">Letter size (8.5 × 11 in). Optional, just for fun at home.</p></div>' + soon
+            '<p class="soft">Letter size (8.5 × 11 in). Optional, just for fun at home.</p></div>'
+            + ("" if week.get("fallback") else soon)
         )
     return head + body + '\n<footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer></body></html>\n'
 
