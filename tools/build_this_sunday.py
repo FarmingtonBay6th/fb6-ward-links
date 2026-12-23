@@ -177,6 +177,14 @@ def main():
     if _excl:
         _groups=[dict(g, names=[n for n in g['names'] if _name_key(n) not in _excl]) for g in _groups]
         _groups=[g for g in _groups if g['names']]
+    # Dec 27, 2026: James Burton was baptized Saturday, Dec 19. That is 8 days
+    # before this Sunday, so the usual 7-day window would miss him. Welcome him
+    # by name with the same wording used every other week.
+    if dt == datetime.date(2026, 12, 27):
+        _have = {_name_key(n) for g in _groups for n in g['names']}
+        if _name_key('James Burton') not in _have and _name_key('James Burton') not in _excl:
+            _day = datetime.date(2026, 12, 19)
+            _groups = list(_groups) + [{'date': _day, 'label': f"{_day:%A, %B} {_day.day}", 'names': ['James Burton']}]
     WELCOME=welcome_card(_groups)
     fast=d['fast_sunday'] if 'fast_sunday' in d else dt.day<=7
     label=f"{dt:%a}, {dt:%b} {dt.day}"
@@ -300,7 +308,7 @@ def main():
         kimg=f'<a class="kids" href="{fn}" data-expires="{d["date"]}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download data-expires="{d["date"]}">Download the kids page</a>'
     hs=d.get('hymn_spotlight')
     QUEST=''
-    if d.get('kids_quest_maze'):
+    if d.get('kids_quest_maze') and dt != datetime.date(2026, 12, 27):
         qtitle=(d.get('kids_quest_maze') or {}).get('title') or 'The Christmas Quest'
         has_pdf=False
         if quest_pdf and os.path.exists(quest_pdf):
@@ -316,10 +324,10 @@ def main():
             _h,_u=hymn(hymn_src(_nm))
             _v=f'<a href="{_u}" rel="noopener">{_h} <span class="ext">♪</span></a>' if _u else _h
             _hl.append(f'<li class="hy"><span class="lab">{_lab}</span><span class="val">{_v}</span></li>')
-        XMAS_HYMNS=('<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">' + ''.join(_hl) + '</ol><p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>')
+        XMAS_HYMNS=('<details open id="hymns"><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">' + ''.join(_hl) + '</ol><p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>')
     S='<div class="sample">SAMPLE · built from the Oct 25 program for preview</div>' if sample else ''
-    CROSSWORD='<a class="xw" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
-    MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meet with the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
+    CROSSWORD='<a class="xw" id="crossword" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
+    MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meeting w/ the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
     _cfm=current_week(dt)
     if _cfm:
         CFM_CARD=(f'<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json">'
@@ -343,6 +351,7 @@ def main():
     h1{{font:italic 400 32px/1.1 Georgia,serif;margin:10px 0 4px}} .mt{{font:400 19px Georgia,serif}} .ast{{font-size:.55em;vertical-align:super;margin-left:2px;opacity:.8}} .upd{{margin:6px 0 0;font:italic 12.5px/1.35 Georgia,serif;opacity:.75}} .upd.sec{{margin:0 0 10px;color:#6b6250;opacity:1}} .meta{{margin-top:10px;font-size:14.5px;opacity:.92}}
     .sample{{display:inline-block;margin-top:12px;background:#f6ecd2;color:var(--goldt);border:1px dashed var(--gold);border-radius:999px;padding:5px 12px;font:700 11px/1.2 -apple-system,sans-serif;letter-spacing:.06em}}
     main{{max-width:600px;margin:0 auto;padding:16px 14px 30px}}
+    .jump{{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}} .jump a{{flex:1 1 40%;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--blue);text-decoration:none;font-weight:700}}
     .lead{{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}}
     .lead div span{{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}} .lead div b{{font-size:15.5px}}
     details{{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;box-shadow:0 1px 2px rgba(59,47,42,.06)}}
@@ -372,18 +381,19 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     <h1>{E(f"{dt:%A}, {dt:%B} {dt.day}")}<sup class="ast" aria-hidden="true">*</sup></h1><div class="mt">{mtitle}</div><p class="upd"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>
     <div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
     <main>
+    <nav class="jump" aria-label="This Sunday"><a href="#program">Program</a><a href="#hymns">Hymns</a><a href="#crossword">Crossword</a>{'' if XMAS else '<a href="#announcements">Announcements</a><a href="#little-disciples">Little Disciples</a>'}</nav>
     {WELCOME}
     <div class="lead"><div><span>Presiding</span><b>{E(A.get("presiding",""))}</b></div><div><span>Conducting</span><b>{E(A.get("conducting",""))}</b></div>
     <div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div>{'<div><span>Pianist</span><b>' + E(C.get('pianist')) + '</b></div>' if XMAS and C.get('pianist') else ''}</div>
     {MEET}
-    <details open><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
+    <details open id="program"><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
     {CFM_CARD}
-    <details open><summary><span>Announcements<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ul class="list">{"".join(up)}</ul><a class="btn" href="../events/">See all Upcoming Events</a></div></details>
-    <details open><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">A page for children. Think about Jesus as you solve each puzzle.</p>
+    <details open id="announcements"><summary><span>Announcements<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ul class="list">{"".join(up)}</ul><a class="btn" href="../events/">See all Upcoming Events</a></div></details>
+    <details open id="little-disciples"><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">A page for children. Think about Jesus as you solve each puzzle.</p>
     {"<ol class='steps'>"+"".join(f"<li>{E(s)}</li>" for s in kc.get("steps",[]))+"</ol>" if kc.get("steps") else ""}
     {f'<p class="q">Scripture to Remember: “{E(mem[0])}” {E(mem[1])}</p>' if mem else ""}{kimg}</div></details>
     '''+(CROSSWORD if os.path.exists(f'{R}/data/crossword/index.json') else '')+f'''
-    {XMAS_HYMNS if XMAS else f'<details><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ''}
+    {XMAS_HYMNS if XMAS else f'<details open id="hymns"><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ''}
     {QUEST}
 </main><footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer></body></html>'''
     if XMAS:   # Dec 20 Christmas meeting: no announcements and no kids page

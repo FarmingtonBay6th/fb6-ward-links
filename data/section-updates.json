@@ -5,25 +5,25 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "fb96ec03bcfba7e81eb1ffcabaffe2f4cc5fe0480e94a18faa0752f2994dba76",
-      "updated": "2026-12-18T23:45:58Z"
+      "hash": "2ac36b8cb6e5b11d401f2e9badd9787d44f41671dc94f4948e55a315c1e64e12",
+      "updated": "2026-12-23T19:21:24Z"
     },
     "meet": {
       "title": "Meet With The Bishop",
       "path": "meet/",
-      "hash": "82f9f5d46db177b17703f619f7f8959b463d1e139b46fb8a013134aad287b0e8",
-      "updated": "2026-11-23T21:25:53Z"
+      "hash": "23d3444a4f40914f723e443fddb11c91c74c5df72c5bc873c64f1b1365292ae6",
+      "updated": "2026-12-23T19:33:26Z"
     },
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "cf4d9f83b705cc2706dc6bf2379236d9ea0b061294243f0d706d2372bef4e755",
-      "updated": "2026-12-18T06:49:10Z"
+      "hash": "3410f8f2fca28124176ab2938b8d7ce83295bbc077e501379782e775502cfedd",
+      "updated": "2026-12-21T21:44:36Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "2d849feabfe03366858dea5620c82903e18c0503b3e5958ef3b4379142d599f4",
+      "hash": "41191bbd8afcb4218979f35b239e44e12e48a3f9104bb7a2e86cc01090c5ea07",
       "updated": "2026-12-18T17:35:02Z"
     },
     "announce": {
@@ -35,62 +35,62 @@
     "color": {
       "title": "Crayons & Covenants",
       "path": "color/",
-      "hash": "26ef2a27d80a5caa4d55b0cd240799d1dcd4f9dc4d40daaf2f360a134b39caed",
-      "updated": "2026-12-15T07:46:08Z"
+      "hash": "31e24a0580220a93753059ee1b873c80feb9c07f536d7ca8474e937ee329c030",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "1fa660518dd3381ac2c64912ec3f9ba2d0cb22c62accabd189b88a7992976ded",
-      "updated": "2026-12-13T18:56:57Z"
+      "hash": "70c9fd83ce2f2ac290d91f9177cd4fc4a2aebb98553b02bf4c1f67a7a3483d10",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
       "path": "orgs/elders-quorum/",
-      "hash": "5f4cf0cbdb3732aa1c047068d83851835e4bed3e215172b6335a315ca886a584",
+      "hash": "117c2e1ba47042d4cd0978ff86d0fade3a92b4daca2f9ac0732dde2259634ae1",
       "updated": "2026-12-06T17:38:20Z"
     },
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "6f569b9785c4f61e86c7253a07bfdc09a0408ea4994c0d3e0a54e101ae04d178",
-      "updated": "2026-12-18T17:35:02Z"
+      "hash": "292e9cfb93f3229cc8f9e97d823548b8b39d3e875b0b8f10e3cc3ce0fefa0cc3",
+      "updated": "2026-12-23T19:23:18Z"
     },
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "491851e25a27346a8c758a75cdc291be2620d7639e1591084f814af661c2f04c",
+      "hash": "559e6472ec1cda12a36482f1e5d4a428733cdf714807ac0d4f3021f5d3aa6217",
       "updated": "2026-12-18T17:35:02Z"
     },
     "sunday-school": {
       "title": "Sunday School",
       "path": "orgs/sunday-school/",
-      "hash": "f6826f3d586fabf7800834300657dffa8e70dd6ab4de55408ae504db5ca30026",
-      "updated": "2026-11-12T18:10:53Z"
+      "hash": "fa41dc0cfe28f7ba94af4429509c504538f671d93830dba64f5c0039b05ff116",
+      "updated": "2026-12-23T19:23:18Z"
     },
     "primary": {
       "title": "Primary",
       "path": "orgs/primary/",
-      "hash": "9dcd7fe0ea46ea3026e64dc4ca9ef3bb582ae8eb3141f72d6adaefc8861c7cc8",
-      "updated": "2026-12-17T07:25:40Z"
+      "hash": "6ea35de20aaa723535ae7b886aacb473c6145ff7b2f1f9b4ea761c428bc3f537",
+      "updated": "2026-12-21T21:44:36Z"
     },
     "temple-and-family-history": {
       "title": "Temple And Family History",
       "path": "orgs/temple-and-family-history/",
-      "hash": "180dabef3268c4cda394feb23716b2a5bdda447e6894cb683bc8ae5cea4da37c",
-      "updated": "2026-11-19T17:36:45Z"
+      "hash": "ebc74cc1a8e885545e5e39daf5067b0eddc74ad3af33867e32b56b27e1ff1a89",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "ward-missionaries": {
       "title": "Missionaries in Our Area",
       "path": "orgs/missionaries-in-our-area/",
-      "hash": "84ce0bc02130b2f3ede26329e93eb617eeb93f122713885bf73f0dd83b8b95b3",
+      "hash": "d480d5cc2b728dc73ea96374cfc79f368a1b05c74fc06d7a1cc82ab989744a76",
       "updated": "2026-12-06T17:38:20Z"
     },
     "missionaries": {
       "title": "Our Missionaries Serving Worldwide",
       "path": "missionaries/",
       "hash": "a10614a47ff81a7c8a348294ff4e9e8450a9d021653b3a43afeb8004f6f183e2",
-      "updated": "2026-11-12T18:10:53Z"
+      "updated": "2026-12-23T19:21:24Z"
     }
   }
 }

@@ -500,7 +500,13 @@ def tokens(title):
     return [stem(word) for word in words if word not in STOP_TOKENS and word not in {"ym", "yw"} and len(word) > 2]
 
 
+def no_activity_title(title):
+    return bool(re.search(r"\bno activity\b", title or "", re.I))
+
+
 def similar_title(a, b):
+    if no_activity_title(a) and no_activity_title(b):
+        return True
     left, right = set(tokens(a)), set(tokens(b))
     if not left or not right:
         return False

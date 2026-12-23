@@ -103,7 +103,7 @@
   <span id="tithing"></span>
   <p class="kicker">Farmington Bay 6th Ward</p>
   <h1>Meet with the Bishop</h1>
-  <p class="sub">Choose the appointment, then tell us your name and when you are free. The Ward Executive Secretary, Adam Bingham, will coordinate a time with you.</p>
+  <p class="sub">Choose the appointment type, then tell us your name and when you are free. The Ward Executive Secretary, Adam Bingham, will coordinate a time with you.</p>
   <p class="privacy" role="note"><b>Please don't share personal details here.</b> This only helps us set up a time, and anything personal stays between you and the Bishop. What you enter goes only to the ward executive secretaries.</p>
   <ol class="pips" aria-label="Steps">
     <li id="pip1" class="on">1 · Appointment</li>
@@ -284,6 +284,7 @@
     var b = document.createElement("b");
     b.textContent = r.label;
     span.appendChild(b);
+    if (r.id === "tithing") label.id = "tithing-option";
     var mins = document.createElement("span");
     mins.className = "mins";
     mins.textContent = r.minutes + " min";

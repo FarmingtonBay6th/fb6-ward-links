@@ -22,6 +22,8 @@ class RefreshColorTests(unittest.TestCase):
         self.assertIn('data-expires="2026-12-06"', html)
         self.assertNotIn("coloring-2026-11-29", html)
         self.assertIn("The Wise Men Follow the Star", html)
+        self.assertIn('id="color-canvas"', html)
+        self.assertIn('data-week="2026-12-06"', html)
 
     def test_monday_dec_7_drops_the_expired_page(self):
         today = datetime.date(2026, 12, 7)
@@ -40,6 +42,31 @@ class RefreshColorTests(unittest.TestCase):
         else:
             self.assertIsNone(week)
             self.assertIn("will be posted soon", html)
+
+    def test_weekday_shows_the_most_recent_page_until_this_week_is_posted(self):
+        today = datetime.date(2026, 12, 23)
+        week = refresh.current_week(today)
+        html = refresh.build(today=today)
+        self.assertIsNotNone(week)
+        self.assertEqual(week["date"], "2026-12-20")
+        self.assertTrue(week.get("fallback"))
+        self.assertIn("coloring-2026-12-20", html)
+        self.assertIn("Healing in His Wings", html)
+        self.assertIn("most recent page", html)
+        self.assertNotIn('data-expires="2026-12-20"', html)
+        self.assertIn('src="color.js"', html)
+        self.assertIn('id="color-canvas"', html)
+        self.assertIn("Start over", html)
+        self.assertIn("Undo", html)
+        self.assertIn("Eraser", html)
+        self.assertIn("Download &amp; Print (PDF)", html)
+        self.assertIn("stays on this device", html)
+        colors = (refresh.COLOR / "color.js").read_text()
+        self.assertGreaterEqual(colors.count("{ name:"), 16)
+        self.assertLessEqual(colors.count("{ name:"), 24)
+        self.assertIn("Light yellow", colors)
+        self.assertIn("Dark brown", colors)
+        self.assertIn("Black", colors)
 
 if __name__ == "__main__":
     unittest.main()

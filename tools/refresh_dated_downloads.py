@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild color/index.html so only the current, unexpired coloring week is linked.
+"""Rebuild color/index.html so the current coloring week is linked.
 
-Coloring pages stay visible through their Sunday (the date in the filename), then
-drop off the live page. Image and PDF files are never deleted.
+This week's page stays visible through its Sunday (the date in the filename).
+If this week's page is not posted yet, the most recent earlier page stays up.
+Image and PDF files are never deleted.
 
     python3 tools/refresh_dated_downloads.py
     python3 tools/refresh_dated_downloads.py --check   # exit 1 if index.html would change
@@ -38,15 +39,21 @@ def weeks_on_disk():
     return found
 
 def current_week(today=None):
-    """Earliest Sunday-dated coloring set that has not yet expired."""
+    """This week's coloring set, or the most recent earlier set if this week is not posted yet."""
     today = today or denver_today()
     key = today.isoformat()
-    for day in sorted(weeks_on_disk()):
+    weeks = weeks_on_disk()
+    for day in sorted(weeks):
         if day >= key:
-            rec = weeks_on_disk()[day]
+            rec = weeks[day]
             if rec["pdf"] or rec["png"]:
                 return rec
-    return None
+    past = [day for day in sorted(weeks) if day < key and (weeks[day]["pdf"] or weeks[day]["png"])]
+    if not past:
+        return None
+    rec = dict(weeks[past[-1]])
+    rec["fallback"] = True
+    return rec
 
 WEEKS = COLOR / "weeks.json"
 
@@ -94,9 +101,17 @@ header a.back{position:absolute;left:14px;top:12px;color:#fff;opacity:.85;text-d
 main{max-width:560px;margin:0 auto;padding:16px 14px 30px;text-align:center} .sheet{display:block;width:100%;max-width:420px;margin:6px auto 14px;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);background:#fff}
 .big{display:block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:16px 18px;border-radius:16px;margin:10px 0;border:2px solid var(--gold)}
 .alt{display:block;background:#e3eef4;color:var(--accent);text-decoration:none;font-weight:600;padding:12px;border-radius:14px} .soft{color:var(--soft);font-size:14px}
+.hint{margin:8px 0 10px;color:var(--soft);font-size:15px} #color-palette{display:grid;grid-template-columns:repeat(6,44px);justify-content:center;gap:8px;margin:0 auto 10px;max-width:320px}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);padding:0}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 10px}
+.tools button{min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--accent);font:700 15px/1 inherit}
+.tools button[aria-pressed=true]{background:#fff8e8;border-color:var(--gold)}
+#color-canvas{display:block;width:100%;max-width:420px;margin:0 auto 8px;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);background:#fff;touch-action:none}
+#color-status{min-height:1.3em;margin:0 0 12px}
 footer{text-align:center;color:var(--soft);font-size:12px;padding:8px 20px 30px}  header .tag{font-style:italic;font-weight:600;color:#f3d98b;margin:4px auto 6px;text-align:center}
-</style><script src="../expire.js" defer></script><script src="../nav.js" defer></script><script src="../usage.js" defer></script></head><body>
-<header><a class="back" href="../">‹ The Bay 6 Hub</a><h1>Crayons &amp; Covenants</h1><p class="tag">Make it bright, share His light!</p><p>A new coloring page each week to go with what we are learning about Jesus Christ.</p></header>
+</style><script src="../expire.js" defer></script><script src="../nav.js" defer></script><script src="../usage.js" defer></script><script src="color.js" defer></script></head><body>
+<header><a class="back" href="../">‹ The Bay 6 Hub</a><h1>Crayons &amp; Covenants</h1><p class="tag">Make it bright, share His light!</p><p>Color this week’s picture right here, or download it to print.</p></header>
 <main>'''
     soon = '<p class="soft" id="color-soon" hidden data-expire-fallback="color-week">This week’s coloring page will be posted soon.</p>'
     if not week:
@@ -104,18 +119,41 @@ footer{text-align:center;color:var(--soft);font-size:12px;padding:8px 20px 30px}
     else:
         day = week["date"]
         preview = f"coloring-{day}-preview.png" if week.get("preview") else (f"coloring-{day}.png" if week.get("png") else f"coloring-{day}.pdf")
+        can_color = preview.endswith(".png")
+        expire = "" if week.get("fallback") else f' data-expires="{day}"'
         links = []
         if week.get("pdf"):
-            links.append(f'<a class="big" href="coloring-{day}.pdf" download data-expires="{day}">⬇ Download &amp; Print (PDF)</a>')
+            links.append(f'<a class="big" href="coloring-{day}.pdf" download{expire}>⬇ Download &amp; Print (PDF)</a>')
         if week.get("png"):
-            links.append(f'<a class="alt" href="coloring-{day}.png" download data-expires="{day}">Download picture (PNG)</a>')
+            links.append(f'<a class="alt" href="coloring-{day}.png" download{expire}>Download picture (PNG)</a>')
+        wrap_open = f'<div id="color-week"{expire}>' if expire else '<div id="color-week">'
+        note = (
+            '<p class="soft">This week’s coloring page will be posted soon. Here is the most recent page.</p>'
+            if week.get("fallback") else ""
+        )
+        picture = (
+            f'<div id="color-stage" data-week="{day}" data-src="{preview}">'
+            f'<p class="hint">Pick a color. Tap a space to fill it, or drag to draw. The black lines stay on top.</p>'
+            f'<div id="color-palette" role="group" aria-label="Colors"></div>'
+            f'<div class="tools">'
+            f'<button type="button" id="color-eraser" aria-pressed="false">Eraser</button>'
+            f'<button type="button" id="color-undo">Undo</button>'
+            f'<button type="button" id="color-reset">Start over</button>'
+            f'</div>'
+            f'<canvas id="color-canvas" aria-label="Coloring page: {esc(title)}"></canvas>'
+            f'<p class="soft" id="color-status">Pick a color. Tap to fill, or drag to draw.</p>'
+            f'</div>'
+            if can_color else
+            f'<img class="sheet" src="{preview}" alt="Coloring page: {esc(title)}"{expire}>'
+        )
         body = (
-            f'<div id="color-week" data-expires="{day}">'
+            wrap_open + note +
             f'<h2 style="font:italic 400 22px Georgia,serif;margin:6px 0 2px;color:var(--accent)">{esc(title)}</h2>'
             f'<div class="soft">{esc(ref)}</div>'
-            f'<img class="sheet" src="{preview}" alt="Coloring page: {esc(title)}" data-expires="{day}">'
+            + picture
             + "".join(links) +
-            '<p class="soft">Letter size (8.5 × 11 in). Optional, just for fun at home.</p></div>' + soon
+            '<p class="soft">Letter size (8.5 × 11 in). Optional, just for fun at home. Coloring on this page stays on this device.</p></div>'
+            + ("" if week.get("fallback") else soon)
         )
     return head + body + '\n<footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer></body></html>\n'
 

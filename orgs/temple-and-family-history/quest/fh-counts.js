@@ -1,8 +1,9 @@
 /* Shared anonymous totals for one month. This browser remembers only its own
    numbers so a second tap replaces them instead of counting the household twice.
-   Storage: the Bay 6 Hub's private Google Sheet (scriptUrl) once it reports live.
-   Until then, the older crudcrud address (base) keeps working. Once this browser
-   has seen the Sheet live it never writes to crudcrud again. */
+   Storage: the Bay 6 Hub's private Google Sheet (scriptUrl) as soon as it answers
+   with totals. The older crudcrud address (base) is only a backup if the Sheet
+   is not available. Once this browser has seen the Sheet it never writes to
+   crudcrud again. */
 (function (global) {
   var GROUPS = ["adults", "youth", "kids"];
   var KEY = "fb6-fh-tally";
@@ -43,8 +44,11 @@
     }
     if (sawSheet() || !base()) return Promise.resolve(chosen = "sheet");
     return sheetTotals().then(function (data) {
-      if (data.live === true) { markSheet(); return (chosen = "sheet"); }
-      return (chosen = "crud");
+      if (data.live === true) markSheet();
+      /* Use the Sheet whenever it answers with totals. The older crudcrud
+         backup is only for a Hub script that does not have counts yet, and
+         only while that backup still answers. */
+      return (chosen = "sheet");
     }, function () { return (chosen = "crud"); });
   }
   function sheetPost(body) {
@@ -128,6 +132,18 @@
       return fetch(base(), { cache: "no-store" }).then(function (res) {
         if (!res.ok) throw new Error("load");
         return res.json();
+      }).catch(function (err) {
+        if (!scriptUrl()) throw err;
+        return sheetTotals().then(function (data) {
+          if (data.live === true) markSheet();
+          chosen = "sheet";
+          var rows = [];
+          Object.keys(data.totals).forEach(function (month) {
+            var t = data.totals[month] || {};
+            GROUPS.forEach(function (group) { rows.push({ month: month, group: group, n: t[group] }); });
+          });
+          return rows;
+        });
       });
     });
   }

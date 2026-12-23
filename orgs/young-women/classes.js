@@ -59,10 +59,6 @@
       (hasAdv ? '<h3>Specialists</h3>' : '') + ((a.specialists || []).length ? '<ul>' + a.specialists.map(function (m) { return li(m.name, m.role || 'Specialist'); }).join('') + '</ul>' : SOON);
     var pc = all.querySelector('.pc'); if (pc && pc.nextSibling) all.insertBefore(s, pc.nextSibling); else all.appendChild(s);
     var h = a.handbook; if (!h) return;
-    var g = document.createElement('section'); g.className = 'ywinfo ywgh';
-    g.innerHTML = '<h2>From the General Handbook</h2><dl>' + (h.points || []).map(function (p) { return '<dt>' + esc(p.h) + '</dt><dd>' + esc(p.t) + '</dd>'; }).join('') + '</dl>' +
-      (/^https:\/\//.test(h.url) ? '<p><a class="btn alt" href="' + esc(h.url) + '" target="_blank" rel="noopener">' + esc(h.label || 'General Handbook') + ' ↗</a></p>' : '');
-    all.appendChild(g);
   }
   function show(id, save) {
     if (!document.getElementById('panel-' + id)) id = 'all';

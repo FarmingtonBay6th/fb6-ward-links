@@ -18,10 +18,10 @@
   * { box-sizing:border-box; }
   html,body { margin:0; background:var(--bg); color:var(--ink);
     font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  header { background:linear-gradient(160deg,#005175,#003a55); color:#fff; padding:28px 20px 30px; text-align:center;
+  header { background:linear-gradient(160deg,#005175,#003a55); color:#fff; padding:16px 16px 18px; text-align:center;
     border-bottom-left-radius:22px; border-bottom-right-radius:22px; }
   header .ward { font:600 13px/1 Georgia, "Times New Roman", serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
-  header h1 { font:italic 400 28px/1.15 Georgia, "Times New Roman", serif; margin:10px 0 12px; }
+  header h1 { font:italic 400 26px/1.15 Georgia, "Times New Roman", serif; margin:8px 0 8px; }
   header p { margin:0 auto; max-width:30em; font:italic 15px/1.45 Georgia, serif; opacity:.92; }
   header cite { display:block; font-style:normal; font-size:12px; opacity:.75; margin-top:6px; }
   main { max-width:560px; margin:0 auto; padding:18px 14px 30px; }
@@ -81,15 +81,15 @@
 
   .orgs { margin-top:22px; } .orgs h2 { font:italic 400 21px/1.2 Georgia, serif; margin:0 0 4px; }
   .orgs .sub { color:var(--soft); font-size:14px; margin:0 0 10px; }
-  .org-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .org { display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; background:var(--card); border:1px solid var(--line);
-    border-top:4px solid #c9a24a; border-radius:16px; padding:16px 10px 14px; text-decoration:none; color:inherit; box-shadow:0 1px 2px rgba(59,47,42,.06); }
+  .org-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .org { display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; background:var(--card); border:1px solid var(--line);
+    border-top:3px solid #c9a24a; border-radius:14px; padding:10px 6px 9px; text-decoration:none; color:inherit; box-shadow:0 1px 2px rgba(59,47,42,.06); }
   .org:active { transform:scale(.99); background:#f3f8fb; }
-  .org svg { width:64px; height:64px; filter:drop-shadow(0 2px 4px rgba(27,42,74,.25)); }
-  .org b { font-size:15.5px; line-height:1.2; } .org i { font:italic 14px/1.3 Georgia, serif; color:#8a6d22; }
+  .org svg { width:42px; height:42px; filter:drop-shadow(0 2px 4px rgba(27,42,74,.25)); }
+  .org b { font-size:12.5px; line-height:1.2; } .org i { display:none; }
   @media (prefers-color-scheme: dark) { .org i { color:#e2c47a; } }
   header .cover { display:block; margin:2px auto 14px; filter:drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
-  @media (min-width:700px) { header .cover { width:180px; height:180px; } }
+  @media (min-width:700px) { header .cover { width:120px; height:120px; } }
   .ts { position:relative; display:block; text-decoration:none; color:#fff; background:linear-gradient(150deg,#005175,#003a55); border:1px solid #c9a24a;
     border-left:6px solid #c9a24a; border-radius:16px; padding:14px 40px 14px 16px; margin:0 0 12px; box-shadow:0 4px 14px rgba(0,58,85,.25); }
   .ts .badge { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:54px; height:54px; } .ts { padding-left:80px !important; }
@@ -118,8 +118,6 @@
   .pair .misslink .mt b { font:700 15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
   .pair .misslink .mt small { font-size:12.5px; line-height:1.35; }
   .pair .misslink .mt em { font-size:14px; padding:8px 12px; }
-  .tithing-note[hidden] { display:none !important; }
-  .coming > a.tithing-note { font-weight:700; color:var(--accent); }
   .coming { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 14px 6px; margin:10px 0; box-shadow:0 1px 2px rgba(59,47,42,.06); }
   .coming h2 { font:italic 400 22px/1.2 Georgia,serif; margin:0 0 2px; }
   .cu-row { display:block; padding:10px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; }
@@ -156,11 +154,30 @@
     a.inspire { background:#3a3124; color:#f6efe4; box-shadow:none; }
     a.inspire:active { background:#4a3e2e; }
   }
+
+  .quick { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:0 0 12px; }
+  .quick a { display:flex; flex-direction:column; justify-content:center; min-height:72px; padding:10px 8px; border-radius:14px; background:var(--card); border:1px solid var(--line); text-decoration:none; color:inherit; text-align:center; box-shadow:0 1px 2px rgba(59,47,42,.06); }
+  .quick b { font-size:13.5px; line-height:1.2; color:var(--accent2); }
+  .quick small { display:block; margin-top:3px; color:var(--soft); font-size:11.5px; }
+  @media (prefers-color-scheme: dark) { .quick b { color:var(--accent); } }
+
+  .quick { grid-template-columns:1fr 1fr; }
+  .quick a.wide { grid-column:1 / -1; }
+  .spot { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; }
+  .spot a { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 10px; text-decoration:none; color:inherit; min-height:78px; box-shadow:0 1px 2px rgba(59,47,42,.06); }
+  .spot .k { display:block; font:600 11px/1 Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:#8a6d22; }
+  .spot b { display:block; margin-top:5px; font-size:15px; line-height:1.25; color:var(--accent2); }
+  .spot small { display:block; margin-top:3px; color:var(--soft); font-size:12.5px; line-height:1.3; }
+  .more { margin:8px 0 0; }
+  .more summary { cursor:pointer; color:var(--accent); font-weight:700; }
+  .orgs { margin-top:14px; }
+  .pair-kids { display:none; }
+  @media (prefers-color-scheme: dark) { .spot .k { color:#e2c47a; } .spot b { color:var(--accent); } }
 </style>
 <script src="nav.js" defer></script><script src="usage.js" defer></script></head>
 <body>
 <header>
-  <svg class="cover" width="150" height="150" viewBox="0 0 200 200" role="img" aria-label="Farmington Bay 6th Ward emblem: the Christus">
+  <svg class="cover" width="96" height="96" viewBox="0 0 200 200" role="img" aria-label="Farmington Bay 6th Ward emblem: the Christus">
 <defs><radialGradient id="cbg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#005175"/><stop offset="1" stop-color="#005175"/></radialGradient>
 <clipPath id="cclip"><circle cx="100" cy="100" r="66"/></clipPath>
 <path id="ctop" d="M100 100m-82 0a82 82 0 0 1 164 0"/><path id="cbot" d="M100 100m-88 0a88 88 0 0 0 176 0"/></defs>
@@ -196,93 +213,59 @@
   else { label.textContent = "Last Sunday"; note.textContent = "The New Program Goes Up Saturday Evening"; }
 })();
 </script>
-  <a class="inspire" href="inspiration/">I need some inspiration</a>
-  <section class="feature" id="palm-sunday-concert" data-until="2027-03-21">
-    <p class="feature-k">Farmington Bay Stake</p>
-    <a class="feature-thumb" href="events/flyers/stake-palm-sunday-concert.png"><img src="events/flyers/stake-palm-sunday-concert.png" width="1102" height="1426" alt="Flyer: Share Your Musical Talents. Farmington Bay Stake."></a>
-    <h2>Stake Palm Sunday Concert: Choir &amp; Orchestra Musicians Needed</h2>
-    <p>The stake needs 80+ choir and 50+ orchestra members, ages 12 and up.</p>
-    <div class="acts"><a class="btn" href="events/flyers/stake-palm-sunday-concert.png">View flyer</a> <a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeVppI56IxyMwSQyYW7LKmx_AgHVcJ08829cQ8F3zjiC6rHxQ/viewform?usp=header" rel="noopener">Share your talents</a></div>
-  </section>
-  <a class="card tithing-note" id="tithing" href="meet/#tithing" data-usage-id="meet:tithing">
-      <span class="tx"><b>Still Need a Tithing Declaration?</b><small>You Can Still Schedule Through Meet with the Bishop</small></span><span class="go" aria-hidden="true">›</span>
-    </a>
+
+  <nav class="quick" aria-label="Most used">
+    <a href="events/"><b>Upcoming Events</b><small>Flyers and dates</small></a>
+    <a href="calendar/"><b>Bay 6 Calendar</b><small>No sign-in</small></a>
+    <a class="wide" href="meet/"><b>Meeting w/ the Bishop</b><small>Request a date/time, appointment type, etc. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small></a>
+  </nav>
   <section class="coming" id="coming-up">
     <h2>Coming Up</h2>
-    <a class="cu-row tithing-note" href="meet/#tithing" data-usage-id="meet:tithing">Still Need a Tithing Declaration? You Can Still Schedule Through Meet with the Bishop</a>
     <div id="coming-list"><p class="cu-empty">Loading upcoming events…</p></div>
     <a class="cu-all" href="events/">See All Upcoming Events ›</a>
   </section>
-  <div class="pair">
-    <a class="card" id="bishop-meet" href="meet/">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Conversation bubbles"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M24 38h46a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H42l-12 10V70h-6a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M82 52h12a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v8l-10-8H64a6 6 0 0 1-6-6v-2" fill="none" stroke="#f3d98b" stroke-width="3" stroke-linejoin="round"/><g fill="#005175"><circle cx="35" cy="54" r="3.5"/><circle cx="47" cy="54" r="3.5"/><circle cx="59" cy="54" r="3.5"/></g></svg></span>
-      <span class="tx"><b>Meet With the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small></span><span class="go" aria-hidden="true">›</span>
-    </a>
-    <a class="card" href="https://calendly.com/farmingtonbaystake/stake-recommends" rel="noopener">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Temple with Angel Moroni"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="60" cy="13" r="2.2" fill="#f3d98b"/><path d="M58.6 15h2.8l1 6h-4.8z" fill="#f3d98b"/><path d="M61 15l6-2" stroke="#f3d98b" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M60 21l4 16h-8z" fill="#f3d98b" stroke="#c9a24a" stroke-width="1.4"/><rect x="54" y="37" width="12" height="10" fill="#f3d98b" stroke="#c9a24a" stroke-width="1.6"/><rect x="51" y="47" width="18" height="10" fill="#f3d98b" stroke="#c9a24a" stroke-width="1.6"/>
-<rect x="32" y="57" width="56" height="31" fill="#f3d98b" stroke="#c9a24a" stroke-width="2"/><path d="M30 57h60" stroke="#c9a24a" stroke-width="3"/>
-<g fill="#005175"><rect x="38" y="63" width="5" height="11" rx="2.5"/><rect x="47" y="63" width="5" height="11" rx="2.5"/><rect x="68" y="63" width="5" height="11" rx="2.5"/><rect x="77" y="63" width="5" height="11" rx="2.5"/><path d="M56 88V75a4 4 0 0 1 8 0v13z"/><rect x="58.5" y="40" width="3" height="5" rx="1.5"/></g>
-<path d="M24 88h72" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg></span>
-      <span class="tx"><b>Stake Recommends</b><small>Schedule with the Stake Presidency.</small></span><span class="go" aria-hidden="true">›</span>
-    </a>
-  </div>
-  <div class="pair">
-    <a class="card cal" href="calendar/">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Bay 6 Calendar"><circle cx="60" cy="60" r="57" fill="#1f6f6a"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="28" y="32" width="58" height="52" rx="7" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><rect x="28" y="32" width="58" height="15" rx="7" fill="#c9a24a"/><path d="M28 47h58" stroke="#c9a24a" stroke-width="2.4"/><path d="M42 26v12M72 26v12" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><g fill="#1f6f6a"><rect x="36" y="54" width="8" height="7" rx="1.5"/><rect x="50" y="54" width="8" height="7" rx="1.5"/><rect x="36" y="67" width="8" height="7" rx="1.5"/></g><circle cx="78" cy="78" r="17" fill="#fff" stroke="#c9a24a" stroke-width="2"/><g fill="none" stroke="#1f6f6a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M69 75a10 10 0 0 1 17-4"/><path d="M87 66v6h-6"/><path d="M87 81a10 10 0 0 1-17 4"/><path d="M69 90v-6h6"/></g></svg></span>
-      <span class="tx"><b>Bay 6 Calendar</b><small>No sign-in. Always current.</small></span>
-    </a>
-    <a class="card cal" href="https://www.churchofjesuschrist.org/calendar" rel="noopener">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Calendar"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="34" width="60" height="54" rx="7" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M30 50h60" stroke="#c9a24a" stroke-width="2.4"/><rect x="30" y="34" width="60" height="16" rx="7" fill="#c9a24a"/><path d="M44 28v12M76 28v12" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><g fill="#005175"><rect x="38" y="57" width="8" height="7" rx="1.5"/><rect x="52" y="57" width="8" height="7" rx="1.5"/><rect x="66" y="57" width="8" height="7" rx="1.5"/><rect x="38" y="70" width="8" height="7" rx="1.5"/><rect x="52" y="70" width="8" height="7" rx="1.5"/></g><path d="M70 74l3 3 6-7" stroke="#005175" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span>
-      <span class="tx"><b>Official Calendar</b><small>Church calendar. Sign-in required.</small></span>
-    </a>
-  </div>
-  <details class="how"><summary>How to Join the Ward Calendar</summary><ol><li>Open <a href="https://www.churchofjesuschrist.org/calendar">churchofjesuschrist.org/calendar</a> and sign in with your Church Account.</li><li>Tap the gear (Settings) icon, then <b>Choose Calendars</b>, and check the Farmington Bay 6th Ward and stake calendars.</li><li>To add them to your phone, tap the gear icon, then <b>Sync</b>. Pick Apple, Google or Outlook and follow the steps shown to add your personal sync link. Keep that link to yourself.</li><li>Or just view them: the Member Tools app shows ward and stake events (view only).</li></ol><p>Updates can take a few minutes to a few hours to reach your phone. <a href="https://www.churchofjesuschrist.org/tools/help/using-the-calendar?lang=eng">Church help: Using the Calendar</a></p></details>
-  <div class="pair">
-    <a class="card" href="events/">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Event flyer"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M34 26h40l12 12v54H34z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M74 26v12h12" fill="none" stroke="#c9a24a" stroke-width="2.4"/><path d="M60 42l4 9 10 1-7.5 6.5 2.5 9.5-9-5-9 5 2.5-9.5L46 52l10-1z" fill="#005175"/><path d="M44 76h32M44 84h22" stroke="#005175" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-      <span class="tx"><b>Upcoming Events</b><small>Flyers for Ward, Stake, and Area activities.</small></span><span class="go" aria-hidden="true">›</span>
-    </a>
-    <a class="card" href="announce/">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Announcement megaphone"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M30 52h12l34-18v52L42 68H30z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M42 68l5 18h9l-4-17" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.2" stroke-linejoin="round"/><path d="M84 48c5 3 5 21 0 24M90 42c9 6 9 30 0 36" fill="none" stroke="#f3d98b" stroke-width="3" stroke-linecap="round"/></svg></span>
-      <span class="tx"><b>Submit an Announcement</b><small>Submit by Thursday for Sunday's program.</small></span><span class="go" aria-hidden="true">›</span>
-    </a>
-  </div>
+  <section class="feature" id="palm-sunday-concert" data-until="2027-03-21">
+    <p class="feature-k">Farmington Bay Stake</p>
+    <h2>Stake Palm Sunday Concert</h2>
+    <p>Choir and orchestra musicians needed, ages 12 and up.</p>
+    <div class="acts"><a class="btn" href="events/flyers/stake-palm-sunday-concert.png">View flyer</a> <a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeVppI56IxyMwSQyYW7LKmx_AgHVcJ08829cQ8F3zjiC6rHxQ/viewform?usp=header" rel="noopener">Share your talents</a></div>
+  </section>
+  <a class="inspire" href="inspiration/">I need some inspiration</a>
   <section class="orgs" id="organizations">
-    <div class="sechead"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Ward family"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><g fill="#f3d98b" stroke="#c9a24a" stroke-width="2"><circle cx="40" cy="48" r="9"/><circle cx="80" cy="48" r="9"/><circle cx="60" cy="40" r="10"/><path d="M26 86c0-14 6-24 14-24s14 10 14 24z"/><path d="M66 86c0-14 6-24 14-24s14 10 14 24z"/><path d="M44 88c0-18 7-30 16-30s16 12 16 30z"/></g></svg><h2>Our Organizations</h2></div>
-    <p class="sub">Presidencies, activities, and resources for each Ward organization.</p>
+    <h2>Our Organizations</h2>
     <div class="org-grid">
-      <a class="org" href="orgs/relief-society/"><svg class="logo" width="64" height="64" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M30 62h40l-6 8H36z" fill="#c9a24a"/><path d="M34 62c0-8 6-14 16-14h6c8 0 14 6 14 14" fill="none" stroke="#c9a24a" stroke-width="4"/><path d="M70 56l10-6" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/><path d="M50 46c-6-6-6-12 0-20 6 8 6 14 0 20z" fill="#f3d98b"/></svg><b>Relief Society</b><i>Charity Never Faileth</i></a>
-      <a class="org" href="orgs/elders-quorum/"><svg class="logo" width="64" height="64" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M36 82V36c0-9 5-14 12-14s12 5 12 12c0 6-4 9-8 9" fill="none" stroke="#c9a24a" stroke-width="4.5" stroke-linecap="round"/><g fill="#f3d98b"><circle cx="54" cy="64" r="7"/><circle cx="62" cy="60" r="7"/><circle cx="70" cy="64" r="7"/><circle cx="58" cy="70" r="7"/><circle cx="67" cy="71" r="7"/></g><ellipse cx="73" cy="56" rx="6" ry="5" fill="#c9a24a"/><path d="M69 53l-4-3M77 53l3-3" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/><circle cx="75" cy="56" r="1.2" fill="#005175"/><path d="M55 76v7M60 77v6M65 77v6M70 76v7" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg><b>Elders Quorum</b><i>Brethren of the Covenant</i></a>
-      <a class="org" href="orgs/young-women/"><svg class="logo" width="64" height="64" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M36.6 36.8L31.3 39.5" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M35.0 29.4L29.0 29.2" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M37.2 22.2L32.1 19.0" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M42.7 16.9L39.7 11.7" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M50.0 15.0L50.0 9.0" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M57.3 16.9L60.3 11.7" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M62.8 22.2L67.9 19.0" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M65.0 29.4L71.0 29.2" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M63.4 36.8L68.7 39.5" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M50 14C59 24 61 33 50 41C39 33 41 24 50 14z" fill="#f3d98b"/><path d="M50 25C54 30 54 35 50 39C46 35 46 30 50 25z" fill="#c9a24a"/><path d="M42 43H58L55.5 50H44.5z" fill="#c9a24a"/><path d="M46.5 50H53.5L51.5 84H48.5z" fill="#c9a24a"/><path d="M43.5 46.5H56.5" stroke="#005175" stroke-width="1.2"/></svg><b>Young Women</b><i>Beloved Daughters</i></a>
-      <a class="org" href="orgs/young-men/"><svg class="logo" width="64" height="64" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M50 18l26 9v18c0 18-12 29-26 35-14-6-26-17-26-35V27z" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linejoin="round"/><path d="M32 60l12-16 7 9 5-6 12 13z" fill="#c9a24a"/></svg><b>Young Men</b><i>Sons of God</i></a>
-      <a class="org" href="orgs/sunday-school/"><svg class="logo" width="64" height="64" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M50 34c-10-6-20-7-30-5v40c10-2 20-1 30 5 10-6 20-7 30-5V29c-10-2-20-1-30 5z" fill="none" stroke="#c9a24a" stroke-width="4.5" stroke-linejoin="round"/><path d="M50 34v40" stroke="#c9a24a" stroke-width="4"/><path d="M28 40c6-1 11 0 16 2M28 50c6-1 11 0 16 2M56 42c5-2 10-3 16-2M56 52c5-2 10-3 16-2" stroke="#f3d98b" stroke-width="2.5" stroke-linecap="round"/></svg><b>Sunday School</b><i>Come, Follow Me</i></a>
-      <a class="org" href="orgs/temple-and-family-history/"><svg class="logo" width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="Temple with Angel Moroni"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="60" cy="13" r="2.2" fill="#f3d98b"/><path d="M58.6 15h2.8l1 6h-4.8z" fill="#f3d98b"/><path d="M61 15l6-2" stroke="#f3d98b" stroke-width="1.6" stroke-linecap="round"/>
+      <a class="org" href="orgs/relief-society/"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M30 62h40l-6 8H36z" fill="#c9a24a"/><path d="M34 62c0-8 6-14 16-14h6c8 0 14 6 14 14" fill="none" stroke="#c9a24a" stroke-width="4"/><path d="M70 56l10-6" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/><path d="M50 46c-6-6-6-12 0-20 6 8 6 14 0 20z" fill="#f3d98b"/></svg><b>Relief Society</b><i>Charity Never Faileth</i></a>
+      <a class="org" href="orgs/young-men/"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M50 18l26 9v18c0 18-12 29-26 35-14-6-26-17-26-35V27z" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linejoin="round"/><path d="M32 60l12-16 7 9 5-6 12 13z" fill="#c9a24a"/></svg><b>Young Men</b><i>Sons of God</i></a>
+      <a class="org" href="orgs/young-women/"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M36.6 36.8L31.3 39.5" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M35.0 29.4L29.0 29.2" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M37.2 22.2L32.1 19.0" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M42.7 16.9L39.7 11.7" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M50.0 15.0L50.0 9.0" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M57.3 16.9L60.3 11.7" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M62.8 22.2L67.9 19.0" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M65.0 29.4L71.0 29.2" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M63.4 36.8L68.7 39.5" stroke="#f3d98b" stroke-width="1.8" stroke-linecap="round"/><path d="M50 14C59 24 61 33 50 41C39 33 41 24 50 14z" fill="#f3d98b"/><path d="M50 25C54 30 54 35 50 39C46 35 46 30 50 25z" fill="#c9a24a"/><path d="M42 43H58L55.5 50H44.5z" fill="#c9a24a"/><path d="M46.5 50H53.5L51.5 84H48.5z" fill="#c9a24a"/><path d="M43.5 46.5H56.5" stroke="#005175" stroke-width="1.2"/></svg><b>Young Women</b><i>Beloved Daughters</i></a>
+      <a class="org" href="orgs/primary/"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><circle cx="50" cy="27" r="7" fill="#c9a24a"/><path d="M50 15v-3M41 18l-2-2M59 18l2-2M37 27h-3M63 27h3M41 36l-2 2M59 36l2 2" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/><g fill="#f3d98b"><circle cx="31" cy="50" r="5.5"/><circle cx="50" cy="48" r="5.5"/><circle cx="69" cy="50" r="5.5"/></g><g fill="#c9a24a"><path d="M25 74l3-17h6l3 17z"/><path d="M45 56h10v14h-10z"/><path d="M63 74l3-17h6l3 17z"/></g><path d="M36 62l9-2M55 60l9 2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M26 62l-4 6M74 62l4 6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M29 74v8M33 74v8M47 70v12M53 70v12M67 74v8M71 74v8" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg><b>Primary</b><i>I Am a Child of God</i></a>
+      <a class="org" href="orgs/elders-quorum/"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M36 82V36c0-9 5-14 12-14s12 5 12 12c0 6-4 9-8 9" fill="none" stroke="#c9a24a" stroke-width="4.5" stroke-linecap="round"/><g fill="#f3d98b"><circle cx="54" cy="64" r="7"/><circle cx="62" cy="60" r="7"/><circle cx="70" cy="64" r="7"/><circle cx="58" cy="70" r="7"/><circle cx="67" cy="71" r="7"/></g><ellipse cx="73" cy="56" rx="6" ry="5" fill="#c9a24a"/><path d="M69 53l-4-3M77 53l3-3" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/><circle cx="75" cy="56" r="1.2" fill="#005175"/><path d="M55 76v7M60 77v6M65 77v6M70 76v7" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg><b>Elders Quorum</b><i>Brethren of the Covenant</i></a>
+      <a class="org" id="color" href="color/" aria-label="Crayons &amp; Covenants: color this week's picture"><svg class="logo" width="42" height="42" viewBox="0 0 120 120" role="img" aria-label="Crayon badge"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/>
+<g transform="rotate(-35 60 60)"><rect x="34" y="50" width="48" height="20" rx="3" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M82 50l16 10-16 10z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M92 56.5l6 3.5-6 3.5z" fill="#005175"/>
+<path d="M44 50v20M72 50v20" stroke="#005175" stroke-width="2.2"/><rect x="26" y="50" width="10" height="20" rx="2" fill="#c9a24a"/></g>
+<path d="M30 92c10-6 20 6 30 0s20 6 30 0" fill="none" stroke="#f3d98b" stroke-width="3" stroke-linecap="round"/></svg><b>Crayons &amp; Covenants</b><i>Heavenly Father Loves Every Scribble!</i></a>
+      <a class="org" href="orgs/temple-and-family-history/"><svg class="logo" width="42" height="42" viewBox="0 0 120 120" role="img" aria-label="Temple with Angel Moroni"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="60" cy="13" r="2.2" fill="#f3d98b"/><path d="M58.6 15h2.8l1 6h-4.8z" fill="#f3d98b"/><path d="M61 15l6-2" stroke="#f3d98b" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M60 21l4 16h-8z" fill="#f3d98b" stroke="#c9a24a" stroke-width="1.4"/><rect x="54" y="37" width="12" height="10" fill="#f3d98b" stroke="#c9a24a" stroke-width="1.6"/><rect x="51" y="47" width="18" height="10" fill="#f3d98b" stroke="#c9a24a" stroke-width="1.6"/>
 <rect x="32" y="57" width="56" height="31" fill="#f3d98b" stroke="#c9a24a" stroke-width="2"/><path d="M30 57h60" stroke="#c9a24a" stroke-width="3"/>
 <g fill="#005175"><rect x="38" y="63" width="5" height="11" rx="2.5"/><rect x="47" y="63" width="5" height="11" rx="2.5"/><rect x="68" y="63" width="5" height="11" rx="2.5"/><rect x="77" y="63" width="5" height="11" rx="2.5"/><path d="M56 88V75a4 4 0 0 1 8 0v13z"/><rect x="58.5" y="40" width="3" height="5" rx="1.5"/></g>
 <path d="M24 88h72" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg><b>Temple and Family History</b><i>Holiness to the Lord</i></a>
+      <a class="org" href="orgs/sunday-school/"><svg class="logo" width="42" height="42" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><path d="M50 34c-10-6-20-7-30-5v40c10-2 20-1 30 5 10-6 20-7 30-5V29c-10-2-20-1-30 5z" fill="none" stroke="#c9a24a" stroke-width="4.5" stroke-linejoin="round"/><path d="M50 34v40" stroke="#c9a24a" stroke-width="4"/><path d="M28 40c6-1 11 0 16 2M28 50c6-1 11 0 16 2M56 42c5-2 10-3 16-2M56 52c5-2 10-3 16-2" stroke="#f3d98b" stroke-width="2.5" stroke-linecap="round"/></svg><b>Sunday School</b><i>Come, Follow Me</i></a>
     </div>
   </section>
-  <div class="pair pair-kids" id="primary-and-color">
-    <a class="org" href="orgs/primary/"><svg class="logo" width="64" height="64" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><circle cx="50" cy="27" r="7" fill="#c9a24a"/><path d="M50 15v-3M41 18l-2-2M59 18l2-2M37 27h-3M63 27h3M41 36l-2 2M59 36l2 2" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/><g fill="#f3d98b"><circle cx="31" cy="50" r="5.5"/><circle cx="50" cy="48" r="5.5"/><circle cx="69" cy="50" r="5.5"/></g><g fill="#c9a24a"><path d="M25 74l3-17h6l3 17z"/><path d="M45 56h10v14h-10z"/><path d="M63 74l3-17h6l3 17z"/></g><path d="M36 62l9-2M55 60l9 2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M26 62l-4 6M74 62l4 6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M29 74v8M33 74v8M47 70v12M53 70v12M67 74v8M71 74v8" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg><b>Primary</b><i>I Am a Child of God</i></a>
-    <a class="org" id="color" href="color/" aria-label="Crayons &amp; Covenants: print this week's coloring page"><svg class="logo" width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="Crayon badge"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/>
-<g transform="rotate(-35 60 60)"><rect x="34" y="50" width="48" height="20" rx="3" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M82 50l16 10-16 10z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M92 56.5l6 3.5-6 3.5z" fill="#005175"/>
-<path d="M44 50v20M72 50v20" stroke="#005175" stroke-width="2.2"/><rect x="26" y="50" width="10" height="20" rx="2" fill="#c9a24a"/></g>
-<path d="M30 92c10-6 20 6 30 0s20 6 30 0" fill="none" stroke="#f3d98b" stroke-width="3" stroke-linecap="round"/></svg><b>Crayons &amp; Covenants</b><i>Heavenly Father Loves Every Scribble!</i><small>A new coloring page each week to print at home.</small><span class="org-go">Print &amp; Color ›</span></a>
-  </div>
   <div class="pair">
     <a class="card" href="missionaries/">
-      <span class="ic"><svg class="badge" viewBox="0 0 100 100" role="img" aria-label="Globe"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="46" r="24" fill="none" stroke="#c9a24a" stroke-width="4.5"/><path d="M26 46h48M50 22c9 7 9 41 0 48M50 22c-9 7-9 41 0 48M30 34h40M30 58h40" fill="none" stroke="#c9a24a" stroke-width="2.5"/><rect x="30" y="72" width="40" height="12" rx="3" fill="#f3d98b"/><path d="M37 78h26" stroke="#005175" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-      <span class="tx"><b>Our Missionaries Serving Worldwide</b><small>Say Hello</small></span>
+      <span class="tx"><b>Our Missionaries Serving Worldwide</b><small>Say hello</small></span><span class="go" aria-hidden="true">›</span>
     </a>
     <a class="card" href="orgs/missionaries-in-our-area/">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Two missionary name tags with a map pin"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><g transform="rotate(-8 46 66)"><rect x="18" y="52" width="54" height="32" rx="6" fill="#1d1d1f" stroke="#c9a24a" stroke-width="2.2"/><path d="M27 63h34" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M27 72h24" stroke="#c9c9c9" stroke-width="2.2" stroke-linecap="round"/></g><g transform="rotate(7 74 72)"><rect x="48" y="58" width="54" height="32" rx="6" fill="#1d1d1f" stroke="#c9a24a" stroke-width="2.2"/><path d="M57 69h34" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M57 78h24" stroke="#c9c9c9" stroke-width="2.2" stroke-linecap="round"/></g><path d="M60 47c-8-9-13-14-13-21a13 13 0 0 1 26 0c0 7-5 12-13 21z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2"/><circle cx="60" cy="26" r="4.6" fill="#005175"/></svg></span>
-      <span class="tx"><b>Missionaries in Our Area</b><small>Have Them Over, Text or Call, and Events</small></span>
+      <span class="tx"><b>Missionaries in Our Area</b><small>Have them over</small></span><span class="go" aria-hidden="true">›</span>
     </a>
   </div>
+  <a class="card" href="announce/"><span class="tx"><b>Submit an Announcement</b><small>Submit by Thursday for Sunday's program.</small></span><span class="go" aria-hidden="true">›</span></a>
+  <details class="how more"><summary>More on the Hub</summary>
+    <a class="card" href="https://calendly.com/farmingtonbaystake/stake-recommends" rel="noopener"><span class="tx"><b>Stake Recommends</b><small>Schedule with the Stake Presidency.</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="card" href="https://www.churchofjesuschrist.org/calendar" rel="noopener"><span class="tx"><b>Official Calendar</b><small>Church calendar. Sign-in required.</small></span><span class="go" aria-hidden="true">›</span></a>
+    <details class="how"><summary>How to Join the Ward Calendar</summary><ol><li>Open <a href="https://www.churchofjesuschrist.org/calendar">churchofjesuschrist.org/calendar</a> and sign in with your Church Account.</li><li>Tap the gear (Settings) icon, then <b>Choose Calendars</b>, and check the Farmington Bay 6th Ward and stake calendars.</li><li>To add them to your phone, tap the gear icon, then <b>Sync</b>. Pick Apple, Google or Outlook and follow the steps shown to add your personal sync link. Keep that link to yourself.</li><li>Or just view them: the Member Tools app shows ward and stake events (view only).</li></ol><p>Updates can take a few minutes to a few hours to reach your phone. <a href="https://www.churchofjesuschrist.org/tools/help/using-the-calendar?lang=eng">Church help: Using the Calendar</a></p></details>
+  </details>
   <a class="card feedback-card" id="feedback-sms" href="sms:+18019921414?&amp;body=Bay%206%20Hub%20feedback%3A%20">
-      <span class="ic"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Text message bubble"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M30 36h60a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H54l-16 13v-13h-8a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="45" cy="57" r="4" fill="#005175"/><circle cx="60" cy="57" r="4" fill="#005175"/><circle cx="75" cy="57" r="4" fill="#005175"/></svg></span>
       <span class="tx"><b>Share Feedback</b><small>Text Adam Bingham your ideas to make The Bay 6 Hub better.</small></span><span class="go" aria-hidden="true">›</span>
     </a>
 
@@ -346,13 +329,6 @@
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
-</script>
-<script>
-(function () {
-  var today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  if (today <= "2026-12-31") return;
-  document.querySelectorAll(".tithing-note").forEach(function (el) { el.hidden = true; });
-})();
 </script>
 <script>
 (function () {
@@ -421,7 +397,8 @@
     if (!rows.length) { list.innerHTML = '<p class="cu-empty">Nothing coming up right now.</p>'; return; }
     list.innerHTML = rows.map(function (it) {
       var name = it.title + (it.time ? " · " + it.time : "");
-      return '<a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(nice(it.baptism ? it.startDay : dayOf(it.start))) + '</span> <span class="cu-name">' + esc(name) + '</span>' +
+      var dateLabel = it.dateLabel || nice(it.baptism ? it.startDay : dayOf(it.start));
+      return '<a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(dateLabel) + '</span> <span class="cu-name">' + esc(name) + '</span>' +
         (it.note ? '<span class="cu-note" style="display:block;font-size:13px;opacity:.8;margin-top:2px">' + esc(it.note) + '</span>' : '') + '</a>';
     }).join("");
   }
@@ -430,11 +407,13 @@
     var picked = Fb6Fh.pick(data.challenges, today());
     var item = picked.current;
     if (!item) return;
+    var monthName = new Date(Date.UTC(+item.id.slice(0, 4), +item.id.slice(5, 7) - 1, 1)).toLocaleDateString("en-US", { timeZone: "UTC", month: "long" });
     items.push({
       title: "Family History Challenge: " + item.title,
       start: item.id + "-01T00:00",
       endDay: Fb6Fh.monthEnd(item.id),
       time: "All Month",
+      dateLabel: monthName,
       href: "orgs/temple-and-family-history/quest/",
       keep: true
     });

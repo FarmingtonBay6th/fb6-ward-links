@@ -9,6 +9,7 @@
     "/color/",
     "/events/",
     "/inspiration/",
+    "/little-disciples/",
     "/meet/",
     "/missionaries/",
     "/orgs/elders-quorum/",
@@ -26,7 +27,8 @@
    "id": "/announce/",
    "label": "Submit an Announcement",
    "pages": [
-    "/"
+    "/",
+    "/this-sunday/"
    ]
   },
   {
@@ -40,7 +42,22 @@
    "id": "/color/",
    "label": "Crayons & Covenants",
    "pages": [
-    "/"
+    "/",
+    "/little-disciples/"
+   ]
+  },
+  {
+   "id": "/color/coloring-2026-12-20.pdf",
+   "label": "⬇ Download & Print (PDF)",
+   "pages": [
+    "/color/"
+   ]
+  },
+  {
+   "id": "/color/coloring-2026-12-20.png",
+   "label": "Download picture (PNG)",
+   "pages": [
+    "/color/"
    ]
   },
   {
@@ -51,148 +68,8 @@
    ]
   },
   {
-   "id": "/data/",
-   "label": "‹ The Bay 6 Hub",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-page.html"
-   ]
-  },
-  {
-   "id": "/data/crossword/",
-   "label": "Sunday Crossword",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-page.html"
-   ]
-  },
-  {
-   "id": "/data/meet/",
-   "label": "Bishopric",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-page.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/announce/",
-   "label": "Submit an Announcement",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/calendar/",
-   "label": "Bay 6 Calendar",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/color/",
-   "label": "Crayons & Covenants",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/events/",
-   "label": "See All Upcoming Events ›",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/events/flyers/stake-palm-sunday-concert.png",
-   "label": "View flyer",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/inspiration/",
-   "label": "I need some inspiration",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/meet/",
-   "label": "Meet With the Bishop",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/missionaries/",
-   "label": "Our Missionaries Serving Worldwide",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/elders-quorum/",
-   "label": "Elders Quorum",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/missionaries-in-our-area/",
-   "label": "Missionaries in Our Area",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/primary/",
-   "label": "Primary",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/relief-society/",
-   "label": "Relief Society",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/sunday-school/",
-   "label": "Sunday School",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/temple-and-family-history/",
-   "label": "Temple and Family History",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/young-men/",
-   "label": "Young Men",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/orgs/young-women/",
-   "label": "Young Women",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "/data/this-sunday/this-sunday/",
-   "label": "This Sunday",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
    "id": "/events/",
-   "label": "See All Upcoming Events ›",
+   "label": "Upcoming Events",
    "pages": [
     "/",
     "/orgs/elders-quorum/",
@@ -327,12 +204,20 @@
    "id": "/inspiration/",
    "label": "I need some inspiration",
    "pages": [
-    "/"
+    "/",
+    "/this-sunday/"
+   ]
+  },
+  {
+   "id": "/little-disciples/",
+   "label": "Little Disciples",
+   "pages": [
+    "/this-sunday/"
    ]
   },
   {
    "id": "/meet/",
-   "label": "Meet With the Bishop",
+   "label": "Meeting w/ the Bishop",
    "pages": [
     "/",
     "/orgs/temple-and-family-history/2027-plan/",
@@ -373,7 +258,8 @@
    "id": "/orgs/relief-society/",
    "label": "Relief Society",
    "pages": [
-    "/"
+    "/",
+    "/relief-society/"
    ]
   },
   {
@@ -429,7 +315,7 @@
   },
   {
    "id": "/orgs/temple-and-family-history/quest/",
-   "label": "See This Month’s Kids Goal",
+   "label": "Open this month’s challenge",
    "pages": [
     "/orgs/temple-and-family-history/",
     "/orgs/temple-and-family-history/quest/sheets/2026-12.html",
@@ -464,7 +350,7 @@
   },
   {
    "id": "/orgs/young-women/chat/",
-   "label": "Open Young Women Chat",
+   "label": "Open Young Women Sign-Ups",
    "pages": [
     "/orgs/young-women/"
    ]
@@ -474,7 +360,9 @@
    "label": "‹ This Sunday",
    "pages": [
     "/crossword/",
-    "/"
+    "/",
+    "/little-disciples/",
+    "/orgs/sunday-school/"
    ]
   },
   {
@@ -488,15 +376,13 @@
    "id": "articles.familysearch.org/hc/en-us/articles/~",
    "label": "How Do I Sign In to FamilySearch?",
    "pages": [
-    "/orgs/temple-and-family-history/2027-plan/",
-    "/orgs/temple-and-family-history/"
+    "/orgs/temple-and-family-history/2027-plan/"
    ]
   },
   {
    "id": "calendly.com/farmingtonbaystake/stake-recommends",
    "label": "Stake Recommends",
    "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html",
     "/",
     "/orgs/temple-and-family-history/2027-plan/"
    ]
@@ -505,7 +391,6 @@
    "id": "cfm:this-week",
    "label": "Open this week’s lesson",
    "pages": [
-    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
@@ -513,7 +398,6 @@
    "id": "docs.google.com/forms/d/e/~/viewform",
    "label": "Share your talents",
    "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html",
     "/events/",
     "/"
    ]
@@ -543,14 +427,6 @@
    ]
   },
   {
-   "id": "meet:tithing",
-   "label": "Still Need a Tithing Declaration?",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html",
-    "/"
-   ]
-  },
-  {
    "id": "missionaryrecommendation.churchofjesuschrist.org",
    "label": "missionaryrecommendation.churchofjesuschrist.org",
    "pages": [
@@ -572,74 +448,10 @@
    ]
   },
   {
-   "id": "sms:/data/this-sunday/2026-12-20.approved-home.html",
-   "label": "Share Feedback",
-   "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html"
-   ]
-  },
-  {
-   "id": "sms:/orgs/elders-quorum/",
-   "label": "Text",
-   "pages": [
-    "/orgs/elders-quorum/"
-   ]
-  },
-  {
-   "id": "sms:/orgs/missionaries-in-our-area/",
-   "label": "Text the Missionaries",
-   "pages": [
-    "/orgs/missionaries-in-our-area/"
-   ]
-  },
-  {
-   "id": "sms:/orgs/primary/",
-   "label": "Text",
-   "pages": [
-    "/orgs/primary/"
-   ]
-  },
-  {
-   "id": "sms:/orgs/relief-society/",
-   "label": "Text",
-   "pages": [
-    "/orgs/relief-society/"
-   ]
-  },
-  {
-   "id": "sms:/orgs/sunday-school/",
-   "label": "Text",
-   "pages": [
-    "/orgs/sunday-school/"
-   ]
-  },
-  {
-   "id": "sms:/orgs/temple-and-family-history/",
-   "label": "Text",
-   "pages": [
-    "/orgs/temple-and-family-history/"
-   ]
-  },
-  {
-   "id": "sms:/orgs/young-women/",
-   "label": "Text",
-   "pages": [
-    "/orgs/young-women/"
-   ]
-  },
-  {
-   "id": "tel:/orgs/missionaries-in-our-area/",
-   "label": "Call the Missionaries",
-   "pages": [
-    "/orgs/missionaries-in-our-area/"
-   ]
-  },
-  {
    "id": "www.churchofjesuschrist.org/calendar",
    "label": "official ward calendar",
    "pages": [
     "/calendar/",
-    "/data/this-sunday/2026-12-20.approved-home.html",
     "/events/",
     "/",
     "/orgs/elders-quorum/",
@@ -656,7 +468,6 @@
    "id": "www.churchofjesuschrist.org/media/music/songs/god-loved-us-so-he-sent-his-son",
    "label": "God Loved Us, So He Sent His Son",
    "pages": [
-    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
@@ -664,15 +475,13 @@
    "id": "www.churchofjesuschrist.org/media/music/songs/joy-to-the-world",
    "label": "Joy to the World",
    "pages": [
-    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
   {
    "id": "www.churchofjesuschrist.org/media/music/songs/oh-come-all-ye-faithful",
-   "label": "Oh, Come, All Ye Faithful",
+   "label": "Hymn of the Week",
    "pages": [
-    "/data/this-sunday/2026-12-20.approved-page.html",
     "/this-sunday/"
    ]
   },
@@ -684,63 +493,10 @@
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/study/friend/2027/01/children-and-youth-program-for-children/~",
-   "label": "Friend: Refinements for Children ›",
-   "pages": [
-    "/orgs/primary/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/ftsoy/2027/01/tool-kit/00-cover",
-   "label": "For the Strength of Youth: Youth Tool Kit ›",
-   "pages": [
-    "/orgs/primary/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/liahona/2027/01/~",
-   "label": "Liahona: Lifelong Disciples of Jesus Christ ›",
-   "pages": [
-    "/orgs/primary/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/manual/general-handbook/11-young-women",
-   "label": "General Handbook: Young Women ›",
-   "pages": [
-    "/orgs/young-women/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/manual/general-handbook/12-primary",
-   "label": "General Handbook: Primary ›",
-   "pages": [
-    "/orgs/primary/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/manual/general-handbook/8-elders-quorum",
-   "label": "General Handbook: Elders Quorum ›",
-   "pages": [
-    "/orgs/elders-quorum/"
-   ]
-  },
-  {
    "id": "www.churchofjesuschrist.org/study/manual/general-handbook/~",
-   "label": "General Handbook: Sharing the Gospel ›",
+   "label": "General Handbook: Temple and Family History Work",
    "pages": [
-    "/orgs/missionaries-in-our-area/",
-    "/orgs/relief-society/",
-    "/orgs/sunday-school/",
-    "/orgs/temple-and-family-history/2027-plan/",
-    "/orgs/temple-and-family-history/",
-    "/orgs/young-men/"
+    "/orgs/temple-and-family-history/2027-plan/"
    ]
   },
   {
@@ -762,24 +518,6 @@
    "label": "Patriarchal Blessings — Gospel Study Guide ›",
    "pages": [
     "/meet/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/manual/program-faqs-for-children/program-faqs-for-children",
-   "label": "Children FAQ ›",
-   "pages": [
-    "/orgs/primary/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/study/manual/program-faqs-for-youth/program-faqs-for-youth",
-   "label": "Youth FAQ ›",
-   "pages": [
-    "/orgs/primary/",
-    "/orgs/young-men/",
-    "/orgs/young-women/"
    ]
   },
   {
@@ -807,7 +545,6 @@
    "id": "www.churchofjesuschrist.org/tools/help/using-the-calendar",
    "label": "Church help: Using the Calendar",
    "pages": [
-    "/data/this-sunday/2026-12-20.approved-home.html",
     "/"
    ]
   },
@@ -819,25 +556,10 @@
    ]
   },
   {
-   "id": "www.familysearch.org/en/discovery",
-   "label": "Explore FamilySearch Activities",
-   "pages": [
-    "/orgs/temple-and-family-history/"
-   ]
-  },
-  {
-   "id": "www.familysearch.org/en/gettingstarted/family-history-fun",
-   "label": "Family History Fun",
-   "pages": [
-    "/orgs/temple-and-family-history/"
-   ]
-  },
-  {
    "id": "www.helpgatherisrael.org",
-   "label": "Help Gather Israel",
+   "label": "Help Gather Israel ›",
    "pages": [
-    "/orgs/temple-and-family-history/",
-    "/orgs/temple-and-family-history/quest/"
+    "/orgs/temple-and-family-history/"
    ]
   },
   {
@@ -860,27 +582,6 @@
    "pages": [
     "/orgs/temple-and-family-history/",
     "/orgs/temple-and-family-history/quest/"
-   ]
-  },
-  {
-   "id": "www.helpgatherisrael.org/get-your-child-started-with-familysearch",
-   "label": "Start a Child’s Account",
-   "pages": [
-    "/orgs/temple-and-family-history/"
-   ]
-  },
-  {
-   "id": "www.helpgatherisrael.org/monthly-invitations",
-   "label": "All Monthly Invitations",
-   "pages": [
-    "/orgs/temple-and-family-history/"
-   ]
-  },
-  {
-   "id": "www.helpgatherisrael.org/~",
-   "label": "See This Month’s Invitation",
-   "pages": [
-    "/orgs/temple-and-family-history/"
    ]
   }
  ]

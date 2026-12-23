@@ -180,13 +180,13 @@ test("usage beacons and the usage summary still work beside the counts", () => {
   assert.equal(g.post({ action: "summary", key: "nope" }).error, "key");
 });
 
-test("the page keeps using crudcrud until the Sheet reports live", async () => {
+test("the page uses the Sheet as soon as totals load, even before live is set", async () => {
   const g = fakeGoogle();
   const c = client(g, CFG);
-  assert.equal(await c.ctx.FhCounts.store(), "crud");
+  assert.equal(await c.ctx.FhCounts.store(), "sheet");
   await c.ctx.FhCounts.saveHousehold("2027-03", { adults: 1, youth: 0, kids: 0 });
-  assert.equal(c.calls.filter((x) => x.method === "POST")[0].url, CFG.base);
-  assert.deepEqual(JSON.parse(JSON.stringify(g.get({ fh: "totals" }).totals)), {});
+  assert.equal(c.calls.some((x) => x.url.startsWith("https://crudcrud.com")), false);
+  assert.equal(g.get({ fh: "totals" }).totals["2027-03"].adults, 1);
 });
 
 test("an older Hub script without counts keeps the page on crudcrud", async () => {
@@ -221,11 +221,47 @@ test("once live, a household saves, edits, and undoes on the Sheet, never crudcr
 test("a count saved on crudcrud before the move is edited in place after import", async () => {
   const g = fakeGoogle();
   const store = {};
-  const before = client(g, CFG, store);
+  const before = client({ get: () => ({ ok: true, service: "Bay 6 Hub Usage" }), post: () => ({ ok: true }) }, CFG, store);
   await before.ctx.FhCounts.saveHousehold("2027-03", { adults: 2, youth: 0, kids: 0 });
   const id = before.ctx.FhCounts.local("2027-03").adults.id;
   g.post({ fh: "import", key: KEY, rows: [{ id, month: "2027-03", group: "adults", n: 2 }], live: true });
   const after = client(g, CFG, store);
   await after.ctx.FhCounts.saveHousehold("2027-03", { adults: 3, youth: 0, kids: 0 });
   assert.equal(g.get({ fh: "totals" }).totals["2027-03"].adults, 3);
+});
+
+test("a refused crudcrud backup falls back to the Sheet totals", async () => {
+  const g = fakeGoogle();
+  g.post({ fh: "add", month: "2026-12", group: "adults", n: 4 });
+  const c = client({
+    get: (q) => {
+      if (q && q.fh === "totals") return g.get({ fh: "totals" });
+      return { ok: true, service: "Bay 6 Hub Usage" };
+    },
+    post: (b) => g.post(b)
+  }, CFG);
+  c.ctx.fetch = (url, opts) => {
+    const method = (opts && opts.method) || "GET";
+    c.calls.push({ url, method, body: opts && opts.body });
+    if (String(url).startsWith("https://crudcrud.com")) {
+      return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+    }
+    if (String(url).startsWith("https://script.google.com/")) {
+      const out = method === "GET" ? g.get({ fh: "totals" }) : g.post(JSON.parse(opts.body));
+      return Promise.resolve({ ok: true, status: 200, json: async () => out });
+    }
+    return Promise.resolve({ ok: false, status: 500, json: async () => ({}) });
+  };
+  // First totals call looks like the older Hub script, so the page tries crudcrud.
+  let first = true;
+  const inner = c.ctx.fetch;
+  c.ctx.fetch = (url, opts) => {
+    if (first && String(url).includes("fh=totals")) {
+      first = false;
+      return Promise.resolve({ ok: true, status: 200, json: async () => ({ ok: true, service: "Bay 6 Hub Usage" }) });
+    }
+    return inner(url, opts);
+  };
+  const rows = await c.ctx.FhCounts.list();
+  assert.equal(c.ctx.FhCounts.totals(rows, "2026-12").adults, 4);
 });
