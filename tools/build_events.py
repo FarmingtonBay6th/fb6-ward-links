@@ -29,6 +29,7 @@ def art(e,pre):
     return (f'  <article class="ev" data-start="{start}" data-end="{e["end"]}">\n{thumb}'
       f'    <div class="evtx"{pad}><b>{html.escape(e["title"])}</b><small>{html.escape(e.get("subtitle") or "")}</small>\n      <p class="when">{html.escape(e["when"])}</p><p class="where">{html.escape(e["where"])}</p>\n'
       f'      <div class="acts">{b}</div></div>\n  </article>\n')
+# Add to Calendar is attached in the browser by add-cal.js from each card's date, time, place, and details.
 p=f'{R}/events/index.html'; s=open(p).read()
 s=re.sub(r'(<p class="note">.*?</p>\n).*?(  <p class="empty")',lambda m:m.group(1)+''.join(art(e,'') for e in E)+m.group(2),s,count=1,flags=re.S)
 open(p,'w').write(s)

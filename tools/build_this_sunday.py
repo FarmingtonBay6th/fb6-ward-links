@@ -341,6 +341,11 @@ def main():
     page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow">
     <title>This Sunday · Farmington Bay 6th Ward</title><meta name="theme-color" content="#005175">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Bay 6 Hub">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../icons/cover-180.png?v=cover1">
     <link rel="icon" type="image/png" sizes="32x32" href="../icons/cover-favicon-32.png?v=cover1">
     <style>
     :root{{--ink:#2b2420;--soft:#6d625a;--bg:#faf6f0;--card:#fff;--line:#e8dfd3;--blue:#005175;--gold:#c9a24a;--goldt:#8a6d22}}
@@ -374,6 +379,7 @@ def main():
     .welcome{{margin:12px 0;padding:14px 16px;border:1px solid var(--gold);border-radius:16px;background:#fbf6ea;text-align:center;box-shadow:0 1px 2px rgba(59,47,42,.06)}} .welcome .wn{{margin:6px 0 0;font:600 20px/1.25 Georgia,serif;color:var(--blue)}} .welcome .wd{{margin:2px 0 0;font:italic 14px/1.35 Georgia,serif;color:var(--soft)}} .welcome .wm{{margin:8px 0 0;font:italic 15.5px/1.45 Georgia,serif}}
     .order li.piece{{flex-direction:column;align-items:center;gap:2px;text-align:center}} .order li.piece .pt{{font:400 19px/1.3 Georgia,serif;color:#16213e}} .pn{{display:block;font-weight:400;font-size:13.5px;color:var(--soft);text-align:inherit}} li.hy .pn{{text-align:left}}
     .quest-key-wrap{{margin:12px 0 4px}} .quest-key{{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 16px 16px}} .quest-key b{{display:block;font:italic 400 19px/1.25 Georgia,serif;color:var(--blue);margin:5px 0 2px}} .quest-key small{{display:block;font-size:13.5px;color:var(--soft)}} .quest-key .btn{{margin-top:12px}} .quest-key.locked b{{color:var(--goldt)}}
+    .ld-prompt,.ld-status{{color:var(--soft);font-size:13.5px;margin:8px 0}} .ld-match{{display:grid;grid-template-columns:1fr 1fr;gap:8px}} .ld-col{{display:flex;flex-direction:column;gap:8px}} .ld-chip{{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:600 14.5px/1.3 -apple-system,sans-serif;color:var(--ink);min-height:44px}} .ld-chip.on{{border-color:var(--blue);background:#e3eef4}} .ld-chip.ok{{border-color:#2f7d4a;background:#e7f6ec}} .ld-chip.no{{border-color:#b4533a;background:#fdecea}} .ld-words{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}} .ld-words .ld-chip{{width:auto}} .ld-grid{{display:grid;gap:2px;margin:8px 0}} .ld-cell{{border:0;background:#fff;border-radius:4px;min-height:22px;font:700 11px/1 -apple-system,sans-serif;padding:0}} .ld-cell.mark{{background:#f6ecd2}} .ld-cell.ok{{background:#d9f0e1}} .ld-q{{margin:10px 0}} .ld-q b{{display:block;margin-bottom:6px;font-size:14.5px}} .ld-q .ld-chip{{margin:6px 0}}
 footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36px}}
     @media(min-width:760px){{main{{max-width:720px}} h1{{font-size:40px}}}}
     </style><script src="../expire.js" defer></script><script src="../cfm.js" defer></script><script src="../nav.js" defer></script><script src="../usage.js" defer></script></head><body>
@@ -389,13 +395,18 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     <details open id="program"><summary><span>Program<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">{"".join(rows)}</ol>{invite}<p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>
     {CFM_CARD}
     <details open id="announcements"><summary><span>Announcements<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ul class="list">{"".join(up)}</ul><a class="btn" href="../events/">See all Upcoming Events</a></div></details>
-    <details open id="little-disciples"><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">A page for children. Think about Jesus as you solve each puzzle.</p>
+    <details open id="little-disciples"><summary><span>Little Disciples<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p class="note">Play this week’s kids activity right here. Mazes stay simple.</p>
     {"<ol class='steps'>"+"".join(f"<li>{E(s)}</li>" for s in kc.get("steps",[]))+"</ol>" if kc.get("steps") else ""}
-    {f'<p class="q">Scripture to Remember: “{E(mem[0])}” {E(mem[1])}</p>' if mem else ""}{kimg}</div></details>
+    {f'<p class="q">Scripture to Remember: “{E(mem[0])}” {E(mem[1])}</p>' if mem else ""}
+    <b id="ld-play-title">Little Disciples</b><p class="q" id="ld-play-scripture"></p><div id="ld-play" data-src="../data/little-disciples.json" data-week="{d["date"]}"></div>
+    {kimg}</div></details>
     '''+(CROSSWORD if os.path.exists(f'{R}/data/crossword/index.json') else '')+f'''
     {XMAS_HYMNS if XMAS else f'<details open id="hymns"><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ''}
     {QUEST}
-</main><footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer></body></html>'''
+</main><footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer>
+<script src="../little-disciples.js" defer></script>
+<script>if("serviceWorker" in navigator){{window.addEventListener("load",function(){{navigator.serviceWorker.register("../sw.js").catch(function(){{}});}})}}</script>
+</body></html>'''
     if XMAS:   # Dec 20 Christmas meeting: no announcements and no kids page
         for _nm in ('Announcements','Little Disciples'):
             page=re.sub(r'\n?\s*<details open><summary><span>' + _nm + r'<sup.*?</details>', '', page, flags=re.S)

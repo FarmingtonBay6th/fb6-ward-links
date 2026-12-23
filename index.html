@@ -9,8 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bay 6 Hub">
-<!-- manifest link intentionally omitted: iOS uses apple-touch-icon -->
-<link rel="apple-touch-icon" href="https://farmingtonbay6th.github.io/fb6-ward-links/icons/cover-180.png?v=cover1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/cover-180.png?v=cover1">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/cover-favicon-32.png?v=cover1">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/cover-192.png?v=cover1">
 <style>
@@ -121,17 +122,24 @@
   .coming { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 14px 6px; margin:10px 0; box-shadow:0 1px 2px rgba(59,47,42,.06); }
   .coming h2 { font:italic 400 22px/1.2 Georgia,serif; margin:0 0 2px; }
   .cu-row { display:block; padding:10px 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; }
+  .cu-item { padding:10px 0; border-top:1px solid var(--line); }
+  .cu-item .cu-row { border-top:0; padding:0; }
   .cu-date { font-weight:700; color:var(--accent); margin-right:.4em; }
   .cu-all { display:block; padding:12px 0 8px; font-weight:700; color:var(--accent); text-decoration:none; }
   .cu-empty { color:var(--soft); font-size:14.5px; margin:8px 0; }
+  .addcal { display:inline-block; margin-top:8px; }
+  .addcal .btn { display:inline-block; padding:8px 11px; border-radius:10px; background:#e3eef4; color:var(--accent2); border:0; font:600 13.5px/1.2 -apple-system,sans-serif; }
+  .addcal-menu { display:block; margin-top:6px; min-width:168px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px; box-shadow:0 8px 20px rgba(0,40,60,.16); }
+  .addcal-menu[hidden] { display:none; }
+  .addcal-menu button, .addcal-menu a { display:block; width:100%; text-align:left; border:0; background:transparent; color:var(--accent); font:600 14px/1.2 -apple-system,sans-serif; padding:10px; border-radius:8px; text-decoration:none; }
   #missionaries.compact { margin-top:10px; padding:12px 14px; }
   #missionaries.compact .lochead .badge { width:44px; height:44px; flex-basis:44px; }
   #missionaries.compact h2 { font-size:20px; }
   #missionaries.compact .elders { margin:8px 0 0; }
   .install { padding:0; margin:12px 0 0; text-align:left; border-top-width:1px; }
-  .install details > summary { list-style:none; cursor:pointer; font-weight:700; font-size:15px; color:var(--accent2); padding:12px 48px 12px 14px; min-height:48px; display:flex; align-items:center; }
+  .install details > summary { list-style:none; cursor:pointer; font-weight:700; font-size:14px; color:var(--accent2); padding:10px 48px 10px 14px; min-height:44px; display:flex; align-items:center; }
   .install summary::-webkit-details-marker { display:none; }
-  .install .steps { font-size:15px; line-height:1.45; margin:0 14px 12px; }
+  .install .steps { font-size:14px; line-height:1.4; margin:0 14px 12px; }
   @media (prefers-color-scheme: dark) { .install details > summary { color:var(--accent); } }
   .feature { background:var(--card); border:1px solid var(--line); border-top:5px solid #c9a24a; border-radius:16px;
     padding:14px; margin:0 0 12px; box-shadow:0 1px 2px rgba(59,47,42,.06); }
@@ -338,6 +346,7 @@
   if (today > (el.getAttribute("data-until") || "2027-03-21")) el.hidden = true;
 })();
 </script>
+<script src="add-cal.js"></script>
 <script src="fh-challenges.js"></script>
 <script>
 (function () {
@@ -395,12 +404,21 @@
     rows = rest.concat(bap);
     rows.sort(function (a, b) { var x = a.baptism ? a.startDay : dayOf(a.start), y = b.baptism ? b.startDay : dayOf(b.start); return x < y ? -1 : x > y ? 1 : 0; });
     if (!rows.length) { list.innerHTML = '<p class="cu-empty">Nothing coming up right now.</p>'; return; }
-    list.innerHTML = rows.map(function (it) {
+    list.innerHTML = rows.map(function (it, idx) {
       var name = it.title + (it.time ? " · " + it.time : "");
       var dateLabel = it.dateLabel || nice(it.baptism ? it.startDay : dayOf(it.start));
-      return '<a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(dateLabel) + '</span> <span class="cu-name">' + esc(name) + '</span>' +
-        (it.note ? '<span class="cu-note" style="display:block;font-size:13px;opacity:.8;margin-top:2px">' + esc(it.note) + '</span>' : '') + '</a>';
+      var dated = !!(it.startDay || dayOf(it.start));
+      return '<div class="cu-item"><a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(dateLabel) + '</span> <span class="cu-name">' + esc(name) + '</span>' +
+        (it.note ? '<span class="cu-note" style="display:block;font-size:13px;opacity:.8;margin-top:2px">' + esc(it.note) + '</span>' : '') + '</a>' +
+        (dated ? '<div class="cu-cal" data-i="' + idx + '"></div>' : '') + '</div>';
     }).join("");
+    if (window.Fb6Cal) {
+      rows.forEach(function (it, idx) {
+        var slot = list.querySelector('.cu-cal[data-i="' + idx + '"]');
+        var ev = Fb6Cal.fromComing(it);
+        if (slot && ev && ev.startMs) slot.appendChild(Fb6Cal.control(ev));
+      });
+    }
   }
   function addChallenge(items, data) {
     if (!window.Fb6Fh || !data) return;
