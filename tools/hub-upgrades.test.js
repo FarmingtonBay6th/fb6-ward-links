@@ -15,8 +15,12 @@ describe("Hub upgrades", () => {
     assert.equal(home.toLowerCase().includes("fold of god"), false);
     assert.match(home, /rel="manifest"/);
     assert.match(home, /Add to Home Screen|Add This App to Your Home Screen/);
-    const orgs = [...home.matchAll(/<a class="org"[^>]*>[\s\S]*?<b>([^<]+)<\/b>/g)].map((m) => m[1]);
+    const orgs = [...home.matchAll(/<a class="org[^"]*"[^>]*>[\s\S]*?<b>([^<]+)<\/b>/g)].map((m) => m[1]);
     assert.deepEqual(orgs.slice(0, 4), ["Relief Society", "Young Men", "Young Women", "Primary"]);
+    assert.equal(orgs[6], "Bay 6 Disciples");
+    assert.match(home, /https:\/\/bay-6-disciples\.apps\.grok\.bot/);
+    assert.match(home, /#0B6E3D/);
+    assert.match(home, /#D4AF37/);
   });
 
   it("puts Add to Calendar on Upcoming Events and Coming Up", () => {
@@ -30,6 +34,8 @@ describe("Hub upgrades", () => {
     assert.match(page, /id="little-disciples"/);
     assert.match(page, /id="ld-play"/);
     assert.match(page, /little-disciples\.js/);
+    assert.match(page, /https:\/\/bay-6-disciples\.apps\.grok\.bot/);
+    assert.match(page, /Open Bay 6 Disciples/);
     assert.match(page, /<details open id="hymns">/);
     assert.equal(page.toLowerCase().includes("fold of god"), false);
   });

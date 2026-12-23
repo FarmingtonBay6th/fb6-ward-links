@@ -191,6 +191,8 @@ class WelcomeBaptizedTests(unittest.TestCase):
             self.assertIn('id="little-disciples"', page)
             self.assertIn('id="ld-play"', page)
             self.assertIn('data-week="2026-12-27"', page)
+            self.assertIn("https://bay-6-disciples.apps.grok.bot", page)
+            self.assertIn("Open Bay 6 Disciples", page)
         finally:
             shutil.rmtree(work)
 

@@ -380,6 +380,14 @@
    ]
   },
   {
+   "id": "bay-6-disciples.apps.grok.bot",
+   "label": "Bay 6 Disciples",
+   "pages": [
+    "/",
+    "/this-sunday/"
+   ]
+  },
+  {
    "id": "calendly.com/farmingtonbaystake/stake-recommends",
    "label": "Stake Recommends",
    "pages": [

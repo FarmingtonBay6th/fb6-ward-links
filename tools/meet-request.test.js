@@ -172,6 +172,7 @@ test("home, This Sunday, and the old plan link still reach the form", () => {
     "Primary",
     "Elders Quorum",
     "Crayons &amp; Covenants",
+    "Bay 6 Disciples",
     "Temple and Family History",
     "Sunday School"
   ]);
