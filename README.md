@@ -51,3 +51,9 @@ When a week’s program data has `kids_quest_maze`, `tools/build_this_sunday.py`
 GitHub Pages cannot keep a public file secret. The on-page link is stored as `data-href` and is only copied to `href` after 1:00 PM, but anyone who already knows the file URL can still fetch it. Do not publish a quest-key PDF until the final program for that week is built.
 
 Tests: `node --test tools/expire.test.js` and `python3 tools/test_build_this_sunday.py`.
+
+## Add to Calendar, install, and kids play
+
+Upcoming Events and Home Coming Up can add a dated event to Apple, Outlook, or Google Calendar. Times are America/Denver. The Hub can be added to a phone home screen; `sw.js` keeps Home and This Sunday available when chapel Wi-Fi drops. Little Disciples on This Sunday is playable on a phone. Christmas Quest answer keys still unlock at 1:00 PM Mountain Time on Sunday.
+
+Our Missionaries Serving Worldwide shows a map from the public mission places already on that page. Homecoming countdowns appear only when a public return date is listed.

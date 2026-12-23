@@ -5,8 +5,8 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "2ac36b8cb6e5b11d401f2e9badd9787d44f41671dc94f4948e55a315c1e64e12",
-      "updated": "2026-12-23T19:21:24Z"
+      "hash": "1c9bbdd38adb588ec881b8361b1ace53ab599c6e54e7171354fa52479feddf0c",
+      "updated": "2026-12-23T20:42:26Z"
     },
     "meet": {
       "title": "Meet With The Bishop",
@@ -17,14 +17,14 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "3410f8f2fca28124176ab2938b8d7ce83295bbc077e501379782e775502cfedd",
-      "updated": "2026-12-21T21:44:36Z"
+      "hash": "566e28c68a4b4e2e118e2812e499fab446e81cbd8587931abb7188c9745da039",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "41191bbd8afcb4218979f35b239e44e12e48a3f9104bb7a2e86cc01090c5ea07",
-      "updated": "2026-12-18T17:35:02Z"
+      "hash": "a2d80f87ef11ae22e8ae7e3877c71acc9d8d8d3ad1724a6f81568e1fbdfd7571",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -89,8 +89,8 @@
     "missionaries": {
       "title": "Our Missionaries Serving Worldwide",
       "path": "missionaries/",
-      "hash": "a10614a47ff81a7c8a348294ff4e9e8450a9d021653b3a43afeb8004f6f183e2",
-      "updated": "2026-12-23T19:21:24Z"
+      "hash": "010e01f82f02b522d2ee5bf522932cbbdd733d1a32634d79db30a5e032bec7e3",
+      "updated": "2026-12-23T20:07:00Z"
     }
   }
 }

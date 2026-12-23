@@ -1,0 +1,78 @@
+{
+  "_readme": "Playable Little Disciples activities for This Sunday. Matching answers are for the kids game. Christmas Quest answer keys stay locked until 1:00 PM America/Denver on that Sunday.",
+  "weeks": [
+    {
+      "date": "2026-12-06",
+      "title": "Search the Scriptures",
+      "kind": "search",
+      "prompt": "Tap a word, then tap the letters in the puzzle.",
+      "scripture": "He delighteth in mercy. Micah 7:18",
+      "words": ["BETHLEHEM", "JESUS", "STAR", "PEACE", "JOY", "SAVIOR"],
+      "grid": [
+        "LRWRHEHHABAKKU",
+        "HOGLADCAEACEHM",
+        "TILKBTEICYCREE",
+        "EVEUAKSJOICELH",
+        "BAHKKUUUOJMBHE",
+        "EBEKKKSJREEITL",
+        "TAMASKEKRTRREH",
+        "HKMUCAACHECHBT",
+        "LKUAHBVLEHYCIE",
+        "EUHYAAEIRPEACE",
+        "HKAHOHNIOOWIJT",
+        "ESUSEJSBPROHPE",
+        "EHEMITAROPHETB",
+        "ETHLEHEMKUKKAB"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "The Christmas Quest",
+      "kind": "checkpoints",
+      "prompt": "Answer each checkpoint. The maze answer key stays locked until 1:00 PM Mountain Time on Sunday.",
+      "scripture": "I am the light of the world. John 8:12",
+      "unlock": "2026-12-13T13:00:00-07:00",
+      "questions": [
+        {
+          "q": "Which Lamanite prophet stood on the city wall and told the signs of Jesus’s birth?",
+          "choices": ["Samuel", "Abinadi", "Ammon"],
+          "answer": 0
+        },
+        {
+          "q": "Which angel told Mary she would be the mother of the Son of God?",
+          "choices": ["Moroni", "Gabriel", "Michael"],
+          "answer": 1
+        },
+        {
+          "q": "In what town was Jesus born?",
+          "choices": ["Nazareth", "Bethlehem", "Jerusalem"],
+          "answer": 1
+        },
+        {
+          "q": "When Jesus was born, what sign did the Nephites see?",
+          "choices": ["Three days of darkness", "A rainbow", "A night with no darkness"],
+          "answer": 2
+        },
+        {
+          "q": "Who heard the angels’ good news in the fields at night?",
+          "choices": ["Wise Men", "Soldiers", "Shepherds"],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Match the Christmas Names",
+      "kind": "match",
+      "prompt": "Tap a picture word, then tap the matching Christmas word.",
+      "scripture": "Glory to God in the highest. Luke 2:14",
+      "pairs": [
+        { "left": "A bright star", "right": "The star" },
+        { "left": "A baby in a manger", "right": "Jesus" },
+        { "left": "An angel", "right": "The angel" },
+        { "left": "A shepherd’s staff", "right": "The shepherds" },
+        { "left": "A gift", "right": "A gift for Jesus" }
+      ]
+    }
+  ]
+}
