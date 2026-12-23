@@ -5,8 +5,8 @@
     "this-sunday": {
       "title": "This Sunday",
       "path": "this-sunday/",
-      "hash": "97ef84699763081ed81f9ab1f0759f590d1f341ce101ac97fa56bab8b1c1f3ea",
-      "updated": "2026-12-23T19:17:51Z"
+      "hash": "2ac36b8cb6e5b11d401f2e9badd9787d44f41671dc94f4948e55a315c1e64e12",
+      "updated": "2026-12-23T19:21:24Z"
     },
     "meet": {
       "title": "Meet With The Bishop",
@@ -41,8 +41,8 @@
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "ba8f90e0cfb434440787b975ba8992ebb9cc5ada350f87de42a3f66050145f5c",
-      "updated": "2026-12-13T18:56:57Z"
+      "hash": "70c9fd83ce2f2ac290d91f9177cd4fc4a2aebb98553b02bf4c1f67a7a3483d10",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
@@ -53,8 +53,8 @@
     "young-women": {
       "title": "Young Women",
       "path": "orgs/young-women/",
-      "hash": "292e9cfb93f3229cc8f9e97d823548b8b39d3e875b0b8f10e3cc3ce0fefa0cc3",
-      "updated": "2026-12-18T17:35:02Z"
+      "hash": "eae7c970cba1e141d2f6834a33f8e77c0a43bc6f2c3b298c2fc01fb680839ab6",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "young-men": {
       "title": "Young Men",
@@ -65,8 +65,8 @@
     "sunday-school": {
       "title": "Sunday School",
       "path": "orgs/sunday-school/",
-      "hash": "2fc64f510ddfb21f9cd59745d773f1627855714806daf868933246e4ca62638e",
-      "updated": "2026-11-12T18:10:53Z"
+      "hash": "da8359ca72a2bfa7a3bd71a3711370d4e1485f70dfcaff175e453f831d47fad9",
+      "updated": "2026-12-23T19:17:51Z"
     },
     "primary": {
       "title": "Primary",

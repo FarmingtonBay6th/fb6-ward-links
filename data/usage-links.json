@@ -27,7 +27,8 @@
    "id": "/announce/",
    "label": "Submit an Announcement",
    "pages": [
-    "/"
+    "/",
+    "/this-sunday/"
    ]
   },
   {
@@ -75,7 +76,6 @@
     "/orgs/missionaries-in-our-area/",
     "/orgs/primary/",
     "/orgs/relief-society/",
-    "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
     "/orgs/young-men/",
     "/orgs/young-women/"
@@ -201,16 +201,16 @@
   },
   {
    "id": "/inspiration/",
-   "label": "I need some inspiration",
+   "label": "Inspiration",
    "pages": [
-    "/"
+    "/this-sunday/"
    ]
   },
   {
    "id": "/little-disciples/",
    "label": "Little Disciples",
    "pages": [
-    "/"
+    "/this-sunday/"
    ]
   },
   {
@@ -224,7 +224,7 @@
   },
   {
    "id": "/missionaries/",
-   "label": "Missionary Map",
+   "label": "Our Missionaries Serving Worldwide",
    "pages": [
     "/",
     "/orgs/ward-missionaries/"
@@ -290,7 +290,7 @@
   },
   {
    "id": "/orgs/temple-and-family-history/",
-   "label": "Temple Corner",
+   "label": "Temple and Family History",
    "pages": [
     "/",
     "/orgs/temple-and-family-history/2027-plan/",
@@ -359,7 +359,8 @@
    "pages": [
     "/crossword/",
     "/",
-    "/little-disciples/"
+    "/little-disciples/",
+    "/orgs/sunday-school/"
    ]
   },
   {
@@ -462,7 +463,6 @@
     "/orgs/missionaries-in-our-area/",
     "/orgs/primary/",
     "/orgs/relief-society/",
-    "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
     "/orgs/young-men/",
     "/orgs/young-women/"
@@ -486,7 +486,6 @@
    "id": "www.churchofjesuschrist.org/media/music/songs/oh-come-all-ye-faithful",
    "label": "Hymn of the Week",
    "pages": [
-    "/",
     "/this-sunday/"
    ]
   },
@@ -544,13 +543,6 @@
    "label": "Salt Lake Temple",
    "pages": [
     "/orgs/temple-and-family-history/2027-plan/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/tools/help/using-the-calendar",
-   "label": "Church help: Using the Calendar",
-   "pages": [
-    "/"
    ]
   },
   {

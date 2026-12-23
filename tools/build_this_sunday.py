@@ -326,8 +326,8 @@ def main():
             _hl.append(f'<li class="hy"><span class="lab">{_lab}</span><span class="val">{_v}</span></li>')
         XMAS_HYMNS=('<details open id="hymns"><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><ol class="order">' + ''.join(_hl) + '</ol><p class="note">Tap a hymn to open it in the Church’s music library.</p></div></details>')
     S='<div class="sample">SAMPLE · built from the Oct 25 program for preview</div>' if sample else ''
-    CROSSWORD='<a class="xw" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
-    MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meet with the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
+    CROSSWORD='<a class="xw" id="crossword" href="../crossword/"><span class="xw-k">Sunday Crossword</span><b>A Gospel Puzzle for Adults</b><small>This week’s Come, Follow Me, Church history and hymns. For after the meeting or at home.</small><span class="xw-go">›</span></a>'
+    MEET='<a class="xw" id="bishop-meet" href="../meet/"><span class="xw-k">Bishopric</span><b>Meeting w/ the Bishop</b><small>Request a time. The Ward Executive Secretary, Adam Bingham, will coordinate with you.</small><span class="xw-go">›</span></a>'
     _cfm=current_week(dt)
     if _cfm:
         CFM_CARD=(f'<section class="cfm" id="cfm-card" data-src="../data/come-follow-me.json">'
@@ -381,7 +381,7 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     <h1>{E(f"{dt:%A}, {dt:%B} {dt.day}")}<sup class="ast" aria-hidden="true">*</sup></h1><div class="mt">{mtitle}</div><p class="upd"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>
     <div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
     <main>
-    <nav class="jump" aria-label="This Sunday"><a href="#program">Program</a><a href="#hymns">Hymns</a>{'' if XMAS else '<a href="#announcements">Announcements</a><a href="#little-disciples">Little Disciples</a>'}</nav>
+    <nav class="jump" aria-label="This Sunday"><a href="#program">Program</a><a href="#hymns">Hymns</a><a href="#crossword">Crossword</a>{'' if XMAS else '<a href="#announcements">Announcements</a><a href="#little-disciples">Little Disciples</a>'}</nav>
     {WELCOME}
     <div class="lead"><div><span>Presiding</span><b>{E(A.get("presiding",""))}</b></div><div><span>Conducting</span><b>{E(A.get("conducting",""))}</b></div>
     <div><span>Chorister</span><b>{E(pick("chorister"))}</b></div><div><span>Organist</span><b>{E(pick("organist"))}</b></div>{'<div><span>Pianist</span><b>' + E(C.get('pianist')) + '</b></div>' if XMAS and C.get('pianist') else ''}</div>
