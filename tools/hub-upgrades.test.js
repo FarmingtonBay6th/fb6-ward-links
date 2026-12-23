@@ -18,7 +18,8 @@ describe("Hub upgrades", () => {
     const orgs = [...home.matchAll(/<a class="org[^"]*"[^>]*>[\s\S]*?<b>([^<]+)<\/b>/g)].map((m) => m[1]);
     assert.deepEqual(orgs.slice(0, 4), ["Relief Society", "Young Men", "Young Women", "Primary"]);
     assert.equal(orgs[6], "Bay 6 Disciples");
-    assert.match(home, /https:\/\/bay-6-disciples\.apps\.grok\.bot/);
+    assert.match(home, /https:\/\/farmingtonbay6th\.github\.io\/bay-6-disciples\//);
+    assert.equal(home.includes("bay-6-disciples.apps.grok.bot"), false);
     assert.match(home, /#0B6E3D/);
     assert.match(home, /#D4AF37/);
   });
@@ -34,10 +35,16 @@ describe("Hub upgrades", () => {
     assert.match(page, /id="little-disciples"/);
     assert.match(page, /id="ld-play"/);
     assert.match(page, /little-disciples\.js/);
-    assert.match(page, /https:\/\/bay-6-disciples\.apps\.grok\.bot/);
+    assert.match(page, /https:\/\/farmingtonbay6th\.github\.io\/bay-6-disciples\//);
+    assert.equal(page.includes("bay-6-disciples.apps.grok.bot"), false);
     assert.match(page, /Open Bay 6 Disciples/);
     assert.match(page, /<details open id="hymns">/);
     assert.equal(page.toLowerCase().includes("fold of god"), false);
+  });
+
+  it("puts the Hub back link on the calendar page", () => {
+    const page = read("calendar/index.html");
+    assert.match(page, /<a class="back" href="\.\.\/">‹ The Bay 6 Hub<\/a>/);
   });
 
   it("caches This Sunday in the service worker and ships install icons", () => {

@@ -6,6 +6,7 @@
    "label": "Hub Home",
    "pages": [
     "/announce/",
+    "/calendar/",
     "/color/",
     "/events/",
     "/inspiration/",
@@ -380,14 +381,6 @@
    ]
   },
   {
-   "id": "bay-6-disciples.apps.grok.bot",
-   "label": "Bay 6 Disciples",
-   "pages": [
-    "/",
-    "/this-sunday/"
-   ]
-  },
-  {
    "id": "calendly.com/farmingtonbaystake/stake-recommends",
    "label": "Stake Recommends",
    "pages": [
@@ -422,6 +415,14 @@
    "label": "endorsements.churchofjesuschrist.org",
    "pages": [
     "/meet/"
+   ]
+  },
+  {
+   "id": "farmingtonbay6th.github.io/bay-6-disciples",
+   "label": "Bay 6 Disciples",
+   "pages": [
+    "/",
+    "/this-sunday/"
    ]
   },
   {
