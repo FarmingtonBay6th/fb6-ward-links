@@ -17,7 +17,7 @@
   var REASONS = [
     { id: "temple", label: "Temple Recommend", minutes: 15, tuesday: false, phrase: "a temple recommend appointment with a member of the bishopric" },
     { id: "first-recommend", label: "First Temple Recommend, New to the Ward, or Graduating Senior", minutes: 15, tuesday: true, phrase: "a temple recommend appointment with the Bishop" },
-    { id: "tithing", label: "Tithing Declaration", minutes: 10, tuesday: true, tithing: true, hint: "Schedule a tithing declaration with the Bishop.", phrase: "a tithing declaration appointment with the Bishop" },
+    { id: "tithing", label: "Tithing Declaration", minutes: 10, tuesday: true, tithing: true, phrase: "a tithing declaration appointment with the Bishop" },
     { id: "youth", label: "Youth Interview", minutes: 15, tuesday: false, phrase: "a youth interview with a member of the bishopric" },
     { id: "endorsement", label: "Ecclesiastical Endorsement", minutes: 15, tuesday: true, phrase: "an ecclesiastical endorsement appointment with the Bishop" },
     { id: "set-apart", label: "Set Apart", minutes: 5, tuesday: true, phrase: "a setting apart with the bishopric" },

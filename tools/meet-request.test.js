@@ -133,7 +133,8 @@ test("the page submits through the sms link and can dry-run without opening it",
   assert.match(page, /Nothing was sent/);
   assert.match(page, /id="tithing"/);
   assert.match(page, /hash === "#tithing"/);
-  assert.match(page, /Tithing Declaration is one of the appointment kinds below/);
+  assert.equal(page.includes("Tithing Declaration is one of the appointment kinds below"), false);
+  assert.equal(page.includes("including a tithing declaration"), false);
   assert.equal(M.REASONS.find((r) => r.id === "tithing").label, "Tithing Declaration");
 });
 
@@ -144,7 +145,9 @@ test("follow-up copy names the Ward Executive Secretary, Adam Bingham", () => {
   assert.match(page, /The Ward Executive Secretary, Adam Bingham, will coordinate a time</);
   assert.match(page, /After you send this, the Ward Executive Secretary, Adam Bingham, will coordinate a time with you\./);
   assert.match(page, /so the Ward Executive Secretary, Adam Bingham, can coordinate with you/);
-  assert.match(home, /Request a time, including a tithing declaration\. The Ward Executive Secretary, Adam Bingham, will coordinate with you\./);
+  assert.match(home, /Request a date\/time, appointment type, etc\. The Ward Executive Secretary, Adam Bingham, will coordinate with you\./);
+  assert.equal(home.includes("including a tithing declaration"), false);
+  assert.match(page, /Choose the appointment type, then tell us your name and when you are free/);
   assert.match(home, named);
   assert.match(sunday, named);
   assert.match(sundayBuilder, named);
