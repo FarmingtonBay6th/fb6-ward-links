@@ -133,6 +133,8 @@ test("the page submits through the sms link and can dry-run without opening it",
   assert.match(page, /Nothing was sent/);
   assert.match(page, /id="tithing"/);
   assert.match(page, /hash === "#tithing"/);
+  assert.match(page, /Tithing Declaration is one of the appointment kinds below/);
+  assert.equal(M.REASONS.find((r) => r.id === "tithing").label, "Tithing Declaration");
 });
 
 test("follow-up copy names the Ward Executive Secretary, Adam Bingham", () => {
@@ -142,6 +144,7 @@ test("follow-up copy names the Ward Executive Secretary, Adam Bingham", () => {
   assert.match(page, /The Ward Executive Secretary, Adam Bingham, will coordinate a time</);
   assert.match(page, /After you send this, the Ward Executive Secretary, Adam Bingham, will coordinate a time with you\./);
   assert.match(page, /so the Ward Executive Secretary, Adam Bingham, can coordinate with you/);
+  assert.match(home, /Request a time, including a tithing declaration\. The Ward Executive Secretary, Adam Bingham, will coordinate with you\./);
   assert.match(home, named);
   assert.match(sunday, named);
   assert.match(sundayBuilder, named);
@@ -153,7 +156,26 @@ test("follow-up copy names the Ward Executive Secretary, Adam Bingham", () => {
 
 test("home, This Sunday, and the old plan link still reach the form", () => {
   assert.match(home, /href="meet\/"/);
-  assert.match(home, /href="meet\/#tithing"/);
+  assert.equal(home.includes("Still Need a Tithing Declaration?"), false);
+  assert.equal(home.includes('href="meet/#tithing"'), false);
+  assert.equal(home.includes('id="tithing"'), false);
+  assert.equal(home.includes("rs-feature"), false);
+  const orgBlock = home.slice(home.indexOf('id="organizations"'), home.indexOf('class="pair"'));
+  const orgNames = [...orgBlock.matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]);
+  assert.deepEqual(orgNames, [
+    "Relief Society",
+    "Young Men",
+    "Young Women",
+    "Primary",
+    "Elders Quorum",
+    "Crayons &amp; Covenants",
+    "Temple and Family History",
+    "Sunday School"
+  ]);
+  assert.ok(home.indexOf('href="this-sunday/"') < home.indexOf('href="events/"'));
+  assert.ok(home.indexOf('href="events/"') < home.indexOf('href="calendar/"'));
+  assert.ok(home.indexOf('href="calendar/"') < home.indexOf('href="meet/"'));
+  assert.ok(home.indexOf('href="meet/"') < home.indexOf('id="organizations"'));
   assert.match(sunday, /id="bishop-meet"/);
   assert.match(sunday, /href="\.\.\/meet\/"/);
   assert.match(sundayBuilder, /href="\.\.\/meet\/"/);
