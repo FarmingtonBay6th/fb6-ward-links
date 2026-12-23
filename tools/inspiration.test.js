@@ -152,8 +152,11 @@ test("the bank is large, accurate enough to check, and linked to the Church site
 });
 
 test("the home page button, inspiration page, and service worker are wired", () => {
-  const sunday = fs.readFileSync(path.join(ROOT, "this-sunday/index.html"), "utf8");
-  assert.match(sunday, /href="\.\.\/inspiration\/"/);
+  const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const btn = '<a class="inspire" href="inspiration/">I need some inspiration</a>';
+  const at = home.indexOf(btn);
+  assert.ok(at > home.indexOf("<!--/TS-->"));
+  assert.equal(home.indexOf(btn, at + 1), -1);
   const page = fs.readFileSync(path.join(ROOT, "inspiration/index.html"), "utf8");
   assert.match(page, /This is not an official website of The Church of Jesus Christ of Latter-day Saints\./);
   assert.match(page, /src="\.\.\/nav\.js"/);

@@ -76,6 +76,7 @@
     "/orgs/missionaries-in-our-area/",
     "/orgs/primary/",
     "/orgs/relief-society/",
+    "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
     "/orgs/young-men/",
     "/orgs/young-women/"
@@ -201,8 +202,9 @@
   },
   {
    "id": "/inspiration/",
-   "label": "Inspiration",
+   "label": "I need some inspiration",
    "pages": [
+    "/",
     "/this-sunday/"
    ]
   },
@@ -463,6 +465,7 @@
     "/orgs/missionaries-in-our-area/",
     "/orgs/primary/",
     "/orgs/relief-society/",
+    "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
     "/orgs/young-men/",
     "/orgs/young-women/"
@@ -543,6 +546,13 @@
    "label": "Salt Lake Temple",
    "pages": [
     "/orgs/temple-and-family-history/2027-plan/"
+   ]
+  },
+  {
+   "id": "www.churchofjesuschrist.org/tools/help/using-the-calendar",
+   "label": "Church help: Using the Calendar",
+   "pages": [
+    "/"
    ]
   },
   {

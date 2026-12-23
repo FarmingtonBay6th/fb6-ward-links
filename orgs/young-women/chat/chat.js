@@ -13,7 +13,7 @@
     mode: CFG.mode || "demo",
     channelId: "main",
     currentUserId: null,
-    panel: "signups",
+    panel: "chat",
     data: null,
     toast: null,
     pendingImage: null
@@ -1001,7 +1001,6 @@
     initData(); bind();
     var h = (location.hash || "").replace(/^#/, "");
     if (h === "signups" || h === "members" || h === "join") state.panel = h;
-    if (!h || h === "chat") state.panel = "signups";
     render();
   }
   window.YWChatChrome = { refresh: function () { renderChrome(); } };
