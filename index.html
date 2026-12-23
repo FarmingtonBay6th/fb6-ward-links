@@ -413,7 +413,8 @@
     if (!rows.length) { list.innerHTML = '<p class="cu-empty">Nothing coming up right now.</p>'; return; }
     list.innerHTML = rows.map(function (it) {
       var name = it.title + (it.time ? " · " + it.time : "");
-      return '<a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(nice(it.baptism ? it.startDay : dayOf(it.start))) + '</span> <span class="cu-name">' + esc(name) + '</span>' +
+      var dateLabel = it.dateLabel || nice(it.baptism ? it.startDay : dayOf(it.start));
+      return '<a class="cu-row" href="' + esc(it.href) + '"><span class="cu-date">' + esc(dateLabel) + '</span> <span class="cu-name">' + esc(name) + '</span>' +
         (it.note ? '<span class="cu-note" style="display:block;font-size:13px;opacity:.8;margin-top:2px">' + esc(it.note) + '</span>' : '') + '</a>';
     }).join("");
   }
@@ -422,11 +423,13 @@
     var picked = Fb6Fh.pick(data.challenges, today());
     var item = picked.current;
     if (!item) return;
+    var monthName = new Date(Date.UTC(+item.id.slice(0, 4), +item.id.slice(5, 7) - 1, 1)).toLocaleDateString("en-US", { timeZone: "UTC", month: "long" });
     items.push({
       title: "Family History Challenge: " + item.title,
       start: item.id + "-01T00:00",
       endDay: Fb6Fh.monthEnd(item.id),
       time: "All Month",
+      dateLabel: monthName,
       href: "orgs/temple-and-family-history/quest/",
       keep: true
     });
