@@ -14,7 +14,8 @@ public name is "First Last", or just the first name when the last name is
 empty. Last names keep letters, hyphens, apostrophes, and spaces (a double
 last name is fine) and are capped. Birth years are stripped and never written
 to the JSON. Lessons stay date, title, teacher, and link; a lesson link must
-be http(s). Header and 👉 helper rows are skipped.
+be http(s). Lessons columns are found by header name, so Teacher and
+Talk Link can be in either order. Header and 👉 helper rows are skipped.
 """
 import csv, io, json, re, sys
 from datetime import date
@@ -83,9 +84,81 @@ def day_num(s):
     return int(m.group()) if m else None
 
 
+def _header_key(cell):
+    """Which Lessons column a header names, or None. Case-insensitive."""
+    h = re.sub(r"\s+", " ", str(cell).strip().lower())
+    if not h or h.startswith("👉"):
+        return None
+    # Link first: "Talk Link (paste URL)" contains "talk" but is the link column.
+    if "link" in h or "url" in h:
+        return "link"
+    if "teacher" in h:
+        return "teacher"
+    if "title" in h or h == "talk":
+        return "title"
+    if "date" in h:
+        return "date"
+    return None
+
+
+def lesson_columns(header):
+    """Map Lessons fields to column indexes from the header row.
+
+    Works for the old order (Sunday date, Talk title, Teacher, Link) and the
+    new order (Sunday date, Talk title, Talk Link, Teacher). Any field the
+    header does not name falls back to the old positions: date 0, title 1,
+    teacher 2, link 3. A fallback never reuses a column the header already
+    assigned to another field.
+    """
+    found = {}
+    for i, cell in enumerate(header):
+        key = _header_key(cell)
+        if key and key not in found:
+            found[key] = i
+    used = set(found.values())
+    cols = dict(found)
+    for key, old in (("date", 0), ("title", 1), ("teacher", 2), ("link", 3)):
+        if key in cols:
+            continue
+        if old not in used:
+            cols[key] = old
+            used.add(old)
+        else:
+            # Old slot is taken by a named column; use the next free column.
+            j = 0
+            while j in used:
+                j += 1
+            cols[key] = j
+            used.add(j)
+    return cols
+
+
+def _cell(row, i):
+    return row[i] if 0 <= i < len(row) else ""
+
+
 def lessons(text):
+    table = []
+    for r in csv.reader(io.StringIO(text)):
+        table.append([c.strip() for c in r])
+    cols = None
     out = []
-    for d, title, teacher, link, *_ in rows(text):
+    for r in table:
+        if not any(r):
+            continue
+        if cols is None:
+            keys = {_header_key(c) for c in r}
+            if "date" in keys and "title" in keys:
+                cols = lesson_columns(r)
+                continue
+        if r[0].startswith("👉") or r[0].lower() in ("sunday date", "first name"):
+            continue
+        if cols is None:
+            cols = {"date": 0, "title": 1, "teacher": 2, "link": 3}
+        d = _cell(r, cols["date"])
+        title = _cell(r, cols["title"])
+        teacher = _cell(r, cols["teacher"])
+        link = _cell(r, cols["link"])
         when = parse_date(d)
         if not when or not title:
             continue

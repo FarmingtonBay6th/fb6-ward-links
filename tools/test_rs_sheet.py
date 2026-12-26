@@ -73,5 +73,31 @@ class T(unittest.TestCase):
         self.assertNotIn("No last names", page)
 
 
+    def test_lessons_new_column_order_link_next_to_title(self):
+        csv = ("Sunday date,Talk title,Talk Link (paste URL),Teacher\n"
+               "👉 Like 1/3/2027,👉 Talk title only,👉 Paste the talk's web address here,👉 Who is teaching\n"
+               "\"Sun, Dec 13, 2026\",B,javascript:alert(1),Emily\n"
+               "12/6/2026,A,https://example.org/a,Tricia\n"
+               "\"Sun, Dec 20, 2026\",Sacrament Meeting Only,,No Relief Society lesson\n"
+               "not a date,C,,D\n")
+        self.assertEqual(rs_sheet.lessons(csv), [
+            {"date": "2026-12-06", "title": "A", "teacher": "Tricia", "url": "https://example.org/a"},
+            {"date": "2026-12-13", "title": "B", "teacher": "Emily", "url": ""},
+            {"date": "2026-12-20", "title": "Sacrament Meeting Only", "teacher": "No Relief Society lesson", "url": ""}])
+
+    def test_lessons_headers_are_case_insensitive(self):
+        csv = ("DATE,TALK TITLE,talk link,TEACHER\n"
+               "1/3/2027,God is at Your Side,https://example.org/munoz,Tricia Thurgood\n")
+        self.assertEqual(rs_sheet.lessons(csv), [
+            {"date": "2027-01-03", "title": "God is at Your Side", "teacher": "Tricia Thurgood", "url": "https://example.org/munoz"}])
+
+    def test_lessons_without_header_keep_old_column_order(self):
+        csv = ("12/6/2026,A,Tricia,https://example.org/a\n"
+               "\"Sun, Dec 13, 2026\",B,Emily,\n")
+        self.assertEqual(rs_sheet.lessons(csv), [
+            {"date": "2026-12-06", "title": "A", "teacher": "Tricia", "url": "https://example.org/a"},
+            {"date": "2026-12-13", "title": "B", "teacher": "Emily", "url": ""}])
+
+
 if __name__ == "__main__":
     unittest.main()
