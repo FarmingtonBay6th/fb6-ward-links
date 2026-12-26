@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-27",
+ "title": "We Have Waited for Him",
+ "subtitle": "Christmas (Old Testament) · Church History · Hymns",
+ "rows": 15,
+ "cols": 15,
+ "grid": [
+  "##S##L##BELLS##",
+  "JEHOVAH###I####",
+  "##A##M####G###J",
+  "##R##BRANCH###E",
+  "##O#B#####TEARS",
+  "WONDERFUL#####S",
+  "A###T####P####E",
+  "T##SHEPHERD##W#",
+  "E#A#L##E#I###A#",
+  "REDEEMER#NEPHI#",
+  "##A#H##A#C#E#T#",
+  "SAMUEL#L#E#A#E#",
+  "T###M##D###C#D#",
+  "AWAY####JUDEA##",
+  "R##############"
+ ],
+ "across": [
+  {
+   "n": 3,
+   "row": 0,
+   "col": 8,
+   "answer": "BELLS",
+   "clue": "“I Heard the ___ on Christmas Day” (Hymns, no. 214)"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 0,
+   "answer": "JEHOVAH",
+   "clue": "Covenant name of the premortal Christ, “the most high over all the earth” (Ps. 83:18)"
+  },
+  {
+   "n": 7,
+   "row": 3,
+   "col": 5,
+   "answer": "BRANCH",
+   "clue": "Messianic symbol: “a righteous ___” growing out of the roots of Jesse (Isa. 11:1; Jer. 23:5)"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 10,
+   "answer": "TEARS",
+   "clue": "The Lord God will wipe these “from off all faces” (Isa. 25:8)"
+  },
+  {
+   "n": 10,
+   "row": 5,
+   "col": 0,
+   "answer": "WONDERFUL",
+   "clue": "First title in Isaiah’s prophecy: “His name shall be called ___, Counsellor” (Isa. 9:6)"
+  },
+  {
+   "n": 12,
+   "row": 7,
+   "col": 3,
+   "answer": "SHEPHERD",
+   "clue": "Beloved symbol of Christ: “The Lord is my ___; I shall not want” (Ps. 23:1; John 10:11)"
+  },
+  {
+   "n": 16,
+   "row": 9,
+   "col": 0,
+   "answer": "REDEEMER",
+   "clue": "Title of Christ in Isaiah 63:16; Job testified, “I know that my ___ liveth” (Job 19:25)"
+  },
+  {
+   "n": 17,
+   "row": 9,
+   "col": 9,
+   "answer": "NEPHI",
+   "clue": "Prophet who saw in vision the virgin in Nazareth “bearing a child in her arms” (1 Ne. 11:13–20)"
+  },
+  {
+   "n": 19,
+   "row": 11,
+   "col": 0,
+   "answer": "SAMUEL",
+   "clue": "Lamanite prophet who foretold a night without darkness and a new star at Christ’s birth (Hel. 14:3–5)"
+  },
+  {
+   "n": 20,
+   "row": 13,
+   "col": 0,
+   "answer": "AWAY",
+   "clue": "“___ in a Manger” (Hymns, no. 206)"
+  },
+  {
+   "n": 21,
+   "row": 13,
+   "col": 8,
+   "answer": "JUDEA",
+   "clue": "Region named in John M. Macfarlane’s pioneer Christmas carol (Hymns, no. 212)"
+  }
+ ],
+ "down": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "answer": "SHARON",
+   "clue": "Vermont town where Joseph Smith was born on December 23, 1805 (JS—H 1:3)"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 5,
+   "answer": "LAMB",
+   "clue": "Passover and Abrahamic symbol of the Savior, “without blemish” (Gen. 22:8; Ex. 12:5)"
+  },
+  {
+   "n": 4,
+   "row": 0,
+   "col": 10,
+   "answer": "LIGHT",
+   "clue": "Symbol of Christ: “The people that walked in darkness have seen a great ___” (Isa. 9:2; Ps. 27:1)"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 14,
+   "answer": "JESSE",
+   "clue": "Father of David, from whose stem Isaiah prophesied a rod would come forth (Isa. 11:1)"
+  },
+  {
+   "n": 8,
+   "row": 4,
+   "col": 4,
+   "answer": "BETHLEHEM",
+   "clue": "“Little among the thousands of Judah,” prophesied birthplace of Israel’s ruler (Micah 5:2)"
+  },
+  {
+   "n": 10,
+   "row": 5,
+   "col": 0,
+   "answer": "WATER",
+   "clue": "Symbol of Christ drawn from the rock at Horeb and offered to the Samaritan woman (Ex. 17:6; John 4:14)"
+  },
+  {
+   "n": 11,
+   "row": 6,
+   "col": 9,
+   "answer": "PRINCE",
+   "clue": "“The ___ of Peace,” title of the promised child (Isa. 9:6)"
+  },
+  {
+   "n": 13,
+   "row": 7,
+   "col": 7,
+   "answer": "HERALD",
+   "clue": "“Hark! The ___ Angels Sing” (Hymns, no. 209)"
+  },
+  {
+   "n": 14,
+   "row": 7,
+   "col": 13,
+   "answer": "WAITED",
+   "clue": "“Lo, this is our God; we have ___ for him, and he will save us” (Isa. 25:9)"
+  },
+  {
+   "n": 15,
+   "row": 8,
+   "col": 2,
+   "answer": "ADAM",
+   "clue": "First patriarch taught that his sacrifices were “a similitude of the sacrifice of the Only Begotten” (Moses 5:7)"
+  },
+  {
+   "n": 18,
+   "row": 9,
+   "col": 11,
+   "answer": "PEACE",
+   "clue": "“Of the increase of his government and ___ there shall be no end” (Isa. 9:7)"
+  },
+  {
+   "n": 19,
+   "row": 11,
+   "col": 0,
+   "answer": "STAR",
+   "clue": "Messianic symbol foretold by Balaam: “there shall come a ___ out of Jacob” (Num. 24:17; Matt. 2:2)"
+  }
+ ]
+}
