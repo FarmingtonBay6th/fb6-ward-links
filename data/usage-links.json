@@ -6,6 +6,7 @@
    "label": "Hub Home",
    "pages": [
     "/announce/",
+    "/building/",
     "/calendar/",
     "/color/",
     "/events/",
@@ -30,6 +31,13 @@
    "pages": [
     "/",
     "/this-sunday/"
+   ]
+  },
+  {
+   "id": "/building/",
+   "label": "Eagle Shore Building",
+   "pages": [
+    "/"
    ]
   },
   {
@@ -426,6 +434,13 @@
    ]
   },
   {
+   "id": "mailto:/building/",
+   "label": "weschris1@gmail.com",
+   "pages": [
+    "/building/"
+   ]
+  },
+  {
    "id": "maps.google.com",
    "label": "Temple Map",
    "pages": [
@@ -454,6 +469,13 @@
    "label": "💬 Text Adam Bingham",
    "pages": [
     "/announce/"
+   ]
+  },
+  {
+   "id": "tel:/building/",
+   "label": "Call 801-928-3821",
+   "pages": [
+    "/building/"
    ]
   },
   {
