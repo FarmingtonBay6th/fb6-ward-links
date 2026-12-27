@@ -99,5 +99,37 @@ class T(unittest.TestCase):
             {"date": "2026-12-13", "title": "B", "teacher": "Emily", "url": ""}])
 
 
+    def test_lessons_without_header_new_column_order(self):
+        csv = ('"Sun, Dec 6, 2026",A,https://example.org/a,Tricia\n'
+               '"Sun, Dec 13, 2026",B,https://example.org/b,Emily\n'
+               '"Sun, Dec 20, 2026",Sacrament Meeting Only,,No Relief Society lesson\n')
+        self.assertEqual(rs_sheet.lessons(csv), [
+            {"date": "2026-12-06", "title": "A", "teacher": "Tricia", "url": "https://example.org/a"},
+            {"date": "2026-12-13", "title": "B", "teacher": "Emily", "url": "https://example.org/b"},
+            {"date": "2026-12-20", "title": "Sacrament Meeting Only", "teacher": "No Relief Society lesson", "url": ""}])
+
+    def test_teacher_is_never_a_url(self):
+        # Header names the columns backwards relative to the data: still recovered.
+        csv = ("Sunday date,Talk title,Teacher,Talk Link\n"
+               "12/6/2026,A,https://example.org/a,Tricia\n")
+        self.assertEqual(rs_sheet.lessons(csv), [
+            {"date": "2026-12-06", "title": "A", "teacher": "Tricia", "url": "https://example.org/a"}])
+        self.assertEqual(rs_sheet.check_lessons(rs_sheet.lessons(csv), csv), [])
+
+    def test_check_catches_swapped_or_wiped_output(self):
+        csv = "Sunday date,Talk title,Talk Link,Teacher\n12/6/2026,A,https://example.org/a,Tricia\n"
+        bad = [{"date": "2026-12-06", "title": "A", "teacher": "https://example.org/a", "url": ""}]
+        self.assertTrue(rs_sheet.check_lessons(bad, csv))
+        wiped = [{"date": "2026-12-06", "title": "A", "teacher": "Tricia", "url": ""}]
+        self.assertTrue(rs_sheet.check_lessons(wiped, csv))
+        self.assertTrue(rs_sheet.check_lessons([], csv))
+
+    def test_published_lessons_have_teachers_not_urls(self):
+        for x in json.loads((ROOT / "data" / "rs-lessons.json").read_text(encoding="utf-8")):
+            self.assertEqual(set(x), {"date", "title", "teacher", "url"})
+            self.assertFalse(re.match(r"https?://", x["teacher"], re.I), x)
+            self.assertTrue(x["url"] == "" or re.match(r"https?://", x["url"]), x)
+
+
 if __name__ == "__main__":
     unittest.main()

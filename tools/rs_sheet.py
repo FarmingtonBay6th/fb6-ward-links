@@ -16,6 +16,12 @@ last name is fine) and are capped. Birth years are stripped and never written
 to the JSON. Lessons stay date, title, teacher, and link; a lesson link must
 be http(s). Lessons columns are found by header name, so Teacher and
 Talk Link can be in either order. Header and 👉 helper rows are skipped.
+If the header row is missing, the column order is inferred from the data
+(whichever of the 3rd and 4th columns holds the https:// links). A teacher
+cell is never a URL: if the teacher and link cells come out swapped, they
+are put back, and a URL left in the teacher cell is dropped. Before writing,
+the result is checked and nothing is written if a teacher is a URL or if
+every talk link would be wiped while the sheet still has links.
 """
 import csv, io, json, re, sys
 from datetime import date
@@ -137,11 +143,34 @@ def _cell(row, i):
     return row[i] if 0 <= i < len(row) else ""
 
 
+def _is_url(s):
+    return bool(re.match(r"https?://", str(s).strip(), re.I))
+
+
+def infer_columns(table):
+    """Column order when the Lessons header row is missing.
+
+    Old order (date, title, teacher, link) unless the data rows show the
+    links in the 3rd column and not the 4th, which is the new order
+    (date, title, Talk Link, teacher).
+    """
+    links_third = links_fourth = 0
+    for r in table:
+        if not any(r) or r[0].startswith("👉") or not parse_date(r[0]):
+            continue
+        links_third += _is_url(_cell(r, 2))
+        links_fourth += _is_url(_cell(r, 3))
+    if links_third > links_fourth:
+        return {"date": 0, "title": 1, "link": 2, "teacher": 3}
+    return {"date": 0, "title": 1, "teacher": 2, "link": 3}
+
+
 def lessons(text):
     table = []
     for r in csv.reader(io.StringIO(text)):
         table.append([c.strip() for c in r])
     cols = None
+    no_header = None
     out = []
     for r in table:
         if not any(r):
@@ -154,7 +183,9 @@ def lessons(text):
         if r[0].startswith("👉") or r[0].lower() in ("sunday date", "first name"):
             continue
         if cols is None:
-            cols = {"date": 0, "title": 1, "teacher": 2, "link": 3}
+            if no_header is None:
+                no_header = infer_columns(table)
+            cols = no_header
         d = _cell(r, cols["date"])
         title = _cell(r, cols["title"])
         teacher = _cell(r, cols["teacher"])
@@ -162,9 +193,37 @@ def lessons(text):
         when = parse_date(d)
         if not when or not title:
             continue
-        link = link if re.match(r"https?://", link) else ""
+        # A teacher is never a web address. If the two came out swapped, swap back.
+        if _is_url(teacher) and not _is_url(link):
+            teacher, link = link, teacher
+        if _is_url(teacher):
+            teacher = ""
+        link = link if _is_url(link) else ""
         out.append({"date": when.isoformat(), "title": title[:140], "teacher": teacher[:80], "url": link})
     return sorted(out, key=lambda x: x["date"])
+
+
+def sheet_has_links(text):
+    """True if any Lessons data cell is an http(s) link."""
+    for r in csv.reader(io.StringIO(text)):
+        if r and r[0].strip().startswith("👉"):
+            continue
+        if any(_is_url(c) for c in r):
+            return True
+    return False
+
+
+def check_lessons(les, lessons_csv):
+    """Problems that mean the Lessons columns were misread. Empty list = OK."""
+    problems = []
+    for x in les:
+        if _is_url(x.get("teacher", "")):
+            problems.append(f"{x['date']}: teacher is a URL ({x['teacher'][:60]})")
+    if les and sheet_has_links(lessons_csv) and not any(x.get("url") for x in les):
+        problems.append("the sheet has talk links but none reached the output")
+    if not les:
+        problems.append("no lessons were read from the sheet")
+    return problems
 
 
 def birthdays(text):
@@ -184,7 +243,11 @@ def birthdays(text):
 def main(argv):
     if len(argv) != 3:
         sys.exit(__doc__)
-    les = lessons(Path(argv[1]).read_text(encoding="utf-8"))
+    lessons_csv = Path(argv[1]).read_text(encoding="utf-8")
+    les = lessons(lessons_csv)
+    problems = check_lessons(les, lessons_csv)
+    if problems:
+        sys.exit("refusing to write Relief Society data; columns look misread:\n  " + "\n  ".join(problems))
     bds = birthdays(Path(argv[2]).read_text(encoding="utf-8"))
     (ROOT / "data" / "rs-lessons.json").write_text(json.dumps(les, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (ROOT / "data" / "rs-birthdays.json").write_text(json.dumps(bds, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
