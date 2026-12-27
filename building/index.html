@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#005175">
+<title>Eagle Shore Building · Farmington Bay 6th Ward</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/cover-favicon-32.png?v=cover1">
+<link rel="apple-touch-icon" href="../icons/cover-180.png?v=cover1">
+<style>
+  :root { --ink:#2b2420; --soft:#6d625a; --bg:#faf6f0; --card:#fff; --line:#e8dfd3; --accent:#005175; --chip:#e3eef4; --gold:#c9a24a; --goldt:#8a6d22; --ours:#fff8e8; --large:#f4efe6; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  header { background:linear-gradient(160deg,#005175,#003a55); color:#fff; padding:22px 18px 24px; text-align:center;
+    border-bottom-left-radius:22px; border-bottom-right-radius:22px; }
+  header .ward { font:600 13px/1 Georgia, "Times New Roman", serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+  header h1 { font:italic 400 28px/1.15 Georgia, "Times New Roman", serif; margin:8px 0 6px; }
+  header p { margin:0 auto; max-width:30em; font:italic 15px/1.45 Georgia, serif; opacity:.92; }
+  .back { display:inline-block; color:#fff; opacity:.85; text-decoration:none; font-size:14px; margin-bottom:6px; }
+  main { max-width:560px; margin:0 auto; padding:16px 14px 28px; }
+  h2 { font:italic 400 22px/1.2 Georgia, "Times New Roman", serif; margin:22px 0 8px; }
+  h2:first-child { margin-top:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin:0 0 10px;
+    box-shadow:0 1px 2px rgba(59,47,42,.06); }
+  .lead { margin:0 0 10px; color:var(--soft); font-size:14.5px; }
+  .sun { border:1.5px solid var(--gold); background:var(--ours); border-radius:14px; padding:12px 12px 10px; }
+  .sun .who { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .sun .who b { font-size:18px; color:var(--accent); }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.02em; color:#003a55; background:var(--gold); border-radius:999px; padding:3px 8px; }
+  .sun .block { margin:4px 0 8px; font-weight:700; font-size:20px; }
+  .times { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .times div { background:#fff; border:1px solid #e4d3a8; border-radius:10px; padding:8px; }
+  .times small { display:block; color:var(--soft); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  .times b { display:block; margin-top:2px; font-size:15.5px; }
+  .other { display:grid; gap:8px; margin-top:8px; }
+  .other .row { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--card); }
+  .other b { display:block; }
+  .other small { display:block; color:var(--soft); font-size:13.5px; margin-top:2px; }
+  .other .blk { font-weight:700; color:var(--accent); white-space:nowrap; }
+  .banner { background:linear-gradient(160deg,#005175,#003a55); color:#fff; border-radius:16px; padding:14px; margin:0 0 10px; }
+  .banner .k { font:600 12px/1 Georgia, serif; letter-spacing:.12em; text-transform:uppercase; color:#f3d98b; }
+  .banner h2 { color:#fff; margin:6px 0 8px; }
+  .banner ul { margin:0; padding:0; list-style:none; }
+  .banner li { padding:8px 0; border-top:1px solid rgba(255,255,255,.16); }
+  .banner li:first-child { border-top:0; padding-top:2px; }
+  .banner li b { display:block; font-size:16.5px; }
+  .banner li span { display:block; opacity:.9; font-size:14px; margin-top:2px; }
+  .note-out { margin:8px 0 0; font-size:13.5px; opacity:.9; }
+  .year { width:100%; border-collapse:collapse; font-size:14px; }
+  .year th, .year td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .year th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--soft); }
+  .year tr.now td { background:var(--ours); font-weight:700; }
+  .year td.m { white-space:nowrap; font-weight:700; color:var(--accent); }
+  .pills { display:flex; gap:6px; margin:0 0 10px; }
+  .pills button { flex:1; min-height:46px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--accent);
+    font:700 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor:pointer; padding:0; }
+  .pills button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .pills button.today { box-shadow:inset 0 -3px 0 var(--gold); }
+  .weekmeta { margin:0 0 8px; font-size:14px; color:var(--soft); }
+  .day { border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:8px 0; }
+  .day h3 { margin:0 0 6px; font-size:16px; }
+  .day .yn { margin:0 0 6px; font-size:13px; color:var(--goldt); font-weight:700; }
+  .rooms { list-style:none; margin:0; padding:0; }
+  .rooms li { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:7px 8px; border-radius:10px; margin:4px 0; background:#f7f3ee; }
+  .rooms li.ours { background:var(--ours); border:1px solid #e4d3a8; }
+  .rooms li.large { background:var(--large); border:1px dashed #c9b89a; }
+  .rooms .rm { font-weight:600; }
+  .badge { font-size:12.5px; font-weight:700; border-radius:999px; padding:3px 8px; white-space:nowrap; background:var(--chip); color:var(--accent); }
+  .rooms li.ours .badge { background:var(--accent); color:#fff; }
+  .rooms li.large .badge { background:#efe4cc; color:#6a5420; }
+  .empty { margin:4px 0 0; color:var(--soft); font-size:14.5px; }
+  details.more, details.rule { background:var(--card); border:1px solid var(--line); border-radius:14px; margin:8px 0; padding:4px 12px 4px; }
+  details.more summary, details.rule summary { font-weight:700; color:var(--accent); cursor:pointer; min-height:44px; display:flex; align-items:center; }
+  details.rule p { margin:0 0 12px; font-size:15px; }
+  .full { margin:4px 0 10px; }
+  .fullweek { margin:0 0 14px; }
+  .fullweek h3 { margin:8px 0 4px; font-size:16px; color:var(--accent); }
+  .fullday { margin:8px 0 2px; font-size:14px; font-weight:700; }
+  table.grid { border-collapse:collapse; width:100%; min-width:520px; font-size:13px; }
+  table.grid th, table.grid td { border:1px solid var(--line); padding:6px; vertical-align:top; text-align:left; }
+  table.grid th { background:var(--chip); color:var(--accent); }
+  table.grid td.ours { background:var(--ours); font-weight:700; }
+  table.grid .wk { font-weight:700; white-space:nowrap; }
+  .contact { border-top:1px solid var(--line); padding:10px 0 2px; }
+  .contact:first-of-type { border-top:0; padding-top:0; }
+  .contact b { display:block; }
+  .contact .role { color:var(--soft); font-size:13.5px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .links a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px; border-radius:12px;
+    background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:15px; }
+  .links a.mail { background:var(--chip); color:var(--accent); }
+  .rules-note { margin:0 0 8px; color:var(--soft); font-size:14.5px; }
+  footer { text-align:center; color:var(--soft); font-size:13px; padding:8px 8px 20px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f3ece4; --soft:#bfb2a5; --bg:#1d1916; --card:#27211d; --line:#3a312a; --accent:#8cc8e6; --chip:#33291f; --ours:#3a3224; --large:#322c26; --goldt:#e0c57a; }
+    .sun { background:#3a3224; }
+    .times div { background:#27211d; border-color:#5a4a32; }
+    .rooms li { background:#322c26; }
+    .pills button[aria-pressed="true"] { background:#005175; color:#fff; border-color:#005175; }
+    .links a { background:#005175; color:#fff; }
+    .tag { color:#003a55; }
+  }
+</style>
+<script src="../nav.js" defer></script><script src="../usage.js" defer></script>
+</head>
+<body>
+<a class="back" href="../">‹ The Bay 6 Hub</a>
+<header>
+  <div class="ward">Farmington Bay 6th Ward</div>
+  <h1>Eagle Shore Building</h1>
+  <p>2027 schedule and assignments</p>
+</header>
+<main>
+  <h2>2027 Sunday Schedule</h2>
+  <div class="card">
+    <div class="sun">
+      <div class="who"><b>6th Ward</b><span class="tag">Agent Ward</span></div>
+      <div class="block">9:00–11:00 AM</div>
+      <div class="times">
+        <div><small>Sacrament</small><b>9:00–10:00</b></div>
+        <div><small>SS/RS/Priesthood</small><b>10:10–11:00</b></div>
+      </div>
+    </div>
+    <div class="other">
+      <div class="row"><div><b>8th Ward</b><small>Sacrament 10:30–11:30 · SS/RS/Priesthood 11:40–12:30</small></div><span class="blk">10:30–12:30</span></div>
+      <div class="row"><div><b>4th Ward</b><small>Sacrament 12:00–1:00 · SS/RS/Priesthood 1:10–2:00</small></div><span class="blk">12:00–2:00</span></div>
+    </div>
+  </div>
+
+  <h2>6th Ward Duties</h2>
+  <div class="banner" id="duties">
+    <div class="k" id="duty-kicker">Active this month</div>
+    <h2 id="duty-month">This month</h2>
+    <ul id="duty-list"></ul>
+    <p class="note-out" id="duty-note" hidden></p>
+  </div>
+  <details class="more">
+    <summary>Full-year 2027 overview</summary>
+    <table class="year" id="year-table">
+      <thead><tr><th>Month</th><th>6th Ward</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="lead" style="margin-top:8px">Every month, the 6th Ward also opens the building on Sunday by 8:00 AM, handles Wednesday and Thursday snow removal, and serves as the agent ward.</p>
+  </details>
+  <details class="more">
+    <summary>All three wards’ assignments</summary>
+    <div class="full">
+      <table class="grid">
+        <thead><tr><th>Assignment</th><th>4th</th><th>8th</th><th>6th</th></tr></thead>
+        <tbody>
+          <tr><td>Building Lock-up</td><td>Jan–Apr</td><td>May–Aug</td><td class="ours">Sep–Dec</td></tr>
+          <tr><td>Building Cleaning</td><td>May–Aug</td><td>Sep–Dec</td><td class="ours">Jan–Apr</td></tr>
+          <tr><td>Landscape Maintenance</td><td>Apr–May</td><td>Jun–July</td><td class="ours">Aug–Sep</td></tr>
+          <tr><td>Building Snow Removal</td><td>Mon, Tue</td><td>Fri, Sat</td><td class="ours">Wed, Thur</td></tr>
+          <tr><td>Sunday Open</td><td></td><td></td><td class="ours">6th</td></tr>
+          <tr><td>Sunday Cleaning</td><td>4th</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h2>This Week’s Rooms</h2>
+  <div class="card">
+    <p class="lead">Weeknight schedule, 6–9 PM. Rooms for the 6th Ward are highlighted. At Large rooms are open.</p>
+    <div class="pills" id="week-pills" role="group" aria-label="Week of the month">
+      <button type="button" data-week="1">1st</button>
+      <button type="button" data-week="2">2nd</button>
+      <button type="button" data-week="3">3rd</button>
+      <button type="button" data-week="4">4th</button>
+      <button type="button" data-week="5">5th</button>
+    </div>
+    <p class="weekmeta" id="week-meta"></p>
+    <div id="week-view"></div>
+    <details class="more">
+      <summary>Show all wards (full 5-week schedule)</summary>
+      <div class="full" id="full-rooms"></div>
+    </details>
+  </div>
+
+  <h2>Reserve the Building</h2>
+  <div class="card">
+    <p>All church and family activities using the building should be scheduled through the Stake Building Scheduler. Families will not be allowed to schedule the building more than six months in advance for any planned event.</p>
+    <p>Funerals and stake sports activities will take precedence over ward-scheduled times. When scheduling for funerals, bishops should contact the Stake Building Scheduler.</p>
+    <div class="contact">
+      <span class="role">Stake Building Scheduler</span>
+      <b>Kent Seely</b>
+      <div class="links"><a href="tel:+18019283821">Call 801-928-3821</a></div>
+    </div>
+    <div class="contact">
+      <span class="role">Stake Building Scheduler</span>
+      <b>Carol Seely</b>
+      <div class="links"><a href="tel:+18019284312">Call 801-928-4312</a></div>
+    </div>
+    <div class="contact">
+      <span class="role">Bishopric Rep</span>
+      <b>Wes Christensen</b>
+      <div class="links">
+        <a href="tel:+18328302027">Call 832-830-2027</a>
+        <a class="mail" href="mailto:weschris1@gmail.com">weschris1@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Quick Building Rules</h2>
+  <p class="rules-note">Tap a rule to read it.</p>
+  <details class="rule">
+    <summary>Sunday Open · 6th Ward</summary>
+    <p>The 6th Ward will be responsible to open the building by 8:00 a.m., including unlocking all inside doors, setting up chairs for Sacrament Meeting use in the overflow area of the Cultural Hall, and distributing hymn books.</p>
+  </details>
+  <details class="rule">
+    <summary>Sunday Cleaning · 4th Ward</summary>
+    <p>The 4th Ward will be responsible for end of day collecting garbage from trash cans and light cleaning of the restroom facilities and the Chapel, stacking all chairs in the classrooms (except the RS Room) and in the Cultural Hall, and turning out the lights and locking all doors and windows.</p>
+  </details>
+  <details class="rule">
+    <summary>Building Cleaning</summary>
+    <p>The building needs to be cleaned prior to Sunday meetings. This would usually happen on Saturday mornings. On weeks when baptisms are happening, cleaning could be done Friday night or would need to be done by 8:00 Saturday morning.</p>
+  </details>
+  <details class="rule">
+    <summary>Snow Removal</summary>
+    <p>The 10:30 ward will have the responsibility of removing the snow around the sidewalks and entrances by 8:30 a.m. for the first block of Sunday meetings. The 9:00 ward will help remove snow (if needed) for the 12:00 block schedule. Each ward will also have weekday/night removal assignment.</p>
+    <p>In 2027 the 10:30 ward is the 8th Ward, and the 9:00 ward is the 6th Ward. Weekday and night snow removal: 4th Ward Monday and Tuesday, 6th Ward Wednesday and Thursday, 8th Ward Friday and Saturday.</p>
+  </details>
+  <details class="rule">
+    <summary>Ward Activities Cleanup</summary>
+    <p>If you use the building for choir practice, firesides, or any other activity, you MUST make sure the building lights, classroom lights, and restroom lights are turned off when not in use. Please clean up after each activity since formal building cleaning is done only once a week. Every effort should be made to clean thoroughly. Quick wipe-downs are not sufficient. Mopping, sweeping, and vacuuming are expected after each activity. Please also pay attention to chairs and tables, and make sure that they are sufficiently washed clean as well.</p>
+  </details>
+  <details class="rule">
+    <summary>Basketball</summary>
+    <p>The cultural hall may be used for basketball with an adult present at all times. The cultural hall and building, including restrooms must be left clean. Players must surrender the cultural hall to all scheduled events.</p>
+  </details>
+  <details class="rule">
+    <summary>Tables and Chairs</summary>
+    <p>Tables and chairs are not to be taken from the building.</p>
+  </details>
+  <details class="rule">
+    <summary>Agent Ward Responsibilities · 6th Ward</summary>
+    <p>The agent ward is responsible to maintain the meetinghouse library contents, supplies (including copy paper), and library equipment. The agent ward is also responsible for maintaining an adequate supply of sacrament cups.</p>
+  </details>
+
+  <footer>Eagle Shore Building · 2027 Schedule and Assignments (revised 11/24/2026)</footer>
+</main>
+<script>
+(function () {
+  var ROOMS = {
+    1: {
+      Tuesday: [["Primary Room", "8th Ward"], ["Kitchen/YW Room", "At Large"], ["Gym", "8th Ward"], ["RS Room", "8th Ward"]],
+      Wednesday: [["Primary Room", "6th Ward"], ["Kitchen/YW Room", "4th Ward"], ["Gym, Stage, Baptism rooms", "6th Ward"], ["RS Room", "4th Ward"]],
+      Thursday: [["Primary Room", "6th Ward"], ["Kitchen/YW Room", "6th Ward"], ["Gym", "6th Ward"], ["RS Room", "6th Ward"]]
+    },
+    2: {
+      Tuesday: [["Primary Room", "4th Ward"], ["Kitchen/YW Room", "8th Ward"], ["Gym", "4th Ward"], ["RS Room", "8th Ward"]],
+      Wednesday: [["Primary Room", "6th Ward"], ["Kitchen/YW Room", "6th Ward"], ["Gym, Stage, Baptism rooms", "4th Ward"], ["RS Room", "4th Ward"]],
+      Thursday: [["Primary Room", "8th Ward"], ["Kitchen/YW Room", "8th Ward"], ["Gym", "8th Ward"], ["RS Room", "8th Ward"]]
+    },
+    3: {
+      Tuesday: [["Primary Room", "8th Ward"], ["Kitchen/YW Room", "8th Ward"], ["Gym", "8th Ward"], ["RS Room", "8th Ward"]],
+      Wednesday: [["Primary Room", "6th Ward"], ["Kitchen/YW Room", "4th Ward"], ["Gym, Stage, Baptism rooms", "6th Ward"], ["RS Room", "4th Ward"]],
+      Thursday: [["Primary Room", "4th Ward"], ["Kitchen/YW Room", "4th Ward"], ["Gym", "4th Ward"], ["RS Room", "4th Ward"]]
+    },
+    4: {
+      Tuesday: [["Primary Room", "6th Ward"], ["Kitchen/YW Room", "8th Ward"], ["Gym", "6th Ward"], ["RS Room", "8th Ward"]],
+      Wednesday: [["Primary Room", "6th Ward"], ["Kitchen/YW Room", "6th Ward"], ["Gym, Stage, Baptism rooms", "4th Ward"], ["RS Room", "4th Ward"]],
+      Thursday: [["Primary Room", "At Large"], ["Kitchen/YW Room", "At Large"], ["Gym", "At Large"], ["RS Room", "At Large"]]
+    },
+    5: {
+      Tuesday: [["Primary Room", "8th Ward"], ["Kitchen/YW Room", "At Large"], ["Gym", "8th Ward"], ["RS Room", "6th Ward"]],
+      Wednesday: [["Primary Room", "6th Ward"], ["Kitchen/YW Room", "At Large"], ["Gym", "At Large"], ["RS Room", "4th Ward"]],
+      Thursday: [["Primary Room", "At Large"], ["Kitchen/YW Room", "At Large"], ["Gym", "At Large"], ["RS Room", "At Large"]]
+    }
+  };
+  var DAYS = ["Tuesday", "Wednesday", "Thursday"];
+  var YOUTH = { Tuesday: "Youth Night · 8th Ward", Wednesday: "Youth Night · 6th and 4th Wards", Thursday: "" };
+  var ORDS = ["", "1st", "2nd", "3rd", "4th", "5th"];
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function denverParts(d) {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d || new Date());
+    var o = {};
+    parts.forEach(function (p) { if (p.type !== "literal") o[p.type] = parseInt(p.value, 10); });
+    return o;
+  }
+  function weekOfMonth(day) { return Math.ceil(day / 7); }
+
+  function seasonal(month) {
+    var items = [];
+    if (month >= 1 && month <= 4) items.push({ t: "Building Cleaning", d: "Jan–Apr · Usually Saturday mornings. On baptism weeks, Friday night or by 8:00 AM Saturday." });
+    if (month === 8 || month === 9) items.push({ t: "Landscape Maintenance", d: "Aug–Sep" });
+    if (month >= 9 && month <= 12) items.push({ t: "Building Lock-up", d: "Sep–Dec" });
+    return items;
+  }
+  function always() {
+    return [
+      { t: "Sunday Open by 8:00 AM", d: "Unlock inside doors, set up overflow chairs in the Cultural Hall, and distribute hymn books." },
+      { t: "Snow Removal · Wed & Thu", d: "Weekday and night assignment. As the 9:00 ward, help if needed for the 12:00 block." },
+      { t: "Agent Ward", d: "Library contents, supplies including copy paper, library equipment, and sacrament cups." }
+    ];
+  }
+
+  var now = denverParts();
+  var month = now.month;
+  var year = now.year;
+  var currentWeek = weekOfMonth(now.day);
+
+  var kicker = document.getElementById("duty-kicker");
+  var monthEl = document.getElementById("duty-month");
+  var list = document.getElementById("duty-list");
+  var note = document.getElementById("duty-note");
+  monthEl.textContent = MONTHS[month - 1] + (year === 2027 ? "" : " " + year);
+  if (year !== 2027) {
+    kicker.textContent = "Using the 2027 rotation";
+    note.hidden = false;
+    note.textContent = "This page is the 2027 schedule. The duties shown follow the same month pattern for " + MONTHS[month - 1] + ".";
+  }
+  always().concat(seasonal(month)).forEach(function (it) {
+    var li = document.createElement("li");
+    var b = document.createElement("b"); b.textContent = it.t;
+    var s = document.createElement("span"); s.textContent = it.d;
+    li.appendChild(b); li.appendChild(s); list.appendChild(li);
+  });
+
+  var yb = document.querySelector("#year-table tbody");
+  for (var m = 1; m <= 12; m++) {
+    var tr = document.createElement("tr");
+    if (m === month) tr.className = "now";
+    var td1 = document.createElement("td"); td1.className = "m"; td1.textContent = MONTHS[m - 1];
+    var td2 = document.createElement("td");
+    var bits = ["Sunday Open", "Snow Removal (Wed & Thu)", "Agent Ward"];
+    seasonal(m).forEach(function (it) { bits.unshift(it.t); });
+    td2.textContent = bits.join(" · ");
+    tr.appendChild(td1); tr.appendChild(td2); yb.appendChild(tr);
+  }
+
+  function badgeClass(who) {
+    if (who === "6th Ward") return "ours";
+    if (who === "At Large") return "large";
+    return "";
+  }
+  function renderWeek(week) {
+    var view = document.getElementById("week-view");
+    view.innerHTML = "";
+    DAYS.forEach(function (day) {
+      var box = document.createElement("div");
+      box.className = "day";
+      var h = document.createElement("h3");
+      h.textContent = day;
+      box.appendChild(h);
+      if (YOUTH[day]) {
+        var yn = document.createElement("p");
+        yn.className = "yn";
+        yn.textContent = YOUTH[day];
+        box.appendChild(yn);
+      }
+      var rows = ROOMS[week][day];
+      var shown = rows.filter(function (r) { return r[1] === "6th Ward" || r[1] === "At Large"; });
+      if (!shown.length) {
+        var p = document.createElement("p");
+        p.className = "empty";
+        p.textContent = "No 6th Ward or At Large rooms this night.";
+        box.appendChild(p);
+      } else {
+        var ul = document.createElement("ul");
+        ul.className = "rooms";
+        shown.forEach(function (r) {
+          var li = document.createElement("li");
+          li.className = badgeClass(r[1]);
+          var rm = document.createElement("span"); rm.className = "rm"; rm.textContent = r[0];
+          var bd = document.createElement("span"); bd.className = "badge"; bd.textContent = r[1] === "6th Ward" ? "6th Ward" : "At Large";
+          li.appendChild(rm); li.appendChild(bd); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      view.appendChild(box);
+    });
+    document.getElementById("week-meta").textContent = ORDS[week] + " week of the month" + (week === currentWeek ? " · this week" : "") + " · days " + ((week - 1) * 7 + 1) + "–" + (week === 5 ? "end of month" : week * 7);
+    document.querySelectorAll("#week-pills button").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(parseInt(btn.getAttribute("data-week"), 10) === week));
+    });
+  }
+
+  document.querySelectorAll("#week-pills button").forEach(function (btn) {
+    var w = parseInt(btn.getAttribute("data-week"), 10);
+    if (w === currentWeek) btn.classList.add("today");
+    btn.addEventListener("click", function () { renderWeek(w); });
+  });
+  renderWeek(currentWeek);
+
+  var full = document.getElementById("full-rooms");
+  for (var w = 1; w <= 5; w++) {
+    var block = document.createElement("div");
+    block.className = "fullweek";
+    var title = document.createElement("h3");
+    title.textContent = ORDS[w] + " week";
+    block.appendChild(title);
+    DAYS.forEach(function (day) {
+      var dh = document.createElement("p");
+      dh.className = "fullday";
+      dh.textContent = day + (YOUTH[day] ? " · " + YOUTH[day] : "");
+      block.appendChild(dh);
+      var ul = document.createElement("ul");
+      ul.className = "rooms";
+      ROOMS[w][day].forEach(function (r) {
+        var li = document.createElement("li");
+        li.className = badgeClass(r[1]);
+        var rm = document.createElement("span"); rm.className = "rm"; rm.textContent = r[0];
+        var bd = document.createElement("span"); bd.className = "badge"; bd.textContent = r[1];
+        li.appendChild(rm); li.appendChild(bd); ul.appendChild(li);
+      });
+      block.appendChild(ul);
+    });
+    full.appendChild(block);
+  }
+
+  window.Fb6Building = { weekOfMonth: weekOfMonth, denverParts: denverParts, rooms: ROOMS, seasonal: seasonal };
+})();
+</script>
+</body>
+</html>
