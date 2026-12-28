@@ -17,8 +17,8 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "0ef00ee4b4c7b7575e9771e3a86e416f7d328ab078f9d58925dc0dd1e4929ef2",
-      "updated": "2026-12-24T07:32:36Z"
+      "hash": "1f45e4d16cb216acd75b4b140b55fe232d02a66baf507e0a96b21682b17943ee",
+      "updated": "2026-12-27T18:30:59Z"
     },
     "events": {
       "title": "Upcoming Events",
@@ -29,8 +29,8 @@
     "announce": {
       "title": "Submit An Announcement",
       "path": "announce/",
-      "hash": "03ce9f181417c6a3f13e90bcb1fc617bddc541ce0445acf69f76283a38dc952a",
-      "updated": "2026-11-12T18:10:53Z"
+      "hash": "388d54dfdffd58c86bbc6b6ba252eda8ca3b1287f3cf74c352358c36cfe479a5",
+      "updated": "2026-12-28T03:02:47Z"
     },
     "color": {
       "title": "Crayons & Covenants",
@@ -59,8 +59,8 @@
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "f10d99458e6958ace5e18096c60af143dfeb039645141cb5b0cd2747ceedc564",
-      "updated": "2026-12-24T07:32:36Z"
+      "hash": "d729095d474cbd705c1d6e5350baa96232897673bff13f4a8c940ac1946e121c",
+      "updated": "2026-12-27T18:30:59Z"
     },
     "sunday-school": {
       "title": "Sunday School",
