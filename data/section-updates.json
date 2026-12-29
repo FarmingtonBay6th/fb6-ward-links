@@ -17,14 +17,14 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "06afed582ff27c1b38ddf81ef959430a34783eb16c842fc1b15add5a08c67f68",
-      "updated": "2026-12-28T08:22:38Z"
+      "hash": "906a5f122758ffcb698e00027bb2860fc3bfe9bf67bb0ab4838ac84ef150ab97",
+      "updated": "2026-12-28T23:26:23Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "a2d80f87ef11ae22e8ae7e3877c71acc9d8d8d3ad1724a6f81568e1fbdfd7571",
-      "updated": "2026-12-23T19:17:51Z"
+      "hash": "548539dc9f36bebc039197db8d2654fef6dfa0f1be02d6c7575e2f5815a260ba",
+      "updated": "2026-12-29T18:23:49Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -41,8 +41,8 @@
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "70c9fd83ce2f2ac290d91f9177cd4fc4a2aebb98553b02bf4c1f67a7a3483d10",
-      "updated": "2026-12-23T19:17:51Z"
+      "hash": "3ca6fe44a0cab655b83d72484af71c4db534531ff7f2cce0db41652eaba2a166",
+      "updated": "2026-12-29T18:23:49Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
