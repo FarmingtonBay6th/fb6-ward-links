@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T16:26:23-07:00",
+ "generated": "2026-12-29T13:52:42-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
@@ -59,6 +59,15 @@
    "start": "2027-01-06T19:00:00-07:00",
    "end": "2027-01-06T20:00:00-07:00",
    "ymQuorum": "all"
+  },
+  {
+   "id": "0000000000000000000000183840116calendarC",
+   "title": "Combined YW: black light volleyball",
+   "calendar": "Farmington 6th Ward",
+   "location": "",
+   "allDay": false,
+   "start": "2027-01-06T19:00:00-07:00",
+   "end": "2027-01-06T20:00:00-07:00"
   },
   {
    "id": "0000000000000000000000177613152calendarC",
@@ -145,6 +154,15 @@
    "allDay": false,
    "start": "2027-01-10T15:45:00-07:00",
    "end": "2027-01-10T16:45:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000183841416calendarC",
+   "title": "Combined YW/YM: Brand New Year 2027 Youth Theme",
+   "calendar": "Farmington 6th Ward",
+   "location": "",
+   "allDay": false,
+   "start": "2027-01-13T19:00:00-07:00",
+   "end": "2027-01-13T20:00:00-07:00"
   },
   {
    "id": "0000000000000000000000183401916calendarC",
@@ -249,6 +267,15 @@
    "allDay": false,
    "start": "2027-01-19T18:00:00-07:00",
    "end": "2027-01-19T19:00:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000183845341calendarC",
+   "title": "YW: Class Activities",
+   "calendar": "Farmington 6th Ward",
+   "location": "",
+   "allDay": false,
+   "start": "2027-01-20T19:00:00-07:00",
+   "end": "2027-01-20T20:00:00-07:00"
   },
   {
    "id": "ym20270120combinedyoungmenandyoungwomenw",
@@ -372,6 +399,15 @@
    "allDay": false,
    "start": "2027-01-24T17:00:00-07:00",
    "end": "2027-01-24T22:00:00-07:00"
+  },
+  {
+   "id": "0000000000000000000000183845441calendarC",
+   "title": "YW: Class Activities",
+   "calendar": "Farmington 6th Ward",
+   "location": "",
+   "allDay": false,
+   "start": "2027-01-27T19:00:00-07:00",
+   "end": "2027-01-27T20:00:00-07:00"
   },
   {
    "id": "0000000000000000000000181306593calendarC",
