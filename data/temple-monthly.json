@@ -1,0 +1,25 @@
+{
+  "month": "2027-01",
+  "items": [
+    {
+      "title": "Ward Temple Night",
+      "text": "Thursday, January 21 at 6:30 PM at the Bountiful Temple. Everyone makes their own appointment, and it’s on the ward calendar."
+    },
+    {
+      "title": "Ward Goal for January",
+      "text": "Each month we announce a ward goal. January’s goal is for everyone to attend the fifth Sunday lesson on Sunday, January 31."
+    },
+    {
+      "title": "FamilySearch Family Night",
+      "text": "Sign-ups will be passed out. A member of our ward temple and family history team will visit your home, lead a family night discussion, provide activities and treats, and help you get excited about family history work, including your own family’s."
+    },
+    {
+      "title": "Salt Lake Temple Open House",
+      "text": "This month we’re featuring Dedicate, the Church’s video series following young adults from around the world as they explore the Salt Lake Temple and what temples teach about Jesus Christ and covenants.",
+      "link": {
+        "label": "Watch Dedicate on Temple Square",
+        "url": "https://www.templesquare.org/eng/join-from-home"
+      }
+    }
+  ]
+}

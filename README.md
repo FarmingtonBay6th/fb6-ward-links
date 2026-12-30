@@ -57,3 +57,7 @@ Tests: `node --test tools/expire.test.js` and `python3 tools/test_build_this_sun
 Upcoming Events and Home Coming Up can add a dated event to Apple, Outlook, or Google Calendar. Times are America/Denver. The Hub can be added to a phone home screen; `sw.js` keeps Home and This Sunday available when chapel Wi-Fi drops. Little Disciples on This Sunday is playable on a phone. Christmas Quest answer keys still unlock at 1:00 PM Mountain Time on Sunday.
 
 Our Missionaries Serving Worldwide shows a map from the public mission places already on that page. Homecoming countdowns appear only when a public return date is listed.
+
+## Temple and Family History: This Month
+
+Edit [`data/temple-monthly.json`](data/temple-monthly.json) each month: set `month` to `YYYY-MM` (for example, `2027-02`) and replace the four `items`, each with a `title` and `text`. An item can also have a `link` with a `label` and an `https` `url`. Commit and push the file to main; no build is needed. The block hides automatically after the last day of that month in Mountain Time, and new monthly items appear as soon as they are published.

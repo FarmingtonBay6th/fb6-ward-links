@@ -75,6 +75,14 @@
   .pc li { display:flex; align-items:center; gap:10px; } .pc .who { flex:1; min-width:0; } .pc .who b { display:block; font-size:15.5px; } .pc .who span { font-size:13px; }
   .pc .txt { margin:0; padding:8px 14px; font-size:14px; border-radius:10px; } .pc .gap { color:#8a6d22; font-style:italic; }
 h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width:40px;height:40px}
+  #this-month { border-top:6px solid var(--gold); scroll-margin-top:64px; }
+  #this-month[hidden] { display:none; }
+  #this-month .monthly-date { color:var(--accent); font:700 15px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #this-month ul { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+  #this-month li { padding:12px 14px; border:1px solid var(--line); border-radius:14px; font-size:16px; line-height:1.5; overflow-wrap:anywhere; }
+  #this-month h3 { margin:0 0 4px; color:var(--accent); font:700 17px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #this-month li p { margin:0; }
+  #this-month a { display:inline-flex; align-items:center; min-height:44px; margin:4px 0 -6px; color:var(--accent); font-weight:600; text-underline-offset:3px; }
 </style><script src="../../nav.js" defer></script><script src="../../usage.js" defer></script></head><body>
 <header>
   <a class="back" href="../../">‹ The Bay 6 Hub</a>
@@ -88,6 +96,10 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
   <p>“He shall turn the heart of the fathers to the children.”<cite>Malachi 4:6</cite></p>
 </header>
 <main>
+  <section id="this-month" aria-labelledby="this-month-heading" hidden>
+    <h2 id="this-month-heading">This Month <span class="monthly-date" id="this-month-date"></span></h2>
+    <ul id="this-month-items"></ul>
+  </section>
   <section class="quest-entry" id="temple-corner">
     <p class="quest-kicker">Temple Corner</p>
     <h2>Temple and Family History</h2>
@@ -139,7 +151,6 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
     <p class="empty" id="empty" hidden>No upcoming activities right now. See all <a href="../../events/">Upcoming Events</a>.</p>
     <p class="more" id="more">See all <a href="../../events/">Upcoming Events</a> for the Ward and Stake.</p></section>
   <section><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Open book"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M60 38c-10-6-22-7-34-5v48c12-2 24-1 34 5 10-6 22-7 34-5V33c-12-2-24-1-34 5z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 38v48" stroke="#c9a24a" stroke-width="2.4"/><path d="M34 46c6-1 12 0 18 2M34 56c6-1 12 0 18 2M68 48c6-2 12-3 18-2M68 58c6-2 12-3 18-2" stroke="#005175" stroke-width="2.2" stroke-linecap="round"/></svg>Resources</h2>
-    <a class="res" href="https://6thward-fh-pdfs.s3.amazonaws.com/df4deee1-73f5-4aeb-bb1e-30189ead3aea-Jim_Daly.pdf" rel="noopener">Family History Stories: Gathering our families to Christ ›</a>
     <a class="res" href="https://www.helpgatherisrael.org/" rel="noopener">Help Gather Israel ›</a>
     <a class="res" href="https://www.churchofjesuschrist.org/calendar" rel="noopener">Ward Calendar ›</a>
 </section>
@@ -194,4 +205,53 @@ if(!k){document.getElementById('empty').hidden=false;document.getElementById('mo
   }).catch(function(){ el.textContent="Temple gatherings are listed on the Bay 6 Calendar."; });
 })();
 </script>
+<script src="../../expire.js"></script>
+<script>(function(){
+  var block=document.getElementById("this-month");
+  var list=document.getElementById("this-month-items");
+  if(!block||!list) return;
+  fetch("../../data/temple-monthly.json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok) throw new Error("Monthly items unavailable");
+    return r.json();
+  }).then(function(data){
+    if(!data||!/^\d{4}-(0[1-9]|1[0-2])$/.test(data.month)||!Array.isArray(data.items)||!data.items.length) return;
+    var parts=data.month.split("-").map(Number);
+    var last=new Date(Date.UTC(parts[0],parts[1],0)).getUTCDate();
+    block.setAttribute("data-expires",data.month+"-"+String(last).padStart(2,"0"));
+    document.getElementById("this-month-date").textContent="· "+new Date(Date.UTC(parts[0],parts[1]-1,1)).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",year:"numeric"});
+    data.items.forEach(function(item){
+      var li=document.createElement("li");
+      var title=document.createElement("h3");
+      var text=document.createElement("p");
+      title.textContent=item.title||"";
+      text.textContent=item.text||"";
+      li.appendChild(title); li.appendChild(text);
+      if(item.link&&item.link.url){
+        try{
+          var url=new URL(item.link.url);
+          if(url.protocol==="https:"){
+            var a=document.createElement("a");
+            a.href=url.href;
+            a.rel="noopener";
+            a.textContent=(item.link.label||"Learn more")+" ›";
+            li.appendChild(a);
+          }
+        }catch(e){}
+      }
+      list.appendChild(li);
+    });
+    var expired=false;
+    if(window.Fb6Expire){
+      expired=Fb6Expire.isExpired(block);
+    }else{
+      var today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+      expired=block.getAttribute("data-expires")<today;
+    }
+    block.hidden=expired;
+    if(!expired&&location.hash==="#this-month") block.scrollIntoView();
+  }).catch(function(){block.hidden=true;});
+  window.addEventListener("pageshow",function(){
+    if(block.hasAttribute("data-expires")&&window.Fb6Expire&&Fb6Expire.isExpired(block)) block.hidden=true;
+  });
+})();</script>
 </body></html>
