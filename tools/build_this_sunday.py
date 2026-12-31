@@ -10,16 +10,31 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfm import current_week, quoted_title, meta_line
 
+# Starting Sunday, January 3, 2027, church is 9:00-11:00 AM MT (sacrament 9:00-10:00).
+NEW_CHURCH_TIME_FROM = datetime.date(2027, 1, 3)
+
+def _as_date(day):
+    return datetime.date.fromisoformat(day) if isinstance(day, str) else day
+
+def meeting_time_label(day):
+    """Sacrament meeting start shown on This Sunday and the home banner."""
+    return "9:00 AM" if _as_date(day) >= NEW_CHURCH_TIME_FROM else "12:00 PM"
+
+def quest_unlock_label(day):
+    """When the kids answer key unlocks: after church (11:00 AM from Jan 3, 2027; 1:00 PM before)."""
+    return "11:00 AM" if _as_date(day) >= NEW_CHURCH_TIME_FROM else "1:00 PM"
+
 def quest_unlock_iso(day):
-    """1:00 PM America/Denver on that Sunday (MST or MDT as observed)."""
-    if isinstance(day, str):
-        day = datetime.date.fromisoformat(day)
-    start = datetime.datetime.combine(day, datetime.time(13, 0), tzinfo=ZoneInfo("America/Denver"))
+    """After church, America/Denver on that Sunday (MST or MDT as observed):
+    11:00 AM from January 3, 2027; 1:00 PM for earlier Sundays."""
+    day = _as_date(day)
+    hour = 11 if day >= NEW_CHURCH_TIME_FROM else 13
+    start = datetime.datetime.combine(day, datetime.time(hour, 0), tzinfo=ZoneInfo("America/Denver"))
     return start.isoformat()
 
 def quest_key_block(day, title="The Christmas Quest", has_pdf=False):
     """Locked placeholder + start-gated answer key. The PDF href is stored as data-href
-    and is only copied to href after 1:00 PM by expire.js. GitHub Pages cannot keep a
+    and is only copied to href after the unlock time (data-starts) by expire.js. GitHub Pages cannot keep a
     public file secret; weekly builds should only copy the final week's PDF."""
     date = day if isinstance(day, str) else day.isoformat()
     starts = quest_unlock_iso(date)
@@ -31,7 +46,7 @@ def quest_key_block(day, title="The Christmas Quest", has_pdf=False):
         f'<div class="quest-key locked" id="quest-key-locked-{date}" data-start-fallback="{kid}">'
         f'<span class="xw-k">{t}</span>'
         f'<b>Answer key unlocks after sacrament meeting</b>'
-        f'<small>Come back after 1:00 PM to check your path. The answer is not available until then.</small>'
+        f'<small>Come back after {quest_unlock_label(date)} to check your path. The answer is not available until then.</small>'
         f'</div>'
     )
     if has_pdf:
@@ -386,7 +401,7 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     </style><script src="../expire.js" defer></script><script src="../cfm.js" defer></script><script src="../nav.js" defer></script><script src="../usage.js" defer></script></head><body>
     <header><a class="back" href="../">‹ The Bay 6 Hub</a><div class="kicker">Farmington Bay 6th Ward · This Sunday</div>
     <h1>{E(f"{dt:%A}, {dt:%B} {dt.day}")}<sup class="ast" aria-hidden="true">*</sup></h1><div class="mt">{mtitle}</div><p class="upd"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>
-    <div class="meta">12:00 PM · Stake Center chapel (Eagle Shore building)</div>{S}</header>
+    <div class="meta">{meeting_time_label(dt)} · Stake Center chapel (Eagle Shore building)</div>{S}</header>
     <main>
     <nav class="jump" aria-label="This Sunday"><a href="#program">Program</a><a href="#hymns">Hymns</a><a href="#crossword">Crossword</a>{'' if XMAS else '<a href="#announcements">Announcements</a><a href="#little-disciples">Little Disciples</a>'}</nav>
     {WELCOME}
@@ -420,7 +435,7 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     p=f'{R}/index.html'; s=open(p).read()
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from build_icons import ICONS
     ban=(f'<!--TS--><a class="ts" href="this-sunday/">{ICONS["this-sunday"]}<span class="ts-k"><span class="ts-label">This Sunday</span>{" · SAMPLE" if sample else ""}<span class="ast" aria-hidden="true">*</span></span>'
-         f'<b>{E(label)} · {mtitle}</b><small>12:00 PM · {BANNER_SECTIONS}</small><em class="ts-upd"><span aria-hidden="true">* </span><span class="ts-note">Updates Saturday evening for Sunday’s sacrament meeting.</span></em><span class="ts-go">›</span></a><!--/TS-->')
+         f'<b>{E(label)} · {mtitle}</b><small>{meeting_time_label(dt)} · {BANNER_SECTIONS}</small><em class="ts-upd"><span aria-hidden="true">* </span><span class="ts-note">Updates Saturday evening for Sunday’s sacrament meeting.</span></em><span class="ts-go">›</span></a><!--/TS-->')
     s=re.sub(r'<!--TS-->.*?<!--/TS-->\n?','',s,flags=re.S)
     s=s.replace('<main>\n','<main>\n  '+ban+'\n',1)
     if '.ts .badge' not in s: s=s.replace('  .ts-k {','  .ts .badge { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:54px; height:54px; } .ts { padding-left:80px !important; }\n  .ts-k {',1)

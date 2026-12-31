@@ -46,15 +46,15 @@ Hand edits: change the JSON, then run `python3 tools/ym_activities.py --ics` so 
 
 `expire.js` hides dated items after they expire in America/Denver (`data-expires="YYYY-MM-DD"` stays visible through that day; `data-end` hides at a timestamp). It can also keep an item hidden until an unlock time with `data-starts` (ISO datetime). A `data-start-fallback` message is shown until then; a `data-expire-fallback` message is shown after expiry.
 
-When a week’s program data has `kids_quest_maze`, `tools/build_this_sunday.py` puts The Christmas Quest answer key at the bottom of the This Sunday page. The key stays locked until 1:00 PM Mountain Time that Sunday (after sacrament meeting), then expires with the rest of that week’s items on Monday morning. Taps are counted as `quest-key:YYYY-MM-DD`. Pass the final answer-key PDF with `--quest-key`; the weekly program build should do this automatically. Until that PDF is published, the page shows a friendly “unlocks after sacrament meeting” note and no file link.
+When a week’s program data has `kids_quest_maze`, `tools/build_this_sunday.py` puts The Christmas Quest answer key at the bottom of the This Sunday page. The key stays locked until 1:00 PM Mountain Time that Sunday (after sacrament meeting); starting Sunday, January 3, 2027, when church moves to 9:00–11:00 AM, it unlocks at 11:00 AM Mountain Time (after church), then expires with the rest of that week’s items on Monday morning. Taps are counted as `quest-key:YYYY-MM-DD`. Pass the final answer-key PDF with `--quest-key`; the weekly program build should do this automatically. Until that PDF is published, the page shows a friendly “unlocks after sacrament meeting” note and no file link.
 
-GitHub Pages cannot keep a public file secret. The on-page link is stored as `data-href` and is only copied to `href` after 1:00 PM, but anyone who already knows the file URL can still fetch it. Do not publish a quest-key PDF until the final program for that week is built.
+GitHub Pages cannot keep a public file secret. The on-page link is stored as `data-href` and is only copied to `href` after the unlock time, but anyone who already knows the file URL can still fetch it. Do not publish a quest-key PDF until the final program for that week is built.
 
 Tests: `node --test tools/expire.test.js` and `python3 tools/test_build_this_sunday.py`.
 
 ## Add to Calendar, install, and kids play
 
-Upcoming Events and Home Coming Up can add a dated event to Apple, Outlook, or Google Calendar. Times are America/Denver. The Hub can be added to a phone home screen; `sw.js` keeps Home and This Sunday available when chapel Wi-Fi drops. Little Disciples on This Sunday is playable on a phone. Christmas Quest answer keys still unlock at 1:00 PM Mountain Time on Sunday.
+Upcoming Events and Home Coming Up can add a dated event to Apple, Outlook, or Google Calendar. Times are America/Denver. The Hub can be added to a phone home screen; `sw.js` keeps Home and This Sunday available when chapel Wi-Fi drops. Little Disciples on This Sunday is playable on a phone. Christmas Quest answer keys still unlock after church on Sunday (1:00 PM Mountain Time; 11:00 AM Mountain Time from January 3, 2027).
 
 Our Missionaries Serving Worldwide shows a map from the public mission places already on that page. Homecoming countdowns appear only when a public return date is listed.
 

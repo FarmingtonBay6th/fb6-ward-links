@@ -1,6 +1,6 @@
 /* Playable Little Disciples on This Sunday. Matching, word search, and checkpoint
    questions work on a phone. Christmas Quest answer keys stay hidden until
-   1:00 PM America/Denver on that Sunday. */
+   1:00 PM America/Denver on that Sunday (11:00 AM, after church, from January 3, 2027). */
 (function () {
   var mount = document.getElementById("ld-play");
   if (!mount) return;
@@ -22,6 +22,15 @@
     if (past[0]) return past[0];
     return weeks.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0] || null;
   }
+  function unlockLabel(week) {
+    // Show the unlock time stored for that week; fall back to the schedule for its date.
+    var t = week && week.unlock ? new Date(week.unlock) : null;
+    if (t && !isNaN(t.getTime())) {
+      return t.toLocaleTimeString("en-US", { timeZone: "America/Denver", hour: "numeric", minute: "2-digit" });
+    }
+    return week && week.date >= "2027-01-03" ? "11:00 AM" : "1:00 PM";
+  }
+
   function unlocked(week) {
     if (!week || !week.unlock) return true;
     return Date.now() >= Date.parse(week.unlock);
@@ -138,7 +147,7 @@
     if (!box || !week.unlock) return;
     if (!unlocked(week)) {
       box.innerHTML = '<div class="quest-key locked"><span class="xw-k">' + esc(week.title) +
-        "</span><b>Answer key unlocks after sacrament meeting</b><small>Come back after 1:00 PM to check your path. The answer is not available until then.</small></div>";
+        "</span><b>Answer key unlocks after sacrament meeting</b><small>Come back after " + unlockLabel(week) + " to check your path. The answer is not available until then.</small></div>";
       return;
     }
     box.innerHTML = '<div class="quest-key"><span class="xw-k">' + esc(week.title) +

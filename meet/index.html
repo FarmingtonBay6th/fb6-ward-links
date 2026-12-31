@@ -21,6 +21,9 @@
   .privacy { background: #fbf6ea; border: 1px solid #e4d3a8; border-left: 5px solid var(--gold); border-radius: 14px;
     padding: 12px 14px; margin: 0 0 14px; font-size: 15.5px; line-height: 1.45; }
   .privacy b { color: var(--navy); }
+  .avail { background: #fbf6ea; border: 1px solid #e4d3a8; border-left: 5px solid var(--gold); border-radius: 14px;
+    padding: 12px 14px; margin: 0 0 14px; font-size: 15.5px; line-height: 1.45; }
+  .avail b { color: var(--navy); }
   .pips { display: flex; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
   .pips li { flex: 1; text-align: center; font-size: 13px; font-weight: 700; color: var(--soft); background: var(--card);
     border: 1px solid var(--line); border-radius: 999px; padding: 8px 6px; }
@@ -85,7 +88,8 @@
   @media (prefers-color-scheme: dark) {
     :root { --ink:#f3ece4; --soft:#bfb2a5; --bg:#1d1916; --card:#27211d; --line:#3a312a; --navy:#8cc8e6; --goldt:#e2c47a; }
     .privacy { background: #33291f; border-color: #6d5a32; }
-    .privacy b, .picked, label.fld, legend, button.texty, .mins, .again, a.res { color: var(--navy); }
+    .avail { background: #33291f; border-color: #6d5a32; }
+    .avail b, .privacy b, .picked, label.fld, legend, button.texty, .mins, .again, a.res { color: var(--navy); }
     .mins { background: #1a3344; }
     .opt.on, .pips li.done, .mark, .guide-block.on { background: #33291f; }
     .guide-block .opt.on { background: transparent; }
@@ -104,6 +108,7 @@
   <p class="kicker">Farmington Bay 6th Ward</p>
   <h1>Meet with the Bishop</h1>
   <p class="sub">Choose the appointment type, then tell us your name and when you are free. The Ward Executive Secretary, Adam Bingham, will coordinate a time with you.</p>
+  <p class="avail" id="bishop-availability"><b>Bishop availability:</b> Sundays after church, or Tuesday evenings from 6:00 to about 8:00 PM, unless otherwise noted.</p>
   <p class="privacy" role="note"><b>Please don't share personal details here.</b> This only helps us set up a time, and anything personal stays between you and the Bishop. What you enter goes only to the ward executive secretaries.</p>
   <ol class="pips" aria-label="Steps">
     <li id="pip1" class="on">1 · Appointment</li>

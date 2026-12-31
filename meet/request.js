@@ -30,9 +30,9 @@
   ];
 
   var TIMES = [
-    { id: "sun-am", label: "Sunday morning" },
-    { id: "sun-pm", label: "Sunday afternoon" },
-    { id: "tue", label: "Tuesday evening" },
+    // Adam, Dec 30, 2026: Bishop availability is Sundays after church, or Tuesday evenings 6:00 to about 8:00 PM.
+    { id: "sun-after", label: "Sunday after church" },
+    { id: "tue", label: "Tuesday evening (6:00 to about 8:00 PM)" },
     { id: "other", label: "Other" }
   ];
 

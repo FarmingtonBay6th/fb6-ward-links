@@ -198,7 +198,24 @@ class WelcomeBaptizedTests(unittest.TestCase):
             shutil.rmtree(work)
 
 
+class NewChurchTimeTests(unittest.TestCase):
+    """From Sunday, January 3, 2027 church is 9:00-11:00 AM MT; earlier Sundays keep 12:00 PM and the 1:00 PM unlock."""
+    def test_unlock_moves_to_11am_from_jan_3_2027(self):
+        self.assertEqual(mod.quest_unlock_iso("2026-12-27"), "2026-12-27T13:00:00-07:00")
+        self.assertEqual(mod.quest_unlock_iso("2027-01-03"), "2027-01-03T11:00:00-07:00")
+        self.assertEqual(mod.quest_unlock_iso("2027-07-11"), "2027-07-11T11:00:00-06:00")
+
+    def test_locked_wording_follows_the_unlock_time(self):
+        self.assertIn("Come back after 1:00 PM", mod.quest_key_block("2026-12-13", has_pdf=True))
+        jan = mod.quest_key_block("2027-01-03", has_pdf=True)
+        self.assertIn("Come back after 11:00 AM", jan)
+        self.assertIn('data-starts="2027-01-03T11:00:00-07:00"', jan)
+
+    def test_meeting_time_label(self):
+        self.assertEqual(mod.meeting_time_label("2026-12-27"), "12:00 PM")
+        self.assertEqual(mod.meeting_time_label("2027-01-03"), "9:00 AM")
+        self.assertEqual(mod.meeting_time_label("2027-01-10"), "9:00 AM")
+
+
 if __name__ == "__main__":
     unittest.main()
-
-

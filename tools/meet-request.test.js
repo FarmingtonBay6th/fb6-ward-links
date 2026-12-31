@@ -19,7 +19,7 @@ function sample(over) {
   return Object.assign({
     reasonId: "temple",
     name: "Jane Doe",
-    times: ["sun-am"],
+    times: ["sun-after"],
     note: ""
   }, over);
 }
@@ -71,19 +71,19 @@ test("a phone number passed by mistake never enters the message", () => {
   assert.match(text, /Jane Doe/);
   assert.match(text, /temple recommend appointment with a member of the bishopric/);
   assert.match(text, /Time needed: 15 minutes/);
-  assert.match(text, /Preferred time: Sunday morning/);
+  assert.match(text, /Preferred time: Sunday after church/);
   assert.equal(text.includes("Scheduling note"), false);
 });
 
 test("set apart asks for 5 minutes in the text", () => {
   const text = M.buildMessage(sample({
     reasonId: "set-apart",
-    times: ["sun-am", "tue"],
+    times: ["sun-after", "tue"],
     note: "After church"
   }));
   assert.match(text, /I'd like to schedule a setting apart with the bishopric\./);
   assert.match(text, /Time needed: 5 minutes/);
-  assert.match(text, /Preferred time: Sunday morning, Tuesday evening/);
+  assert.match(text, /Preferred time: Sunday after church, Tuesday evening \(6:00 to about 8:00 PM\)/);
   assert.match(text, /Scheduling note: After church/);
   assert.equal(/\b10\b/.test(text), false);
 });
@@ -91,14 +91,14 @@ test("set apart asks for 5 minutes in the text", () => {
 test("tithing still uses the existing sentence and the same two recipients", () => {
   const prepared = M.prepare(sample({
     reasonId: "tithing",
-    times: ["sun-pm", "tue"],
+    times: ["sun-after", "tue"],
     note: "After the second hour"
   }), { userAgent: "Android", dry: true });
   assert.equal(prepared.ok, true);
   assert.equal(prepared.dry, true);
   assert.match(prepared.text, /I'd still like a tithing declaration appointment with the Bishop \(10 min\)\. Name: Jane Doe/);
   assert.match(prepared.text, /Time needed: 10 minutes/);
-  assert.match(prepared.text, /Preferred time: Sunday afternoon, Tuesday evening/);
+  assert.match(prepared.text, /Preferred time: Sunday after church, Tuesday evening \(6:00 to about 8:00 PM\)/);
   assert.match(prepared.text, /Scheduling note: After the second hour/);
   assert.equal(prepared.href.startsWith("sms:" + ADAM + "," + SPENCER + "?body="), true);
   assert.deepEqual(prepared.numbers, [ADAM, SPENCER]);
@@ -184,4 +184,13 @@ test("home, This Sunday, and the old plan link still reach the form", () => {
   assert.match(sunday, /href="\.\.\/meet\/"/);
   assert.match(sundayBuilder, /href="\.\.\/meet\/"/);
   assert.match(plan, /href="\.\.\/\.\.\/\.\.\/meet\/"/);
+});
+
+test("Bishop availability is Sundays after church or Tuesday evenings 6:00 to about 8:00 PM, with no before-church option", () => {
+  const labels = M.timeChoices(M.REASONS.find((r) => r.id === "general")).map((t) => t.label);
+  assert.deepEqual(labels, ["Sunday after church", "Tuesday evening (6:00 to about 8:00 PM)", "Other"]);
+  assert.match(page, /Bishop availability:<\/b> Sundays after church, or Tuesday evenings from 6:00 to about 8:00 PM, unless otherwise noted\./);
+  assert.doesNotMatch(page + " " + home, /before church/i);
+  assert.doesNotMatch(page, /Sunday morning|Sunday afternoon/);
+  assert.match(home, /Request a date\/time, appointment type, etc\./);
 });
