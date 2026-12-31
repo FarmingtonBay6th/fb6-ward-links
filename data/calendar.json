@@ -1,28 +1,8 @@
 {
- "generated": "2026-12-30T13:20:00-07:00",
+ "generated": "2026-12-31T01:05:02-07:00",
  "timezone": "America/Denver",
  "preview": false,
  "events": [
-  {
-   "id": "ym20261230syracusetemplebaptisms",
-   "title": "Teachers: Syracuse temple baptisms",
-   "calendar": "Young Men",
-   "location": "Syracuse Utah Temple",
-   "allDay": false,
-   "start": "2026-12-30T16:45:00-07:00",
-   "end": "2026-12-30T17:30:00-07:00",
-   "ymQuorum": "teachers-quorum"
-  },
-  {
-   "id": "0000000000000000000000177408927calendarC",
-   "title": "All YM No Activity: New Years",
-   "calendar": "Young Men",
-   "location": "",
-   "allDay": false,
-   "start": "2026-12-30T19:00:00-07:00",
-   "end": "2026-12-30T20:00:00-07:00",
-   "ymQuorum": "all"
-  },
   {
    "id": "0000000000000000000000151153152calendarC",
    "title": "Fast Sunday",
