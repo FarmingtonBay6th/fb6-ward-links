@@ -25,61 +25,6 @@
       "orgs": []
     },
     {
-      "title": "Jr. SNAP (Special Needs Activity Program)",
-      "alt": "Jr. SNAP (Special Needs Activity Program)",
-      "subtitle": "Central Davis · children, youth & young adults with special needs",
-      "when": "Mondays school is in session · 4:30 – 5:45 PM · Christmas Program Mon, Dec 7",
-      "where": "1282 W 1875 N, Farmington",
-      "end": "2026-12-14T17:45:00-07:00",
-      "flyer": "flyers/jr-snap.jpg",
-      "buttons": [
-        {
-          "label": "View flyer",
-          "href": "flyers/jr-snap.jpg",
-          "primary": true
-        },
-        {
-          "label": "Fall calendar",
-          "href": "flyers/jr-snap-calendar.jpg",
-          "primary": false
-        },
-        {
-          "label": "Map",
-          "href": "https://maps.google.com/?q=1282+W+1875+N,+Farmington+UT",
-          "primary": false
-        }
-      ],
-      "orgs": [
-        "primary",
-        "young-women",
-        "young-men"
-      ]
-    },
-    {
-      "title": "RS Temple & Table",
-      "alt": "RS Temple & Table",
-      "subtitle": "Temple session, then lunch together",
-      "when": "Wed, Dec 9 · 10:30 AM temple · Lunch after",
-      "where": "Bountiful Temple · Culver’s, Bountiful",
-      "start": "2026-12-09T10:30:00-07:00",
-      "end": "2026-12-09T14:00:00-07:00",
-      "buttons": [
-        {
-          "label": "Temple Map",
-          "href": "https://maps.google.com/?q=Bountiful+Utah+Temple",
-          "primary": false
-        },
-        {
-          "label": "Culver’s Map",
-          "href": "https://maps.google.com/?q=Culver%27s+Bountiful+UT",
-          "primary": false
-        }
-      ],
-      "orgs": [
-        "relief-society"
-      ]
-    },
-    {
       "title": "You Belong Here",
       "alt": "You Belong Here – Stake Relief Society, Food, Service, Fun",
       "subtitle": "Stake Relief Society · food, service, and fun · lunch provided",
@@ -107,9 +52,9 @@
     {
       "title": "Quarterly Cleaning at Beth Jung’s",
       "alt": "Quarterly Cleaning at Beth Jung’s",
-      "subtitle": "Relief Society quarterly cleaning at Beth Jung’s home",
+      "subtitle": "Please join us for a morning of service.",
       "when": "Fri, Jan 8 · 9:00 – 10:00 AM",
-      "where": "",
+      "where": "Beth Jung’s home",
       "start": "2027-01-08T09:00:00-07:00",
       "end": "2027-01-08T10:00:00-07:00",
       "orgs": [
@@ -117,11 +62,11 @@
       ]
     },
     {
-      "title": "RS Temple & Table",
-      "alt": "RS Temple & Table",
-      "subtitle": "Temple session, then lunch together",
+      "title": "Relief Society Temple & Table",
+      "alt": "Relief Society Temple & Table",
+      "subtitle": "Endowment session at the Bountiful Temple; lunch after at Culver’s in Bountiful.",
       "when": "Thu, Jan 14 · 10:30 AM temple · Lunch after",
-      "where": "Bountiful Temple",
+      "where": "Bountiful Temple · Culver’s, Bountiful",
       "start": "2027-01-14T10:30:00-07:00",
       "end": "2027-01-14T13:00:00-07:00",
       "buttons": [
@@ -129,31 +74,15 @@
           "label": "Temple Map",
           "href": "https://maps.google.com/?q=Bountiful+Utah+Temple",
           "primary": false
+        },
+        {
+          "label": "Culver’s Map",
+          "href": "https://maps.google.com/?q=Culver%27s+Bountiful+UT",
+          "primary": false
         }
       ],
       "orgs": [
         "relief-society"
-      ]
-    },
-    {
-      "title": "Youth Christmas Caroling",
-      "alt": "Youth Christmas Caroling – Wednesday, December 16th, 7:00 – 8:00 p.m.",
-      "subtitle": "The youth will be coming through the neighborhood caroling",
-      "when": "Wed, Dec 16 · 7:00 – 8:00 PM",
-      "where": "Ward neighborhood",
-      "start": "2026-12-16T19:00:00-07:00",
-      "end": "2026-12-16T23:59:59-07:00",
-      "flyer": "flyers/2026-12-16-youth-christmas-caroling.jpg",
-      "buttons": [
-        {
-          "label": "View flyer",
-          "href": "flyers/2026-12-16-youth-christmas-caroling.jpg",
-          "primary": true
-        }
-      ],
-      "orgs": [
-        "young-women",
-        "young-men"
       ]
     },
     {
