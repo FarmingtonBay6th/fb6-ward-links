@@ -17,14 +17,14 @@
     "calendar": {
       "title": "Bay 6 Calendar",
       "path": "calendar/",
-      "hash": "0499d4426a10f48a55cc2363399b1c8852c1f630acc2211c3e33ae787e23e94c",
-      "updated": "2026-12-30T20:20:00Z"
+      "hash": "1170af6b933fa0aef56cc1c2bcb26122998217995f11e65b6576dd722610f71e",
+      "updated": "2026-12-31T08:05:02Z"
     },
     "events": {
       "title": "Upcoming Events",
       "path": "events/",
-      "hash": "548539dc9f36bebc039197db8d2654fef6dfa0f1be02d6c7575e2f5815a260ba",
-      "updated": "2026-12-29T18:23:49Z"
+      "hash": "ff401ac6e3c42488a0b8370dc6d448c60f12aa8cf50de8456781815a6b4018c1",
+      "updated": "2027-01-01T15:40:08Z"
     },
     "announce": {
       "title": "Submit An Announcement",
@@ -41,8 +41,8 @@
     "relief-society": {
       "title": "Relief Society",
       "path": "orgs/relief-society/",
-      "hash": "3ca6fe44a0cab655b83d72484af71c4db534531ff7f2cce0db41652eaba2a166",
-      "updated": "2026-12-29T18:23:49Z"
+      "hash": "fff90b8dacc271e71ca31fdc2969ce566179ec4e5d3e31a1a85277066e2c1557",
+      "updated": "2027-01-01T15:40:08Z"
     },
     "elders-quorum": {
       "title": "Elders Quorum",
@@ -59,8 +59,8 @@
     "young-men": {
       "title": "Young Men",
       "path": "orgs/young-men/",
-      "hash": "1f1cd2e5e4dc3de28d8bfa667d511ee91455d03d2664e70b2c610a2c25c66766",
-      "updated": "2026-12-30T20:20:00Z"
+      "hash": "22e275ee4dd04dad3e7f6e5c55820db276aded889e618ea36dad1d748f019190",
+      "updated": "2026-12-31T08:05:02Z"
     },
     "sunday-school": {
       "title": "Sunday School",
