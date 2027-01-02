@@ -1,0 +1,189 @@
+{
+ "date": "2027-01-03",
+ "title": "Be It unto Me According to Thy Word",
+ "subtitle": "Matthew 1; Luke 1 · Church History · Hymns",
+ "rows": 15,
+ "cols": 15,
+ "grid": [
+  "#K####ZACHARIAS",
+  "SILENT########H",
+  "#N#####I#E#N##A",
+  "#G#####N#LEAPED",
+  "#DREAM#C#I#Z##O",
+  "#O###OVERSHADOW",
+  "#M#E#R#N#A#R###",
+  "##IMPOSSIBLE##H",
+  "###M#N#E#E#T##A",
+  "JUDA#I###T#HORN",
+  "O##N##NOAH####D",
+  "Y#JUST##W#####M",
+  "###E###VESSEL#A",
+  "##ELIAS#######I",
+  "#######FAVOURED"
+ ],
+ "across": [
+  {
+   "n": 2,
+   "row": 0,
+   "col": 6,
+   "answer": "ZACHARIAS",
+   "clue": "Priest of the course of Abia who was struck dumb for doubting (Luke 1:5, 20)"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 0,
+   "answer": "SILENT",
+   "clue": "“___ Night” (Hymns, no. 204)"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 9,
+   "answer": "LEAPED",
+   "clue": "What Elisabeth’s babe did at Mary’s salutation (Luke 1:41)"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 1,
+   "answer": "DREAM",
+   "clue": "How the angel told Joseph, “fear not to take unto thee Mary thy wife” (Matt. 1:20)"
+  },
+  {
+   "n": 11,
+   "row": 5,
+   "col": 5,
+   "answer": "OVERSHADOW",
+   "clue": "“The power of the Highest shall ___ thee” (Luke 1:35)"
+  },
+  {
+   "n": 13,
+   "row": 7,
+   "col": 2,
+   "answer": "IMPOSSIBLE",
+   "clue": "“For with God nothing shall be ___” (Luke 1:37)"
+  },
+  {
+   "n": 15,
+   "row": 9,
+   "col": 0,
+   "answer": "JUDA",
+   "clue": "Mary went “with haste, into a city of ___” to visit Elisabeth (Luke 1:39)"
+  },
+  {
+   "n": 16,
+   "row": 9,
+   "col": 11,
+   "answer": "HORN",
+   "clue": "God “hath raised up an ___ of salvation for us” (Luke 1:69)"
+  },
+  {
+   "n": 17,
+   "row": 10,
+   "col": 6,
+   "answer": "NOAH",
+   "clue": "Ancient prophet Joseph Smith identified as the angel Gabriel (Bible Dictionary, “Gabriel”)"
+  },
+  {
+   "n": 19,
+   "row": 11,
+   "col": 2,
+   "answer": "JUST",
+   "clue": "Joseph, Mary’s husband, is called “a ___ man” (Matt. 1:19)"
+  },
+  {
+   "n": 20,
+   "row": 12,
+   "col": 7,
+   "answer": "VESSEL",
+   "clue": "Alma foretold Mary as “a precious and chosen ___” (Alma 7:10)"
+  },
+  {
+   "n": 21,
+   "row": 13,
+   "col": 2,
+   "answer": "ELIAS",
+   "clue": "John would go before the Lord “in the spirit and power of ___” (Luke 1:17; D&C 27:7)"
+  },
+  {
+   "n": 22,
+   "row": 14,
+   "col": 7,
+   "answer": "FAVOURED",
+   "clue": "“Hail, thou that art highly ___, the Lord is with thee” (Luke 1:28)"
+  }
+ ],
+ "down": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 1,
+   "answer": "KINGDOM",
+   "clue": "“Of his ___ there shall be no end” (Luke 1:33)"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 14,
+   "answer": "SHADOW",
+   "clue": "The Dayspring gives light to those who sit “in the ___ of death” (Luke 1:79)"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 7,
+   "answer": "INCENSE",
+   "clue": "Zacharias was burning this in the temple when the angel appeared (Luke 1:9–11)"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 9,
+   "answer": "ELISABETH",
+   "clue": "Barren wife “well stricken in years” who bore John (Luke 1:7, 13)"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 11,
+   "answer": "NAZARETH",
+   "clue": "City of Galilee where Gabriel visited Mary (Luke 1:26)"
+  },
+  {
+   "n": 10,
+   "row": 4,
+   "col": 5,
+   "answer": "MORONI",
+   "clue": "Angel who, like Gabriel, appeared with heavenly tidings — to Joseph Smith in 1823 (JS—H 1:30–33)"
+  },
+  {
+   "n": 12,
+   "row": 6,
+   "col": 3,
+   "answer": "EMMANUEL",
+   "clue": "Name Matthew interprets as “God with us” (Matt. 1:23)"
+  },
+  {
+   "n": 14,
+   "row": 7,
+   "col": 14,
+   "answer": "HANDMAID",
+   "clue": "“Behold the ___ of the Lord; be it unto me according to thy word” (Luke 1:38)"
+  },
+  {
+   "n": 15,
+   "row": 9,
+   "col": 0,
+   "answer": "JOY",
+   "clue": "“___ to the World” (Hymns, no. 201)"
+  },
+  {
+   "n": 18,
+   "row": 10,
+   "col": 8,
+   "answer": "AWE",
+   "clue": "“With Wondering ___” (Hymns, no. 210)"
+  }
+ ]
+}
