@@ -1,0 +1,216 @@
+{
+  "_readme": "Primary Singing Time songs by month (YYYY -> 01..12). Seeded with the official 2027 Come, Follow Me — Appendix C suggested music for Singing Time. To customize with Farmington Bay 6th Ward's own songs, set wardCustomized to true and edit any month's songs array (title, source, url).",
+  "wardCustomized": false,
+  "sourceLabel": "Come, Follow Me 2027 — Appendix C: Instructions for Singing Time",
+  "sourceUrl": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/55-appendix-c?lang=eng",
+  "years": {
+    "2027": {
+      "months": {
+        "10": [
+          {
+            "title": "The Church of Jesus Christ",
+            "source": "Children’s Songbook, 77",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/the-church-of-jesus-christ?lang=eng"
+          },
+          {
+            "title": "Beautiful Savior",
+            "source": "Children’s Songbook, 62–63",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/beautiful-savior-crusaders-hymn?lang=eng"
+          },
+          {
+            "title": "I Have Faith in the Lord Jesus Christ",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/i-have-faith-in-the-lord-jesus-christ?lang=eng"
+          }
+        ],
+        "11": [
+          {
+            "title": "Faith",
+            "source": "Children’s Songbook, 96–97",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/faith?lang=eng"
+          },
+          {
+            "title": "Where Love Is",
+            "source": "Children’s Songbook, 138–39",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/where-love-is?lang=eng"
+          },
+          {
+            "title": "I’m Gonna Live So God Can Use Me",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/im-gonna-live-so-god-can-use-me?lang=eng"
+          }
+        ],
+        "12": [
+          {
+            "title": "Mary’s Lullaby",
+            "source": "Children’s Songbook, 44–45",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/marys-lullaby?lang=eng"
+          },
+          {
+            "title": "When the Savior Comes Again",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/when-the-savior-comes-again?lang=eng"
+          },
+          {
+            "title": "I Lived in Heaven",
+            "source": "Children’s Songbook, 4",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/i-lived-in-heaven?lang=eng"
+          }
+        ],
+        "01": [
+          {
+            "title": "A Child’s Prayer",
+            "source": "Children’s Songbook, 12–13",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/a-childs-prayer?lang=eng"
+          },
+          {
+            "title": "Jesus Once Was a Little Child",
+            "source": "Children’s Songbook, 55",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/jesus-once-was-a-little-child?lang=eng"
+          },
+          {
+            "title": "Baptism",
+            "source": "Children’s Songbook, 100–101",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/baptism?lang=eng"
+          }
+        ],
+        "02": [
+          {
+            "title": "This Little Light of Mine",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/this-little-light-of-mine?lang=eng"
+          },
+          {
+            "title": "The Wise Man and the Foolish Man",
+            "source": "Children’s Songbook, 281",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/the-wise-man-and-the-foolish-man?lang=eng"
+          },
+          {
+            "title": "The Miracle",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/the-miracle?lang=eng"
+          }
+        ],
+        "03": [
+          {
+            "title": "His Eye Is on the Sparrow",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/his-eye-is-on-the-sparrow?lang=eng"
+          },
+          {
+            "title": "He Cares for Me",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/he-cares-for-me?lang=eng"
+          },
+          {
+            "title": "Easter Hosanna",
+            "source": "Children’s Songbook, 68–69",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/easter-hosanna?lang=eng"
+          }
+        ],
+        "04": [
+          {
+            "title": "Holy Places",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/holy-places?lang=eng"
+          },
+          {
+            "title": "Have I Done Any Good?",
+            "source": "Hymns, no. 223",
+            "url": "https://www.churchofjesuschrist.org/study/manual/hymns/have-i-done-any-good?lang=eng"
+          },
+          {
+            "title": "Keep the Commandments",
+            "source": "Children’s Songbook, 146–47",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/keep-the-commandments?lang=eng"
+          }
+        ],
+        "05": [
+          {
+            "title": "I Love to See the Temple",
+            "source": "Children’s Songbook, 95",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/i-love-to-see-the-temple?lang=eng"
+          },
+          {
+            "title": "Families Can Be Together Forever",
+            "source": "Children’s Songbook, 188–89",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/families-can-be-together-forever?lang=eng"
+          },
+          {
+            "title": "Love One Another",
+            "source": "Children’s Songbook, 136–37",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/love-one-another?lang=eng"
+          }
+        ],
+        "06": [
+          {
+            "title": "The Holy Ghost",
+            "source": "Children’s Songbook, 105",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/the-holy-ghost?lang=eng"
+          },
+          {
+            "title": "He Sent His Son",
+            "source": "Children’s Songbook, 34–35",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/he-sent-his-son?lang=eng"
+          },
+          {
+            "title": "Gethsemane",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/gethsemane?lang=eng"
+          }
+        ],
+        "07": [
+          {
+            "title": "Stand for the Right",
+            "source": "Children’s Songbook, 159",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/stand-for-the-right?lang=eng"
+          },
+          {
+            "title": "Holding Hands Around the World",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/holding-hands-around-the-world?lang=eng"
+          },
+          {
+            "title": "I Know My Father Lives",
+            "source": "Children’s Songbook, 5",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/i-know-my-father-lives?lang=eng"
+          }
+        ],
+        "08": [
+          {
+            "title": "Standing on the Promises",
+            "source": "Hymns—For Home and Church",
+            "url": "https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church/standing-on-the-promises?lang=eng"
+          },
+          {
+            "title": "I Will Follow God’s Plan",
+            "source": "Children’s Songbook, 164–65",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/i-will-follow-gods-plan?lang=eng"
+          },
+          {
+            "title": "Jesus Said Love Everyone",
+            "source": "Children’s Songbook, 61",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/jesus-said-love-everyone?lang=eng"
+          }
+        ],
+        "09": [
+          {
+            "title": "Did Jesus Really Live Again?",
+            "source": "Children’s Songbook, 64",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/did-jesus-really-live-again?lang=eng"
+          },
+          {
+            "title": "I Feel My Savior’s Love",
+            "source": "Children’s Songbook, 74–75",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/i-feel-my-saviors-love?lang=eng"
+          },
+          {
+            "title": "Teach Me to Walk in the Light",
+            "source": "Children’s Songbook, 177",
+            "url": "https://www.churchofjesuschrist.org/study/manual/childrens-songbook/teach-me-to-walk-in-the-light?lang=eng"
+          }
+        ]
+      }
+    }
+  }
+}

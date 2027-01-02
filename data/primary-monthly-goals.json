@@ -8,66 +8,118 @@
         "url": "https://www.churchofjesuschrist.org/study/friend/2027/01/children-and-youth-program-for-children/28-adjustments-to-the-children-and-youth-program-for-children?lang=eng"
       },
       "months": {
-        "01": {
-          "section": "Believe in Jesus Christ",
-          "theme": "Heavenly Father’s Plan Is for Me",
-          "talkAbout": "How can learning about the plan of happiness help me?"
-        },
-        "02": {
-          "section": "Believe in Jesus Christ",
-          "theme": "Heavenly Father Wants Me to Pray to Him",
-          "talkAbout": "How can praying daily help me?"
-        },
-        "03": {
-          "section": "Believe in Jesus Christ",
-          "theme": "Heavenly Father’s Prophets Write His Words in Scripture",
-          "talkAbout": "What am I learning from the scriptures and living prophets?"
-        },
-        "04": {
-          "section": "Belong to Jesus Christ and His Church",
-          "theme": "Heavenly Father Gives Me Commandments Because He Loves Me",
-          "talkAbout": "How can keeping the commandments show my love for Heavenly Father?"
-        },
-        "05": {
-          "section": "Belong to Jesus Christ and His Church",
-          "theme": "Baptism and Confirmation Give Me Access to God’s Blessings",
-          "talkAbout": "What blessings have I received from making a covenant with God?"
-        },
-        "06": {
-          "section": "Belong to Jesus Christ and His Church",
-          "theme": "I Belong to The Church of Jesus Christ of Latter-day Saints",
-          "talkAbout": "As a member of Jesus Christ’s Church, how can I participate?"
-        },
-        "07": {
-          "section": "Belong to Jesus Christ and His Church",
-          "theme": "Jesus Christ Can Strengthen My Family",
-          "talkAbout": "How can I help my family?"
-        },
-        "08": {
-          "section": "Belong to Jesus Christ and His Church",
-          "theme": "I Can Invite Others to Come unto Christ and Feel His Love",
-          "talkAbout": "How can I invite others to help them feel the Savior’s love?"
-        },
-        "09": {
-          "section": "Become More like Jesus Christ",
-          "theme": "Heavenly Father Will Help Me Learn and Grow",
-          "talkAbout": "What talents would I like to develop? What would I like to learn?"
-        },
         "10": {
           "section": "Become More like Jesus Christ",
           "theme": "I Can Show Love for Others by Serving Them",
-          "talkAbout": "How can I show Jesus’s love for others each day?"
+          "talkAbout": "How can I show Jesus’s love for others each day?",
+          "pillar": "Become",
+          "familyIdea": "Plan one simple service project together — baking for a neighbor, raking leaves, or writing thank-you cards — and talk about how Jesus served.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
         },
         "11": {
           "section": "Become More like Jesus Christ",
           "theme": "I Am Blessed by Priesthood Power",
-          "talkAbout": "How can I increase my understanding of God’s power?"
+          "talkAbout": "How can I increase my understanding of God’s power?",
+          "pillar": "Become",
+          "familyIdea": "Share a family story about a time a priesthood blessing, the sacrament, or temple covenants brought peace and strength to your home.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
         },
         "12": {
           "section": "Become More like Jesus Christ",
           "theme": "I Can Prepare to Serve and Worship in the House of the Lord",
-          "talkAbout": "How can I prepare to serve and worship in the temple?"
+          "talkAbout": "How can I prepare to serve and worship in the temple?",
+          "pillar": "Become",
+          "familyIdea": "Take a family walk around temple grounds or put a picture of the temple in your child’s room and talk about preparing to enter the house of the Lord.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "01": {
+          "section": "Believe in Jesus Christ",
+          "theme": "Heavenly Father’s Plan Is for Me",
+          "talkAbout": "How can learning about the plan of happiness help me?",
+          "pillar": "Believe",
+          "familyIdea": "Do the January Friend “Interview Activity” together: let your child interview a parent or grandparent about how Heavenly Father’s plan brings them joy.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/friend/2027/01/children-and-youth-program-for-children/15-heavenly-fathers-plan-is-for-me?lang=eng",
+          "friendLabel": "Open January Friend activity: “Heavenly Father’s Plan Is for Me”"
+        },
+        "02": {
+          "section": "Believe in Jesus Christ",
+          "theme": "Heavenly Father Wants Me to Pray to Him",
+          "talkAbout": "How can praying daily help me?",
+          "pillar": "Believe",
+          "familyIdea": "Start a family prayer jar or bedtime check-in where each child chooses one thing to thank Heavenly Father for and one person to pray for.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "03": {
+          "section": "Believe in Jesus Christ",
+          "theme": "Heavenly Father’s Prophets Write His Words in Scripture",
+          "talkAbout": "What am I learning from the scriptures and living prophets?",
+          "pillar": "Believe",
+          "familyIdea": "Pick one favorite verse from this week’s New Testament reading or a short quote from a living prophet to hang on the fridge all month.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "04": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "Heavenly Father Gives Me Commandments Because He Loves Me",
+          "talkAbout": "How can keeping the commandments show my love for Heavenly Father?",
+          "pillar": "Belong",
+          "familyIdea": "Talk about one commandment your family wants to focus on this month and celebrate moments you notice each other choosing the right.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "05": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "Baptism and Confirmation Give Me Access to God’s Blessings",
+          "talkAbout": "What blessings have I received from making a covenant with God?",
+          "pillar": "Belong",
+          "familyIdea": "Look at family baptism photos or share memories of your child’s baptism (or look ahead to it!) and talk about how the Holy Ghost helps us each week.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "06": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "I Belong to The Church of Jesus Christ of Latter-day Saints",
+          "talkAbout": "As a member of Jesus Christ’s Church, how can I participate?",
+          "pillar": "Belong",
+          "familyIdea": "Invite your child to pick one way to participate at church this month — bearing a simple testimony, singing out in Primary, or welcoming a friend.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "07": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "Jesus Christ Can Strengthen My Family",
+          "talkAbout": "How can I help my family?",
+          "pillar": "Belong",
+          "familyIdea": "Have a secret-helper week at home where each child picks one quiet way to strengthen someone in your family each day.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "08": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "I Can Invite Others to Come unto Christ and Feel His Love",
+          "talkAbout": "How can I invite others to help them feel the Savior’s love?",
+          "pillar": "Belong",
+          "familyIdea": "Let your child pick a friend or neighbor to invite to a Primary activity, a family treat, or a kind note sharing Jesus’s love.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
+        },
+        "09": {
+          "section": "Become More like Jesus Christ",
+          "theme": "Heavenly Father Will Help Me Learn and Grow",
+          "talkAbout": "What talents would I like to develop? What would I like to learn?",
+          "pillar": "Become",
+          "familyIdea": "Help your child choose one new skill or talent to practice for 10 minutes a few times a week, and celebrate their progress at month’s end.",
+          "friendUrl": "https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng",
+          "friendLabel": "Open the Friend magazine for “Following Jesus Together” activities"
         }
+      },
+      "kidsGuide": {
+        "label": "Friend for Kids: “A Program Just for You”",
+        "url": "https://www.churchofjesuschrist.org/study/friend/2027/01/children-and-youth-program-for-children/14-a-program-just-for-you?lang=eng"
       }
     }
   }

@@ -1,0 +1,41 @@
+{
+  "_readme": "Primary Temple & Family History section config. Set wardGoal.active to true and fill title, description, and optional target/progressNote when the Primary presidency sets a Primary-wide temple & family history goal. By default, this section also shows the current month's kids challenge from data/fh-challenges.json (the ward's 2027 Monthly Family History Quest).",
+  "wardGoal": {
+    "active": false,
+    "title": "",
+    "description": "",
+    "target": "",
+    "progressNote": ""
+  },
+  "useWardQuestKids": true,
+  "resources": [
+    {
+      "label": "Bay 6 Monthly Family History Quest",
+      "description": "See our ward’s monthly family history challenge and printable kids’ sheets.",
+      "url": "../temple-and-family-history/quest/",
+      "internal": true,
+      "usageId": "primary:tfh-quest"
+    },
+    {
+      "label": "My Family: Stories That Bring Us Together",
+      "description": "The official Church booklet to help kids record family stories and photos.",
+      "url": "https://www.churchofjesuschrist.org/topics/family-history/my-family-booklet?lang=eng",
+      "internal": false,
+      "usageId": "primary:tfh-my-family-booklet"
+    },
+    {
+      "label": "Help Gather Israel · Family History for Children",
+      "description": "Kid-friendly printables, bingo, detective games, and interview sheets.",
+      "url": "https://www.helpgatherisrael.org/family-history-for-children",
+      "internal": false,
+      "usageId": "primary:tfh-hgi-kids"
+    },
+    {
+      "label": "Bay 6 Temple & Family History Page",
+      "description": "Ward Temple Night dates, temple prep, and family history helpers.",
+      "url": "../temple-and-family-history/",
+      "internal": true,
+      "usageId": "primary:tfh-ward-page"
+    }
+  ]
+}

@@ -34,6 +34,7 @@
       "end": "2027-01-03",
       "title": "Be It unto Me According to Thy Word",
       "scriptures": "Matthew 1; Luke 1",
+      "summary": "The faith of Mary and Elisabeth",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/01?lang=eng"
     },
     {
@@ -41,6 +42,7 @@
       "end": "2027-01-10",
       "title": "We Have Come to Worship Him",
       "scriptures": "Matthew 2; Luke 2",
+      "summary": "The events surrounding the birth of Jesus Christ",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/02?lang=eng"
     },
     {
@@ -48,6 +50,7 @@
       "end": "2027-01-17",
       "title": "We Have Found the Messiah",
       "scriptures": "John 1",
+      "summary": "John’s testimony of the divine mission of Jesus Christ",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/03?lang=eng"
     },
     {
@@ -55,6 +58,7 @@
       "end": "2027-01-24",
       "title": "Prepare Ye the Way of the Lord",
       "scriptures": "Matthew 3; Mark 1; Luke 3",
+      "summary": "The ministry of John the Baptist and the baptism of Jesus Christ",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/04?lang=eng"
     },
     {
@@ -62,6 +66,7 @@
       "end": "2027-01-31",
       "title": "The Spirit of the Lord Is upon Me",
       "scriptures": "Matthew 4; Luke 4–5",
+      "summary": "The divine mission of Jesus Christ to make our divine potential possible",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/05?lang=eng"
     },
     {
@@ -69,6 +74,7 @@
       "end": "2027-02-07",
       "title": "Ye Must Be Born Again",
       "scriptures": "John 2–4",
+      "summary": "Jesus teaches Nicodemus and the Samaritan woman about being born again and about living water",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/06?lang=eng"
     },
     {
@@ -76,6 +82,7 @@
       "end": "2027-02-14",
       "title": "Blessed Are Ye",
       "scriptures": "Matthew 5; Luke 6",
+      "summary": "Jesus teaches the Beatitudes",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/07?lang=eng"
     },
     {
@@ -83,6 +90,7 @@
       "end": "2027-02-21",
       "title": "He Taught Them as One Having Authority",
       "scriptures": "Matthew 6–7",
+      "summary": "Jesus continues the Sermon on the Mount",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/08?lang=eng"
     },
     {
@@ -90,6 +98,7 @@
       "end": "2027-02-28",
       "title": "Thy Faith Hath Saved Thee",
       "scriptures": "Matthew 8; Mark 2–4; Luke 7",
+      "summary": "Jesus Christ’s power to heal both physically and spiritually",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/09?lang=eng"
     },
     {
@@ -97,6 +106,7 @@
       "end": "2027-03-07",
       "title": "These Twelve Jesus Sent Forth",
       "scriptures": "Matthew 9–10; Mark 5; Luke 9",
+      "summary": "Christ calls twelve Apostles as His special witnesses",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/10?lang=eng"
     },
     {
@@ -104,6 +114,7 @@
       "end": "2027-03-14",
       "title": "I Will Give You Rest",
       "scriptures": "Matthew 11–12; Luke 11",
+      "summary": "Christ invites us to come unto Him and find rest",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/11?lang=eng"
     },
     {
@@ -111,13 +122,15 @@
       "end": "2027-03-21",
       "title": "What Is the Kingdom of God Like?",
       "scriptures": "Matthew 13; Luke 8; 13",
+      "summary": "Christ’s parables can help us understand God’s kingdom if we have ears to hear.",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/12?lang=eng"
     },
     {
       "start": "2027-03-22",
       "end": "2027-03-28",
       "title": "O Grave, Where Is Thy Victory?",
-      "scriptures": "Easter",
+      "scriptures": "Easter Week",
+      "summary": "Through His sacrifice and Resurrection, Jesus Christ delivers us from sin and death.",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/14?lang=eng"
     },
     {
@@ -125,6 +138,7 @@
       "end": "2027-04-04",
       "title": "Be Not Afraid",
       "scriptures": "Matthew 14; Mark 6; John 5–6",
+      "summary": "If we have faith in Christ, He can empower us to do wonderful things",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/13?lang=eng"
     },
     {
@@ -132,6 +146,7 @@
       "end": "2027-04-11",
       "title": "Thou Art the Christ",
       "scriptures": "Matthew 15–17; Mark 7–9",
+      "summary": "Peter’s testimony that Jesus is the Christ came from the Father.",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/15?lang=eng"
     },
     {
@@ -139,7 +154,297 @@
       "end": "2027-04-18",
       "title": "What Shall I Do to Inherit Eternal Life?",
       "scriptures": "Matthew 18; Luke 10",
+      "summary": "The Lord teaches us how to inherit eternal life.",
       "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/16?lang=eng"
+    },
+    {
+      "start": "2027-04-19",
+      "end": "2027-04-25",
+      "title": "I Am the Good Shepherd",
+      "scriptures": "John 7–10",
+      "summary": "We can know Jesus is the Christ if we hear His voice.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/17?lang=eng"
+    },
+    {
+      "start": "2027-04-26",
+      "end": "2027-05-02",
+      "title": "Rejoice with Me; for I Have Found My Sheep Which Was Lost",
+      "scriptures": "Luke 12–17; John 11",
+      "summary": "We all need rescuing, and we can all participate in the rescue.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/18?lang=eng"
+    },
+    {
+      "start": "2027-05-03",
+      "end": "2027-05-09",
+      "title": "What Lack I Yet?",
+      "scriptures": "Matthew 19–20; Mark 10; Luke 18",
+      "summary": "The Lord can teach us what we can personally do to draw closer to Him.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/19?lang=eng"
+    },
+    {
+      "start": "2027-05-10",
+      "end": "2027-05-16",
+      "title": "Behold, Thy King Cometh",
+      "scriptures": "Matthew 21–23; Mark 11; Luke 19–20; John 12",
+      "summary": "Not only did Christ triumphantly enter Jerusalem; He triumphantly enters our own hearts.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/20?lang=eng"
+    },
+    {
+      "start": "2027-05-17",
+      "end": "2027-05-23",
+      "title": "The Son of Man Shall Come",
+      "scriptures": "Joseph Smith—Matthew 1; Matthew 24–25; Mark 12–13; Luke 21",
+      "summary": "Trying times come before the Second Coming, but Christ offers us His peace through it all.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/21?lang=eng"
+    },
+    {
+      "start": "2027-05-24",
+      "end": "2027-05-30",
+      "title": "In Remembrance",
+      "scriptures": "Matthew 26; Mark 14; John 13",
+      "summary": "The Savior gave us the sacrament as a way to remember Him and to renew our covenants with Him.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/22?lang=eng"
+    },
+    {
+      "start": "2027-05-31",
+      "end": "2027-06-06",
+      "title": "Continue Ye in My Love",
+      "scriptures": "John 14–17",
+      "summary": "If we keep the Savior’s commandments, we will “abide in [His] love.”",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/23?lang=eng"
+    },
+    {
+      "start": "2027-06-07",
+      "end": "2027-06-13",
+      "title": "Not My Will, but Thine, Be Done",
+      "scriptures": "Luke 22; John 18",
+      "summary": "We did not witness Christ’s sacrifice in the garden, but we can be witnesses of His atoning power.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/24?lang=eng"
+    },
+    {
+      "start": "2027-06-14",
+      "end": "2027-06-20",
+      "title": "It Is Finished",
+      "scriptures": "Matthew 27; Mark 15; Luke 23; John 19",
+      "summary": "Christ is our perfect example of personal sacrifice.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/25?lang=eng"
+    },
+    {
+      "start": "2027-06-21",
+      "end": "2027-06-27",
+      "title": "He Is Risen",
+      "scriptures": "Matthew 28; Mark 16; Luke 24; John 20–21",
+      "summary": "Because Christ was resurrected, we all will be too.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/26?lang=eng"
+    },
+    {
+      "start": "2027-06-28",
+      "end": "2027-07-04",
+      "title": "Ye Shall Be Witnesses unto Me",
+      "scriptures": "Acts 1–5",
+      "summary": "Prophets and apostles lead Christ’s Church under His guidance.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/27?lang=eng"
+    },
+    {
+      "start": "2027-07-05",
+      "end": "2027-07-11",
+      "title": "What Wilt Thou Have Me to Do?",
+      "scriptures": "Acts 6–9",
+      "summary": "God knows our hearts and can change us to be instruments in His hands.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/28?lang=eng"
+    },
+    {
+      "start": "2027-07-12",
+      "end": "2027-07-18",
+      "title": "The Word of God Grew and Multiplied",
+      "scriptures": "Acts 10–15",
+      "summary": "The Church of Jesus Christ is for all people, and He leads it through His prophets and apostles.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/29?lang=eng"
+    },
+    {
+      "start": "2027-07-19",
+      "end": "2027-07-25",
+      "title": "The Lord Had Called Us for to Preach the Gospel",
+      "scriptures": "Acts 16–21",
+      "summary": "Modern prophets and apostles continue to fulfill the Savior’s commission, and we can too.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/30?lang=eng"
+    },
+    {
+      "start": "2027-07-26",
+      "end": "2027-08-01",
+      "title": "Be of Good Cheer … : Thou Hast Testified of Me",
+      "scriptures": "Acts 22–28",
+      "summary": "The gospel of Jesus Christ is a gospel of joy.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/31?lang=eng"
+    },
+    {
+      "start": "2027-08-02",
+      "end": "2027-08-08",
+      "title": "The Power of God unto Salvation",
+      "scriptures": "Romans 1–6",
+      "summary": "We need not be ashamed of the gospel of Christ, for it’s through Him that we gain salvation.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/32?lang=eng"
+    },
+    {
+      "start": "2027-08-09",
+      "end": "2027-08-15",
+      "title": "Overcome Evil with Good",
+      "scriptures": "Romans 7–16",
+      "summary": "Despite the trials and temptations of this life, Christ can give us power to overcome sin and disappointment.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/33?lang=eng"
+    },
+    {
+      "start": "2027-08-16",
+      "end": "2027-08-22",
+      "title": "Be Perfectly Joined Together",
+      "scriptures": "1 Corinthians 1–7",
+      "summary": "Preparing ourselves to receive truth includes eliminating contention in our lives.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/34?lang=eng"
+    },
+    {
+      "start": "2027-08-23",
+      "end": "2027-08-29",
+      "title": "Ye Are the Body of Christ",
+      "scriptures": "1 Corinthians 8–13",
+      "summary": "All members of the Church are unified and needed.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/35?lang=eng"
+    },
+    {
+      "start": "2027-08-30",
+      "end": "2027-09-05",
+      "title": "In Christ Shall All Be Made Alive",
+      "scriptures": "1 Corinthians 14–16",
+      "summary": "Because Jesus Christ was resurrected, we have hope for an eternal life of joy.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/36?lang=eng"
+    },
+    {
+      "start": "2027-09-06",
+      "end": "2027-09-12",
+      "title": "Be Ye Reconciled to God",
+      "scriptures": "2 Corinthians 1–7",
+      "summary": "Through Jesus Christ we can be forgiven of our sins and reconciled to God.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/37?lang=eng"
+    },
+    {
+      "start": "2027-09-13",
+      "end": "2027-09-19",
+      "title": "God Loveth a Cheerful Giver",
+      "scriptures": "2 Corinthians 8–13",
+      "summary": "Becoming Christlike includes cheerfully giving our time and resources to those in need.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/38?lang=eng"
+    },
+    {
+      "start": "2027-09-20",
+      "end": "2027-09-26",
+      "title": "Walk in the Spirit",
+      "scriptures": "Galatians",
+      "summary": "If we live according to Jesus Christ’s gospel, He will “[make] us free.”",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/39?lang=eng"
+    },
+    {
+      "start": "2027-09-27",
+      "end": "2027-10-03",
+      "title": "Gather Together in One All Things in Christ",
+      "scriptures": "Ephesians",
+      "summary": "We live in what Paul called the “dispensation of the fulness of times.”",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/40?lang=eng"
+    },
+    {
+      "start": "2027-10-04",
+      "end": "2027-10-10",
+      "title": "I Can Do All Things through Christ Which Strengtheneth Me",
+      "scriptures": "Philippians; Colossians",
+      "summary": "We can find peace and joy in Christ, even during our trials.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/41?lang=eng"
+    },
+    {
+      "start": "2027-10-11",
+      "end": "2027-10-17",
+      "title": "Perfect That Which Is Lacking in Your Faith",
+      "scriptures": "1 and 2 Thessalonians",
+      "summary": "No matter where we are spiritually, we can always improve and perfect what’s lacking in our faith.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/42?lang=eng"
+    },
+    {
+      "start": "2027-10-18",
+      "end": "2027-10-24",
+      "title": "Be Thou an Example of the Believers",
+      "scriptures": "1 and 2 Timothy; Titus; Philemon",
+      "summary": "Paul’s caring counsel to his beloved fellow Saints.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/43?lang=eng"
+    },
+    {
+      "start": "2027-10-25",
+      "end": "2027-10-31",
+      "title": "Come Boldly unto the Throne of Grace",
+      "scriptures": "Hebrews 1–6",
+      "summary": "Conversion means making Jesus Christ the center of our worship and our lives.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/44?lang=eng"
+    },
+    {
+      "start": "2027-11-01",
+      "end": "2027-11-07",
+      "title": "An High Priest of Good Things to Come",
+      "scriptures": "Hebrews 7–13",
+      "summary": "Ordinances of the priesthood point us to Jesus Christ.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/45?lang=eng"
+    },
+    {
+      "start": "2027-11-08",
+      "end": "2027-11-14",
+      "title": "Be Ye Doers of the Word, and Not Hearers Only",
+      "scriptures": "James",
+      "summary": "Faith includes not only hearing and believing but also doing.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/46?lang=eng"
+    },
+    {
+      "start": "2027-11-15",
+      "end": "2027-11-21",
+      "title": "Rejoice with Joy Unspeakable and Full of Glory",
+      "scriptures": "1 and 2 Peter",
+      "summary": "Jesus Christ offers joy during times of trial and suffering.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/47?lang=eng"
+    },
+    {
+      "start": "2027-11-22",
+      "end": "2027-11-28",
+      "title": "God Is Love",
+      "scriptures": "1–3 John; Jude",
+      "summary": "Apostles witness of Jesus Christ’s love, and they invite us to gain our own witness.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/48?lang=eng"
+    },
+    {
+      "start": "2027-11-29",
+      "end": "2027-12-05",
+      "title": "Glory, and Power, Be unto … the Lamb for Ever",
+      "scriptures": "Revelation 1–5",
+      "summary": "Jesus Christ and His followers will triumph over Satan, sin, and worldliness.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/49?lang=eng"
+    },
+    {
+      "start": "2027-12-06",
+      "end": "2027-12-12",
+      "title": "They Overcame … by the Blood of the Lamb",
+      "scriptures": "Revelation 6–14",
+      "summary": "We can triumph over Satan through the power of Jesus Christ.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/50?lang=eng"
+    },
+    {
+      "start": "2027-12-13",
+      "end": "2027-12-19",
+      "title": "He That Overcometh Shall Inherit All Things",
+      "scriptures": "Revelation 15–22",
+      "summary": "With the Savior’s help, we can prepare for His glorious Second Coming.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/51?lang=eng"
+    },
+    {
+      "start": "2027-12-20",
+      "end": "2027-12-26",
+      "title": "Good Tidings of Great Joy",
+      "scriptures": "Christmas",
+      "summary": "The birth of Jesus Christ was a pivotal moment foretold by prophets from the beginning and celebrated to the present.",
+      "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/52?lang=eng"
     }
-  ]
+  ],
+  "_updated": "2027-01-01"
 }

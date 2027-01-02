@@ -1,143 +1,581 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Primary · Farmington Bay 6th Ward</title>
 <meta name="theme-color" content="#005175">
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/cover-favicon-32.png?v=cover1">
 <style>
-  :root { --ink:#2b2420; --soft:#6d625a; --bg:#faf6f0; --card:#fff; --line:#e8dfd3; --accent:#005175; --navy:#005175; --gold:#c9a24a; }
+  :root {
+    --ink:#2b2420; --soft:#655950; --bg:#faf6f0; --card:#ffffff;
+    --line:#e8dfd3; --accent:#005175; --navy:#005175; --navy-deep:#003a55;
+    --gold:#c9a24a; --gold-soft:#f8f0dc; --gold-ink:#7a5b14;
+    --tint:#eef5f8; --tint-border:#cfe1ea; --ok:#1d6b45;
+  }
   * { box-sizing:border-box; }
-  html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  header { background:linear-gradient(160deg,#005175,#003a55); color:#fff; padding:18px 20px 30px; text-align:center; border-bottom-left-radius:22px; border-bottom-right-radius:22px; border-bottom:4px solid var(--gold); }
-  header .back { display:block; text-align:left; color:#e2c47a; text-decoration:none; font-size:14px; margin-bottom:10px; }
-  header svg { width:120px; height:120px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
-  header .ward { font:600 13px/1 Georgia, serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin-top:12px; }
-  header h1 { font:400 28px/1.15 Georgia, serif; margin:8px 0 4px; }
-  header .theme { font:italic 20px/1.3 Georgia, serif; color:#e2c47a; }
-  header p { margin:12px auto 0; max-width:30em; font:italic 15px/1.45 Georgia, serif; opacity:.92; }
-  header cite { display:block; font-style:normal; font-size:12px; opacity:.75; margin-top:4px; }
-  main { max-width:560px; margin:0 auto; padding:18px 14px 30px; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; box-shadow:0 1px 2px rgba(59,47,42,.06); }
-  section h2 { font:italic 400 21px/1.2 Georgia, serif; margin:0 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .ph { font:700 10.5px/1 -apple-system, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#8a6d22; background:#f6ecd2; border:1px dashed #c9a24a; border-radius:999px; padding:4px 8px; }
-  .note { color:var(--soft); font-size:14px; margin:0 0 6px; }
-  ul { list-style:none; padding:0; margin:0; } li { padding:9px 0; border-top:1px solid var(--line); font-size:14.5px; }
-  li span { color:var(--soft); } .dim { color:#b3a89d; }
-  .btn { display:inline-block; padding:10px 14px; border-radius:12px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:15px; margin:6px 6px 0 0; }
-  .btn.off { background:#e6e1da; color:#8b8178; }
-  a.res { display:block; color:var(--accent); text-decoration:none; padding:9px 0; border-top:1px solid var(--line); font-size:15px; }
-  .ev { display:flex; gap:12px; border-top:1px solid var(--line); padding:12px 0; } .ev[hidden] { display:none; }
+  html { scroll-behavior:smooth; }
+  html, body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Hero Header */
+  header.hero-wrap {
+    background:linear-gradient(160deg,#005880 0%, #003a55 100%);
+    color:#fff; padding:22px 20px 28px; text-align:center;
+    border-bottom-left-radius:24px; border-bottom-right-radius:24px;
+    border-bottom:4px solid var(--gold);
+    box-shadow:0 6px 20px rgba(0,40,62,.16);
+  }
+  header.hero-wrap .back { display:block; text-align:left; color:#e2c47a; text-decoration:none; font-size:14px; margin-bottom:10px; }
+  header.hero-wrap svg.hero { width:108px; height:108px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+  header.hero-wrap .ward { font:600 12.5px/1 Georgia, serif; letter-spacing:.15em; text-transform:uppercase; opacity:.88; margin-top:10px; }
+  header.hero-wrap h1 { font:400 30px/1.15 Georgia, serif; margin:6px 0 4px; }
+  header.hero-wrap .theme { font:italic 19px/1.3 Georgia, serif; color:#f0d48a; }
+  header.hero-wrap .pillars {
+    display:inline-flex; align-items:center; gap:8px; margin-top:10px;
+    padding:5px 14px; border-radius:999px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(240,212,138,.45);
+    font:600 12px/1 -apple-system, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#f6e2a8;
+  }
+  header.hero-wrap .pillars i { font-style:normal; opacity:.6; }
+  header.hero-wrap .month-pill {
+    display:block; margin:12px auto 0; max-width:26em;
+    font:600 13.5px/1.3 -apple-system, sans-serif; color:#d8ecf5;
+  }
+  header.hero-wrap p.scripture { margin:10px auto 0; max-width:28em; font:italic 14.5px/1.45 Georgia, serif; opacity:.92; }
+  header.hero-wrap cite { display:block; font-style:normal; font-size:12px; opacity:.78; margin-top:3px; }
+  .hero-actions { margin-top:14px; display:flex; justify-content:center; flex-wrap:wrap; gap:8px; }
+  .share-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:42px; padding:8px 16px; border-radius:999px; border:1.5px solid #e2c47a;
+    background:rgba(201,162,74,.18); color:#fff; font:600 14px/1 -apple-system, sans-serif;
+    cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s, background .15s;
+  }
+  .share-btn:hover { background:rgba(201,162,74,.32); }
+  .share-btn:active { transform:scale(.97); }
+  .share-btn svg { width:16px; height:16px; flex-shrink:0; }
+  .share-btn.solid { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .share-btn.solid:hover { background:var(--navy-deep); }
+  .share-toast {
+    display:block; margin-top:8px; font-size:13px; font-weight:600;
+    color:#f6e2a8; min-height:1.2em;
+  }
+  .share-toast.ink { color:var(--ok); }
+
+  /* Sticky In-Page Jump Menu */
+  nav.jump-bar {
+    position:sticky; top:calc(66px + env(safe-area-inset-top)); z-index:65;
+    background:rgba(250,246,240,.96); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 2px 8px rgba(43,36,32,.06);
+  }
+  nav.jump-bar[hidden] { display:none; }
+  nav.jump-bar .jump-inner {
+    max-width:600px; margin:0 auto; padding:8px 12px;
+    display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  nav.jump-bar .jump-inner::-webkit-scrollbar { display:none; }
+  nav.jump-bar a {
+    flex:0 0 auto; display:inline-flex; align-items:center;
+    padding:7px 12px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--navy); text-decoration:none;
+    font:600 13px/1 -apple-system, sans-serif; white-space:nowrap;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  nav.jump-bar a:hover, nav.jump-bar a.active {
+    background:var(--navy); color:#fff; border-color:var(--navy);
+  }
+
+  /* Main Container & Cards */
+  main { max-width:600px; margin:0 auto; padding:14px 14px 36px; }
+  section {
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:18px; margin:14px 0;
+    box-shadow:0 2px 6px rgba(59,47,42,.05);
+    scroll-margin-top:calc(126px + env(safe-area-inset-top));
+  }
+  section[hidden] { display:none; }
+  section h2 {
+    font:italic 400 22px/1.2 Georgia, serif; margin:0 0 10px;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; color:var(--ink);
+  }
+  h2.ih .badge { flex:0 0 40px; width:40px; height:40px; }
+  h2.ih .ht { flex:1 1 11em; min-width:0; }
+
+  .eyebrow {
+    display:inline-flex; align-items:center; gap:6px;
+    font:700 11px/1 -apple-system, sans-serif; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--gold-ink); background:var(--gold-soft); border:1px solid #e3c987;
+    border-radius:999px; padding:5px 10px; margin-bottom:10px;
+  }
+  .eyebrow.blue { color:var(--navy); background:var(--tint); border-color:var(--tint-border); }
+  .note { color:var(--soft); font-size:14.5px; margin:0 0 10px; }
+  .small-note { color:var(--soft); font-size:13px; margin:10px 0 0; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { padding:10px 0; border-top:1px solid var(--line); font-size:14.5px; }
+  li span { color:var(--soft); }
+
+  /* Buttons & Resource Links */
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:10px 16px; border-radius:12px; background:var(--navy); color:#fff;
+    text-decoration:none; font-weight:600; font-size:14.5px; margin:6px 6px 0 0;
+    border:0; cursor:pointer; min-height:44px;
+  }
+  .btn:hover { background:var(--navy-deep); }
+  .btn.gold { background:var(--gold); color:#231b0b; }
+  .btn.gold:hover { background:#b9923a; }
+  .btn.alt { background:var(--tint); color:var(--navy); border:1px solid var(--tint-border); }
+  .btn.alt:hover { background:#dfeef5; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn-row .btn { margin:0; }
+
+  a.res {
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    color:var(--accent); text-decoration:none; padding:11px 0;
+    border-top:1px solid var(--line); font-size:15px; font-weight:500;
+  }
+  a.res:hover { text-decoration:underline; }
+  a.res small { display:block; color:var(--soft); font-weight:400; font-size:13px; margin-top:2px; }
+  a.res .chev { flex:0 0 auto; font-size:18px; color:var(--gold); font-weight:700; }
+
+  /* 1. This Month's Goal Card */
+  #this-months-goal { border-top:4px solid var(--gold); background:linear-gradient(180deg, #fffdf8 0%, #ffffff 42%); }
+  .goal-month { color:var(--soft); font-size:13.5px; font-weight:600; margin:0 0 6px; }
+  .goal-theme { font:400 23px/1.22 Georgia, serif; color:var(--accent); margin:0 0 12px; }
+  .talk-box {
+    background:var(--tint); border-left:4px solid var(--navy); border-radius:0 12px 12px 0;
+    padding:12px 14px; margin:0 0 12px;
+  }
+  .talk-box .talk-label { font:700 11px/1 -apple-system, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); margin-bottom:4px; }
+  .talk-box .talk-q { font:600 16px/1.35 Georgia, serif; color:var(--ink); margin:0; }
+  .goal-parent { margin:0 0 10px; font-size:14.5px; font-weight:600; color:var(--ink); }
+  .family-idea {
+    background:var(--gold-soft); border:1px solid #ead8a8; border-radius:12px;
+    padding:11px 13px; margin:0 0 12px; font-size:14px; line-height:1.45;
+  }
+  .family-idea strong { color:var(--gold-ink); }
+
+  /* 2. Articles of Faith · Temple Ring Challenge */
+  #articles-of-faith {
+    border:1.5px solid #d8b96a;
+    background:linear-gradient(145deg, #fffbf0 0%, #f4f9fc 100%);
+  }
+  .ring-banner {
+    display:flex; align-items:center; gap:14px; margin-bottom:10px;
+  }
+  .ring-icon {
+    flex:0 0 54px; width:54px; height:54px; border-radius:16px;
+    background:linear-gradient(145deg,#005175,#003a55);
+    border:2px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 10px rgba(0,58,85,.18);
+  }
+  .ring-icon svg { width:34px; height:34px; }
+  .ring-banner h2 { margin:0; font-size:21px; }
+  .ring-sub { margin:2px 0 0; font-size:13.5px; color:var(--soft); font-weight:500; }
+
+  /* 3. Valiant & Primary Activities */
+  .ev { display:flex; gap:12px; border-top:1px solid var(--line); padding:12px 0; align-items:flex-start; }
+  .ev[hidden] { display:none; }
+  .ev-date {
+    flex:0 0 52px; text-align:center; border-radius:12px;
+    background:var(--tint); border:1px solid var(--tint-border); padding:6px 4px;
+  }
+  .ev-date .mo { display:block; font:700 10.5px/1 -apple-system, sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--navy); }
+  .ev-date .dy { display:block; font:700 20px/1.15 Georgia, serif; color:var(--ink); }
+  .ev-date .wk { display:block; font:600 10.5px/1 -apple-system, sans-serif; color:var(--soft); margin-top:2px; }
+  .evtx { flex:1; min-width:0; }
+  .evtx b { display:block; font-size:15.5px; line-height:1.25; }
+  .evtx small { display:block; color:var(--soft); font-size:13px; margin-top:2px; }
+  .ev-tag {
+    display:inline-block; margin-top:4px; padding:2px 8px; border-radius:999px;
+    font:700 10.5px/1.3 -apple-system, sans-serif; letter-spacing:.04em; text-transform:uppercase;
+    background:var(--gold-soft); color:var(--gold-ink);
+  }
+  .ev-tag.all { background:var(--tint); color:var(--navy); }
+  .when { margin:4px 0 0; font-weight:600; color:var(--accent); font-size:13.5px; }
+  .where { margin:2px 0 0; font-size:13px; color:var(--soft); }
   .thumb { flex:0 0 84px; } .thumb img { width:84px; height:110px; object-fit:cover; border-radius:10px; border:1px solid var(--line); display:block; }
-  .evtx { flex:1; min-width:0; } .evtx b { display:block; font-size:16px; line-height:1.25; } .evtx small { display:block; color:var(--soft); font-size:13px; margin-top:2px; }
-  .when { margin:6px 0 0; font-weight:600; color:var(--accent); font-size:14px; } .where { margin:2px 0 8px; font-size:13.5px; }
-  .acts { display:flex; flex-wrap:wrap; gap:6px; } .acts .btn { margin:0; padding:7px 11px; font-size:13.5px; border-radius:10px; } .btn.alt { background:#e3eef4; color:var(--navy); }
-  .empty, .more { color:var(--soft); font-size:14px; margin:8px 0 0; } .empty a, .more a { color:var(--accent); }
-  footer { text-align:center; color:var(--soft); font-size:11.5px; padding:8px 20px 36px; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#f3ece4; --soft:#bfb2a5; --bg:#1d1916; --card:#27211d; --line:#3a312a; --accent:#8cc8e6; } .ph { background:#3a301c; color:#e2c47a; } }
-  .pc li { display:flex; align-items:center; gap:10px; } .pc .who { flex:1; min-width:0; } .pc .who b { display:block; font-size:15.5px; } .pc .who span { font-size:13px; }
-  .pc .txt { margin:0; padding:8px 14px; font-size:14px; border-radius:10px; } .pc .gap { color:#8a6d22; font-style:italic; }
-h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width:40px;height:40px}
-  h2.ih .ht { flex:1 1 12em; min-width:0; }
-  .pc li { padding:12px 0; } .pc .who b { font-size:17px; line-height:1.25; } .pc .who span { display:block; font-size:14px; color:var(--soft); margin-top:2px; }
-  .pc .txt { min-height:44px; min-width:72px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; }
-  .pc .txtall { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:12px 0 2px; font-size:16px; }
-.bd .bdlist li{display:flex;justify-content:space-between} .bd .bdlist li b{font-weight:600} .bd .bdlist li span{font-variant-numeric:tabular-nums}
-  #this-months-goal { border-top:3px solid var(--gold); }
-  #this-months-goal[hidden] { display:none; }
-  #goal-resource[hidden] { display:none; }
-  #this-months-goal .goal-month { color:var(--soft); font-size:13px; font-weight:600; margin:0 0 10px; }
-  #this-months-goal .goal-theme { font:400 21px/1.25 Georgia, serif; color:var(--accent); margin:0 0 12px; }
-  #this-months-goal .goal-question { margin:0 0 10px; font-size:16px; }
-  #this-months-goal .goal-parent { margin:0; font-size:14.5px; }
-</style><script src="../../nav.js" defer></script><script src="../../usage.js" defer></script><script src="classes.js?v=20261030b" defer></script></head><body>
-<header>
+  .acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .acts .btn { margin:0; padding:7px 11px; font-size:13.5px; border-radius:10px; min-height:36px; }
+  .empty, .more { color:var(--soft); font-size:14px; margin:10px 0 0; }
+  .empty a, .more a { color:var(--accent); font-weight:600; }
+
+  /* 4. Come, Follow Me for Kids */
+  .cfm-week-card {
+    background:var(--tint); border:1px solid var(--tint-border); border-radius:14px;
+    padding:14px 16px; margin:8px 0 12px;
+  }
+  .cfm-dates { font:700 12px/1 -apple-system, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--navy); }
+  .cfm-title { font:400 20px/1.25 Georgia, serif; color:var(--ink); margin:5px 0 4px; }
+  .cfm-scriptures { font:600 14.5px/1.3 -apple-system, sans-serif; color:var(--accent); margin:0 0 6px; }
+  .cfm-summary { font-size:14px; color:var(--soft); margin:0 0 10px; }
+
+  /* 5. Songs We're Learning */
+  .song-list { display:flex; flex-direction:column; gap:8px; margin:8px 0 10px; }
+  .song-item {
+    display:flex; align-items:center; gap:12px; padding:11px 12px;
+    border:1px solid var(--line); border-radius:13px; background:var(--bg);
+    text-decoration:none; color:var(--ink); transition:border-color .15s, background .15s;
+  }
+  .song-item:hover { border-color:var(--gold); background:#fffdf7; }
+  .song-note-icon {
+    flex:0 0 38px; width:38px; height:38px; border-radius:10px;
+    background:var(--navy); color:#f0d48a; display:flex; align-items:center; justify-content:center;
+    font-size:18px; font-weight:700;
+  }
+  .song-meta { flex:1; min-width:0; }
+  .song-meta b { display:block; font-size:15.5px; line-height:1.25; color:var(--ink); }
+  .song-meta span { display:block; font-size:13px; color:var(--soft); margin-top:2px; }
+  .song-go { flex:0 0 auto; font:600 13px/1 -apple-system, sans-serif; color:var(--accent); white-space:nowrap; }
+
+  /* 6. Temple & Family History */
+  .tfh-quest-box {
+    background:#f4f9f6; border:1px solid #cce3d6; border-left:4px solid #1d6b45;
+    border-radius:0 14px 14px 0; padding:13px 15px; margin:8px 0 12px;
+  }
+  .tfh-quest-box .q-kicker { font:700 11px/1 -apple-system, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#1d6b45; }
+  .tfh-quest-box h3 { font:400 19px/1.25 Georgia, serif; margin:5px 0 8px; color:var(--ink); }
+  .tfh-steps { list-style:disc; padding-left:18px; margin:0 0 10px; }
+  .tfh-steps li { border:0; padding:3px 0; font-size:14px; color:var(--ink); }
+
+  /* 7. What's New in 2027 */
+  .pillars-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0 12px; }
+  .pillar-chip {
+    text-align:center; padding:10px 6px; border-radius:12px;
+    background:var(--tint); border:1px solid var(--tint-border);
+  }
+  .pillar-chip b { display:block; font:600 15px/1.2 Georgia, serif; color:var(--navy); }
+  .pillar-chip span { display:block; font-size:11.5px; color:var(--soft); margin-top:3px; line-height:1.25; }
+  .highlights { list-style:none; padding:0; margin:6px 0 10px; }
+  .highlights li { padding:7px 0; border-top:1px solid var(--line); font-size:14px; }
+  .highlights li b { color:var(--navy); }
+
+  /* Expandable Details */
+  details.peek { margin-top:10px; border-top:1px solid var(--line); padding-top:10px; }
+  details.peek summary {
+    cursor:pointer; font:600 14px/1.3 -apple-system, sans-serif; color:var(--accent);
+    list-style:none; display:flex; align-items:center; justify-content:space-between;
+  }
+  details.peek summary::-webkit-details-marker { display:none; }
+  details.peek summary::after { content:"▾"; font-size:15px; color:var(--gold); transition:transform .15s; }
+  details.peek[open] summary::after { transform:rotate(180deg); }
+  .year-list { margin-top:8px; }
+  .year-list li { padding:7px 8px; border-radius:8px; border-top:1px solid var(--line); font-size:13.5px; }
+  .year-list li.is-now { background:var(--gold-soft); border-color:#e3c987; }
+  .year-list li strong { color:var(--navy); }
+
+  /* Presidency & Birthdays */
+  .pc li { display:flex; align-items:center; gap:10px; padding:11px 0; }
+  .pc .who { flex:1; min-width:0; }
+  .pc .who b { display:block; font-size:16.5px; line-height:1.25; }
+  .pc .who span { display:block; font-size:13.5px; color:var(--soft); margin-top:2px; }
+  .bd .bdlist li { display:flex; justify-content:space-between; padding:8px 0; }
+  .bd .bdlist li b { font-weight:600; }
+  .bd .bdlist li span { font-variant-numeric:tabular-nums; color:var(--soft); }
+
+  .share-card {
+    margin-top:14px; padding:14px; border-radius:14px;
+    background:var(--gold-soft); border:1px solid #e3c987;
+  }
+  .share-card b { display:block; font-size:15px; color:var(--ink); margin-bottom:4px; }
+  .share-card p { margin:0 0 10px; font-size:13.5px; color:var(--soft); }
+  .share-url {
+    display:block; font:600 12.5px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color:var(--navy); background:#fff; border:1px solid var(--line); border-radius:8px;
+    padding:7px 10px; margin-bottom:10px; word-break:break-all;
+  }
+
+  footer { text-align:center; color:var(--soft); font-size:12px; padding:10px 20px 40px; }
+
+  @media (min-width:720px) {
+    main { max-width:680px; }
+    nav.jump-bar .jump-inner { max-width:960px; justify-content:center; flex-wrap:wrap; }
+    header.hero-wrap { padding:26px 24px 32px; }
+    section { padding:22px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#f3ece4; --soft:#bfb2a5; --bg:#1a1614; --card:#25201c;
+      --line:#3a312a; --accent:#8cc8e6; --navy:#1f7aa6; --navy-deep:#155a7c;
+      --gold:#d8b35a; --gold-soft:#342b19; --gold-ink:#f0d48a;
+      --tint:#1e2e37; --tint-border:#2d4756; --ok:#6fd19c;
+    }
+    nav.jump-bar { background:rgba(26,22,20,.95); }
+    #this-months-goal { background:linear-gradient(180deg, #2b2419 0%, #25201c 45%); }
+    #articles-of-faith { background:linear-gradient(145deg, #2b2519 0%, #1d2a32 100%); border-color:#8a6d22; }
+    .song-item { background:#1f1b18; }
+    .song-item:hover { background:#2a241d; }
+    .tfh-quest-box { background:#1b2922; border-color:#2a4a3a; border-left-color:#4eb883; }
+    .tfh-quest-box .q-kicker { color:#6fd19c; }
+    .family-idea { border-color:#5c4a22; }
+    .share-card { border-color:#5c4a22; }
+    .share-url { background:#1a1614; color:#8cc8e6; }
+    .btn.alt { background:#1e2e37; color:#d7eef9; border-color:#2d4756; }
+    .btn.gold { color:#1a1408; }
+  }
+</style>
+<script src="../../nav.js" defer></script>
+<script src="../../usage.js" defer></script>
+<script src="primary.js?v=20270101a" defer></script>
+<script src="classes.js?v=20270101a" defer></script>
+</head>
+<body>
+<header class="hero-wrap">
   <a class="back" href="../../">‹ The Bay 6 Hub</a>
-  <svg class="hero" width="120" height="120" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><circle cx="50" cy="27" r="7" fill="#c9a24a"/><path d="M50 15v-3M41 18l-2-2M59 18l2-2M37 27h-3M63 27h3M41 36l-2 2M59 36l2 2" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/><g fill="#f3d98b"><circle cx="31" cy="50" r="5.5"/><circle cx="50" cy="48" r="5.5"/><circle cx="69" cy="50" r="5.5"/></g><g fill="#c9a24a"><path d="M25 74l3-17h6l3 17z"/><path d="M45 56h10v14h-10z"/><path d="M63 74l3-17h6l3 17z"/></g><path d="M36 62l9-2M55 60l9 2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M26 62l-4 6M74 62l4 6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M29 74v8M33 74v8M47 70v12M53 70v12M67 74v8M71 74v8" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg>
+  <svg class="hero" width="108" height="108" viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#005175"/><circle cx="50" cy="50" r="43" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/><circle cx="50" cy="27" r="7" fill="#c9a24a"/><path d="M50 15v-3M41 18l-2-2M59 18l2-2M37 27h-3M63 27h3M41 36l-2 2M59 36l2 2" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/><g fill="#f3d98b"><circle cx="31" cy="50" r="5.5"/><circle cx="50" cy="48" r="5.5"/><circle cx="69" cy="50" r="5.5"/></g><g fill="#c9a24a"><path d="M25 74l3-17h6l3 17z"/><path d="M45 56h10v14h-10z"/><path d="M63 74l3-17h6l3 17z"/></g><path d="M36 62l9-2M55 60l9 2" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M26 62l-4 6M74 62l4 6" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><path d="M29 74v8M33 74v8M47 70v12M53 70v12M67 74v8M71 74v8" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/></svg>
   <div class="ward">Farmington Bay 6th Ward</div>
-  <h1>Primary</h1><div class="theme">I Am a Child of God</div>
-  <p>“Suffer the little children to come unto me.”<cite>Mark 10:14</cite></p>
+  <h1>Primary</h1>
+  <div class="theme">I Am a Child of God</div>
+  <div class="pillars" aria-label="2027 Children and Youth focus">Believe <i>·</i> Belong <i>·</i> Become</div>
+  <div class="month-pill" id="hero-month-pill">2027 Primary Parent &amp; Family Guide</div>
+  <p class="scripture">“Suffer the little children to come unto me.”<cite>Mark 10:14</cite></p>
+  <div class="hero-actions">
+    <button type="button" class="share-btn" data-share-page data-usage-id="primary:share-hero">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      <span>Share with Parents</span>
+    </button>
+  </div>
+  <span class="share-toast" id="share-toast-hero" aria-live="polite"></span>
 </header>
+
+<nav class="jump-bar" id="jump-bar" aria-label="Jump to Primary sections">
+  <div class="jump-inner">
+    <a href="#this-months-goal" data-jump="this-months-goal" data-usage-id="primary:jump-goal">This Month</a>
+    <a href="#articles-of-faith" data-jump="articles-of-faith" data-usage-id="primary:jump-aof">Temple Ring</a>
+    <a href="#valiant-activities" data-jump="valiant-activities" data-usage-id="primary:jump-activities">Activities</a>
+    <a href="#cfm-kids" data-jump="cfm-kids" data-usage-id="primary:jump-cfm">Come, Follow Me</a>
+    <a href="#songs" data-jump="songs" data-usage-id="primary:jump-songs">Songs</a>
+    <a href="#temple-fh" data-jump="temple-fh" data-usage-id="primary:jump-tfh">Temple &amp; FH</a>
+    <a href="#classes-anchor" data-jump="classes-anchor" data-usage-id="primary:jump-classes">Classes</a>
+    <a href="#presidency" data-jump="presidency" data-usage-id="primary:jump-presidency">Presidency</a>
+  </div>
+</nav>
+
 <main>
-  <section id="this-months-goal" aria-labelledby="this-months-goal-heading" hidden>
+  <!-- 1. THIS MONTH AT A GLANCE -->
+  <section id="this-months-goal" aria-labelledby="this-months-goal-heading">
+    <div class="eyebrow" id="goal-pillar">2027 Fast-Sunday Theme</div>
     <h2 id="this-months-goal-heading">This Month’s Goal</h2>
     <p class="goal-month" id="goal-month"></p>
     <p class="goal-theme" id="goal-theme"></p>
-    <p class="goal-question"><strong>Talk About:</strong> <span id="goal-question"></span></p>
-    <p class="goal-parent" id="goal-parent"></p>
-    <a class="res more" id="goal-resource" hidden rel="noopener"></a>
+    <div class="talk-box">
+      <div class="talk-label">Talk About Together</div>
+      <p class="talk-q" id="goal-question"></p>
+    </div>
+    <p class="goal-parent" id="goal-parent">Parents, help children ages 8–11 set a goal to follow Jesus this month.</p>
+    <div class="family-idea" id="goal-family-idea" hidden></div>
+    <a class="res" id="goal-friend-link" hidden rel="noopener" data-usage-id="primary:goal-friend-activity">
+      <span><strong id="goal-friend-label">Open Friend activity</strong><small>Following Jesus Together in the Friend magazine</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" id="goal-kids-guide" hidden rel="noopener" data-usage-id="primary:goal-kids-guide">
+      <span><strong>Friend for Kids: “A Program Just for You”</strong><small>See how Fast-Sunday lessons, monthly goals, and Celebration of Growth work</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" id="goal-resource" hidden rel="noopener" data-usage-id="primary:goal-parent-guide">
+      <span><strong id="goal-resource-label">See the Church’s guide for parents and teachers</strong><small>Friend, January 2027 · Children and Youth Refinements</small></span>
+      <span class="chev">›</span>
+    </a>
+    <details class="peek" id="goal-year-peek" hidden>
+      <summary>See all 12 monthly themes for 2027</summary>
+      <ul class="year-list" id="goal-year-list"></ul>
+    </details>
   </section>
-  <section id="youth-program"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Program update"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="32" y="30" width="56" height="60" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M44 48h32M44 62h32M44 76h20" stroke="#005175" stroke-width="3" stroke-linecap="round"/></svg><span class="ht">Children and Youth Program Updates Coming in January 2027</span></h2>
-    <p class="note">On November 3, 2026, the Church announced that the Children and Youth program will be refined starting January 2027. These pages explain what is changing.</p>
+
+  <!-- 2. ARTICLES OF FAITH · TEMPLE RING CHALLENGE -->
+  <section id="articles-of-faith" aria-labelledby="aof-heading">
+    <div class="eyebrow">New in 2027 · Earn the Temple Ring</div>
+    <div class="ring-banner">
+      <div class="ring-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="36" r="18" stroke="#f0d48a" stroke-width="5"/>
+          <path d="M23 23h18l-2.5 8h-13L23 23z" fill="#c9a24a"/>
+          <path d="M32 10l2.2 6.5h6.8l-5.5 4 2.1 6.5L32 23l-5.6 4 2.1-6.5-5.5-4h6.8L32 10z" fill="#fff5d1"/>
+        </svg>
+      </div>
+      <div>
+        <h2 id="aof-heading">Articles of Faith · Temple Ring Challenge</h2>
+        <p class="ring-sub">Practice all 13 Articles of Faith with fun, reverent games</p>
+      </div>
+    </div>
+    <p class="note">New for 2027: Primary children earn the <strong>Children’s Temple Ring</strong> emblem when they memorize or learn the meaning of all 13 Articles of Faith. Practice together in Bay 6 Disciples — no sign-in needed.</p>
+    <div class="btn-row">
+      <a class="btn gold" href="https://farmingtonbay6th.github.io/bay-6-disciples/" rel="noopener" data-usage-id="primary:aof-play-disciples">Play in Bay 6 Disciples ›</a>
+      <a class="btn alt" href="https://www.churchofjesuschrist.org/youth/childrenandyouth/emblems?lang=eng" rel="noopener" data-usage-id="primary:aof-emblems-info">About the Temple Ring ›</a>
+    </div>
   </section>
-  <section class="pc"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Leader contact card"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="24" y="36" width="72" height="50" rx="8" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><circle cx="46" cy="56" r="8" fill="#005175"/><path d="M34 76c2-8 7-11 12-11s10 3 12 11" fill="#005175"/><path d="M64 52h22M64 62h18M64 72h14" stroke="#005175" stroke-width="3" stroke-linecap="round"/></svg>Presidency</h2>
+
+  <!-- 3. VALIANT & PRIMARY ACTIVITIES -->
+  <section id="valiant-activities" aria-labelledby="valiant-heading">
+    <h2 class="ih" id="valiant-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Activity calendar"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="34" width="60" height="54" rx="7" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><rect x="30" y="34" width="60" height="16" rx="7" fill="#c9a24a"/><path d="M44 28v12M76 28v12" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><path d="M60 56l4 8 9 1-6.5 6 2 9-8.5-4.5-8.5 4.5 2-9-6.5-6 9-1z" fill="#005175"/></svg>
+      <span class="ht">Valiant &amp; Primary Activities</span>
+    </h2>
+    <p class="note">Upcoming Valiant (ages 8–11) and Primary events pulled automatically from the ward’s Primary calendar. Past events clear on their own.</p>
+<!--EV-->
+<!--/EV-->
+    <div id="valiant-activities-list"></div>
+    <p class="empty" id="empty" hidden>No upcoming Primary or Valiant activities on the calendar right now. See all <a href="../../calendar/" data-usage-id="primary:activities-full-cal">Bay 6 Calendar</a> events.</p>
+    <p class="more" id="more">See the full schedule on the <a href="../../calendar/" data-usage-id="primary:activities-full-cal">Bay 6 Calendar</a> or <a href="../../events/" data-usage-id="primary:activities-all-events">Upcoming Ward Events</a>.</p>
+  </section>
+
+  <!-- 4. COME, FOLLOW ME FOR KIDS -->
+  <section id="cfm-kids" aria-labelledby="cfm-heading">
+    <h2 class="ih" id="cfm-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Open scriptures"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M60 38c-10-6-22-7-34-5v48c12-2 24-1 34 5 10-6 22-7 34-5V33c-12-2-24-1-34 5z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 38v48" stroke="#c9a24a" stroke-width="2.4"/><path d="M34 46c6-1 12 0 18 2M34 56c6-1 12 0 18 2M68 48c6-2 12-3 18-2M68 58c6-2 12-3 18-2" stroke="#005175" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="ht">Come, Follow Me for Kids</span>
+    </h2>
+    <p class="note">2027 New Testament study — updates automatically each Monday so your family always has this week’s reading.</p>
+    <div class="cfm-week-card" id="cfm-week-card" hidden>
+      <div class="cfm-dates" id="cfm-dates"></div>
+      <div class="cfm-title" id="cfm-title"></div>
+      <p class="cfm-scriptures" id="cfm-scriptures"></p>
+      <p class="cfm-summary" id="cfm-summary" hidden></p>
+      <a class="btn" id="cfm-week-link" href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027?lang=eng" rel="noopener" data-usage-id="primary:cfm-this-week">Open This Week’s Lesson ›</a>
+    </div>
+    <a class="res" href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027?lang=eng" rel="noopener" data-usage-id="primary:cfm-manual">
+      <span><strong>Come, Follow Me — New Testament 2027</strong><small>Full manual for home and Primary classes</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" href="https://www.churchofjesuschrist.org/study/children?lang=eng" rel="noopener" data-usage-id="primary:cfm-children-library">
+      <span><strong>Gospel Library · Children Collection</strong><small>Scripture stories, videos, coloring pages, and Primary lessons</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" href="https://www.churchofjesuschrist.org/study/magazines/friend?lang=eng" rel="noopener" data-usage-id="primary:cfm-friend">
+      <span><strong>The Friend Magazine</strong><small>Monthly stories, Come, Follow Me activities, and Following Jesus Together</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" href="https://www.churchofjesuschrist.org/learn/mobile-applications/gospel-library?lang=eng" rel="noopener" data-usage-id="primary:cfm-gospel-library-app">
+      <span><strong>Gospel Library App</strong><small>Read and listen on phone or tablet</small></span>
+      <span class="chev">›</span>
+    </a>
+  </section>
+
+  <!-- 5. SONGS WE'RE LEARNING -->
+  <section id="songs" aria-labelledby="songs-heading">
+    <div class="eyebrow blue" id="songs-badge">Singing Time · 2027</div>
+    <h2 class="ih" id="songs-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Music note"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M50 76V40l32-7v35" fill="none" stroke="#f3d98b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="78" r="9" fill="#c9a24a"/><circle cx="75" cy="70" r="9" fill="#c9a24a"/></svg>
+      <span class="ht">Songs We’re Learning</span>
+    </h2>
+    <p class="note" id="songs-intro">Sing along at home! Tap any song for official Church lyrics, sheet music, and audio recordings.</p>
+    <div class="song-list" id="songs-list"></div>
+    <p class="small-note" id="songs-source-note"></p>
+    <a class="res" href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027/55-appendix-c?lang=eng" rel="noopener" data-usage-id="primary:songs-appendix-c">
+      <span><strong>2027 Singing Time &amp; Primary Program Guide</strong><small>Official Come, Follow Me 2027 Appendix C</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" href="https://www.churchofjesuschrist.org/study/manual/childrens-songbook?lang=eng" rel="noopener" data-usage-id="primary:songs-songbook">
+      <span><strong>Children’s Songbook</strong><small>Full songbook with recordings and interactive music player</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" href="https://www.churchofjesuschrist.org/study/music/hymns-for-home-and-church?lang=eng" rel="noopener" data-usage-id="primary:songs-hfhc">
+      <span><strong>Hymns—For Home and Church</strong><small>New hymns being learned in Primary this year</small></span>
+      <span class="chev">›</span>
+    </a>
+    <details class="peek" id="songs-year-peek" hidden>
+      <summary>Preview all 12 months of 2027 songs</summary>
+      <ul class="year-list" id="songs-year-list"></ul>
+    </details>
+  </section>
+
+  <!-- 6. TEMPLE & FAMILY HISTORY FOR KIDS -->
+  <section id="temple-fh" aria-labelledby="tfh-heading">
+    <h2 class="ih" id="tfh-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Temple"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M60 22l4 18h-8l4-18zM42 38l3 14h-6l3-14zM78 38l3 14h-6l3-14z" fill="#c9a24a"/><rect x="34" y="52" width="52" height="34" rx="3" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.2"/><path d="M54 86V68a6 6 0 0 1 12 0v18" fill="#005175"/></svg>
+      <span class="ht">Temple &amp; Family History for Kids</span>
+    </h2>
+    <p class="note">Simple, joyful ways for Primary children to connect with family stories and look forward to the house of the Lord.</p>
+    <div class="tfh-quest-box" id="tfh-ward-goal" hidden></div>
+    <div class="tfh-quest-box" id="tfh-quest-kids" hidden></div>
+    <div id="tfh-resources"></div>
+  </section>
+
+  <!-- 7. WHAT'S NEW IN 2027 (OFFICIAL CHURCH REFINEMENTS) -->
+  <section id="youth-program" aria-labelledby="whats-new-heading">
+    <div class="eyebrow">Effective January 2027</div>
+    <h2 class="ih" id="whats-new-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Program update"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="32" y="30" width="56" height="60" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M44 48h32M44 62h32M44 76h20" stroke="#005175" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="ht">What’s New in Primary for 2027</span>
+    </h2>
+    <p class="note">Announced November 3, 2026 and starting January 2027, the refined Children and Youth program helps children ages 8–11 become lifelong disciples of Jesus Christ:</p>
+    <div class="pillars-grid" aria-label="Three pillars">
+      <div class="pillar-chip"><b>Believe</b><span>in Jesus Christ</span></div>
+      <div class="pillar-chip"><b>Belong</b><span>to Christ &amp; His Church</span></div>
+      <div class="pillar-chip"><b>Become</b><span>more like Jesus Christ</span></div>
+    </div>
+    <ul class="highlights">
+      <li><b>Fast-Sunday Lessons &amp; Monthly Goals:</b> Each fast Sunday in Primary introduces the month’s theme, and parents help children ages 8–11 set a simple goal to follow Jesus.</li>
+      <li><b>Children’s Temple Ring:</b> Given when children memorize or learn the meaning of the Articles of Faith.</li>
+      <li><b>Age-8 Emblem:</b> Children turning 8 receive a Book of Mormon and the <em>Jesus Christ in the Americas</em> picture.</li>
+      <li><b>Activities &amp; Celebration of Growth:</b> Regular Valiant activities, a Valiant super activity, an annual Primary community service activity, and a yearly Celebration of Growth.</li>
+    </ul>
+    <a class="res" href="https://newsroom.churchofjesuschrist.org/article/refinements-children-youth-program-follow-jesus-christ" rel="noopener" data-usage-id="primary:cy-newsroom">
+      <span><strong>Official Church Announcement (Nov. 3, 2026)</strong><small>Refinements to Help Children and Youth Follow Jesus Christ</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" href="https://www.churchofjesuschrist.org/youth/childrenandyouth/frequently-asked-questions?lang=eng" rel="noopener" data-usage-id="primary:cy-faqs">
+      <span><strong>Children and Youth Program FAQs</strong><small>Answers for parents, children, and Primary leaders</small></span>
+      <span class="chev">›</span>
+    </a>
+    <a class="res" href="https://www.churchofjesuschrist.org/youth/childrenandyouth/emblems?lang=eng" rel="noopener" data-usage-id="primary:cy-emblems">
+      <span><strong>Emblems of Belonging</strong><small>Children’s Temple Ring and age-8 emblems</small></span>
+      <span class="chev">›</span>
+    </a>
+  </section>
+
+  <!-- 8. BIRTHDAYS -->
+  <section class="bd" id="birthdays" aria-labelledby="birthdays-heading">
+    <h2 class="ih" id="birthdays-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Birthday cake"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="58" width="60" height="28" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M30 68c6 5 12 5 15 0s9 5 15 0 9 5 15 0 9 5 15 0" fill="none" stroke="#005175" stroke-width="2.6"/><path d="M45 58V44M60 58V40M75 58V44" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><path d="M45 38c-3 3 0 6 0 6s3-3 0-6zM60 34c-3 3 0 6 0 6s3-3 0-6zM75 38c-3 3 0 6 0 6s3-3 0-6z" fill="#c9a24a"/></svg>
+      <span class="ht">Happy Birthday This Month 🎈</span>
+    </h2>
+    <p class="note" id="bdnote">Celebrating our Primary children 🎉</p>
+    <ul class="bdlist" id="bdlist"></ul>
+  </section>
+
+  <!-- 9. CLASSES ANCHOR (classes.js mounts tabs here cleanly) -->
+  <section id="classes-anchor" aria-labelledby="classes-heading">
+    <h2 class="ih" id="classes-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Primary classes"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><circle cx="42" cy="48" r="9" fill="#f3d98b"/><circle cx="78" cy="48" r="9" fill="#f3d98b"/><circle cx="60" cy="44" r="10" fill="#c9a24a"/><path d="M28 82c2-11 8-16 14-16s12 5 14 16M64 82c2-11 8-16 14-16s12 5 14 16M45 84c2-13 8-19 15-19s13 6 15 19" fill="#f3d98b" stroke="#005175" stroke-width="2"/></svg>
+      <span class="ht">Primary Classes</span>
+    </h2>
+    <p class="note">Tap a class below to see teachers, class members, and class-specific activities.</p>
+    <div id="classes-mount"></div>
+  </section>
+
+  <!-- 10. PRESIDENCY & SHARE -->
+  <section class="pc" id="presidency" aria-labelledby="presidency-heading">
+    <h2 class="ih" id="presidency-heading">
+      <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Leader contact card"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="24" y="36" width="72" height="50" rx="8" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><circle cx="46" cy="56" r="8" fill="#005175"/><path d="M34 76c2-8 7-11 12-11s10 3 12 11" fill="#005175"/><path d="M64 52h22M64 62h18M64 72h14" stroke="#005175" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="ht">Presidency</span>
+    </h2>
     <ul>
       <li><div class="who"><b>Marissa Reynolds</b><span>President</span></div></li>
       <li><div class="who"><b>Jasmine Burton</b><span>1st Counselor</span></div></li>
       <li><div class="who"><b>Candace Daly</b><span>2nd Counselor</span></div></li>
       <li><div class="who"><b>Ashley Olson</b><span>Secretary</span></div></li>
-    </ul></section>
-  <section><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Activity calendar"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="34" width="60" height="54" rx="7" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><rect x="30" y="34" width="60" height="16" rx="7" fill="#c9a24a"/><path d="M44 28v12M76 28v12" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><path d="M60 56l4 8 9 1-6.5 6 2 9-8.5-4.5-8.5 4.5 2-9-6.5-6 9-1z" fill="#005175"/></svg>Upcoming Activities</h2>
-<!--EV-->
-<!--/EV-->
-    <p class="empty" id="empty" hidden>No upcoming activities right now. See all <a href="../../events/">Upcoming Events</a>.</p>
-    <p class="more" id="more">See all <a href="../../events/">Upcoming Events</a> for the Ward and Stake.</p></section>
-  <section class="bd" id="birthdays"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Birthday cake"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="30" y="58" width="60" height="28" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M30 68c6 5 12 5 15 0s9 5 15 0 9 5 15 0 9 5 15 0" fill="none" stroke="#005175" stroke-width="2.6"/><path d="M45 58V44M60 58V40M75 58V44" stroke="#f3d98b" stroke-width="4" stroke-linecap="round"/><path d="M45 38c-3 3 0 6 0 6s3-3 0-6zM60 34c-3 3 0 6 0 6s3-3 0-6zM75 38c-3 3 0 6 0 6s3-3 0-6z" fill="#c9a24a"/></svg>Happy Birthday This Month 🎈</h2>
-    <p class="note" id="bdnote">Celebrating our Primary children 🎉</p>
-    <ul class="bdlist" id="bdlist"></ul></section>
-  <section><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Open book"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><path d="M60 38c-10-6-22-7-34-5v48c12-2 24-1 34 5 10-6 22-7 34-5V33c-12-2-24-1-34 5z" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 38v48" stroke="#c9a24a" stroke-width="2.4"/><path d="M34 46c6-1 12 0 18 2M34 56c6-1 12 0 18 2M68 48c6-2 12-3 18-2M68 58c6-2 12-3 18-2" stroke="#005175" stroke-width="2.2" stroke-linecap="round"/></svg>Resources</h2>
-    <a class="res" href="https://www.churchofjesuschrist.org/calendar" rel="noopener">Ward Calendar ›</a>
-</section>
+    </ul>
+    <div class="share-card">
+      <b>Link this page in parent emails</b>
+      <p>Bookmark or share this short link — it updates automatically every week and month with no re-sending required.</p>
+      <span class="share-url">https://farmingtonbay6th.github.io/fb6-ward-links/primary/</span>
+      <button type="button" class="share-btn solid" data-share-page data-usage-id="primary:share-presidency">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        <span>Share or Copy Link</span>
+      </button>
+      <span class="share-toast ink" id="share-toast-presidency" aria-live="polite"></span>
+    </div>
+  </section>
 </main>
-<footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer>
-<script>(function(){var n=Date.now(),k=0;document.querySelectorAll('.ev').forEach(function(e){var d=Date.parse(e.dataset.end);if(d&&d<n)e.hidden=true;else k++;});
-if(!k){document.getElementById('empty').hidden=false;document.getElementById('more').hidden=true;}})();</script>
 
-<script>(function(){var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var m=+new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",month:"numeric"}).format(new Date());
-fetch("../../data/primary-birthdays.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(a){var l=document.getElementById("bdlist");
-a=a.filter(function(b){return b.month===m}).sort(function(x,y){return x.day-y.day});
-if(!a.length){document.getElementById("bdnote").textContent="No Primary birthdays this month.";return;}
-a.forEach(function(b){var li=document.createElement("li");li.textContent=b.name+", "+M[m-1]+" "+b.day;l.appendChild(li);});}).catch(function(){document.getElementById("birthdays").hidden=true;});})();</script>
-<script>
-(function () {
-  var card = document.getElementById("this-months-goal");
-  var data = null;
-  var names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  function render() {
-    if (!data) return;
-    var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Denver", year:"numeric", month:"2-digit"}).formatToParts(new Date());
-    var year = "", month = "";
-    parts.forEach(function (p) {
-      if (p.type === "year") year = p.value;
-      if (p.type === "month") month = p.value;
-    });
-    var y = data.years && data.years[year];
-    var entry = y && y.months && y.months[month];
-    if (!entry) { card.hidden = true; return; }
-    document.getElementById("goal-month").textContent = names[Number(month)-1] + " " + year + (entry.section ? " · " + entry.section : "");
-    document.getElementById("goal-theme").textContent = entry.theme;
-    document.getElementById("goal-question").textContent = entry.talkAbout;
-    document.getElementById("goal-parent").textContent = y.parentInvitation || data.parentInvitation || "";
-    var link = document.getElementById("goal-resource");
-    if (y.resource && /^https:\/\//.test(y.resource.url || "")) {
-      link.href = y.resource.url;
-      link.textContent = y.resource.label + " ›";
-      link.hidden = false;
-    } else {
-      link.hidden = true;
-      link.removeAttribute("href");
-    }
-    card.hidden = false;
-  }
-  fetch("../../data/primary-monthly-goals.json", {cache:"no-cache"})
-    .then(function (r) { if (!r.ok) throw new Error("Primary goals unavailable"); return r.json(); })
-    .then(function (d) { data = d; render(); })
-    .catch(function () { card.hidden = true; });
-  window.addEventListener("pageshow", render);
-  window.addEventListener("focus", render);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) render(); });
-  setInterval(render, 60000);
-})();
-</script>
-</body></html>
+<footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer>
+</body>
+</html>
