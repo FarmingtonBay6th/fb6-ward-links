@@ -61,3 +61,7 @@ Our Missionaries Serving Worldwide shows a map from the public mission places al
 ## Temple and Family History: This Month
 
 Edit [`data/temple-monthly.json`](data/temple-monthly.json) each month: set `month` to `YYYY-MM` (for example, `2027-02`) and replace the four `items`, each with a `title` and `text`. An item can also have a `link` with a `label` and an `https` `url`. Commit and push the file to main; no build is needed. The block hides automatically after the last day of that month in Mountain Time, and new monthly items appear as soon as they are published.
+
+## Primary monthly goals
+
+[data/primary-monthly-goals.json](data/primary-monthly-goals.json) is shared by the Primary page and the printed sacrament program builder (/workspace/sacrament/program-4page/build_program_4page.py). The Hub switches automatically at the start of each month in America/Denver. The printed program uses the Sunday of that program. To add another year, add a years entry such as "2028" with months "01" through "12", then commit and push. The program builder reads /workspace/primary-2027/hub/data/primary-monthly-goals.json, falling back to the published Hub file if that local file is unavailable.

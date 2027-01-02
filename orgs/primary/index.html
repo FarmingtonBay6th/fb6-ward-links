@@ -43,6 +43,13 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
   .pc .txt { min-height:44px; min-width:72px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; }
   .pc .txtall { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:12px 0 2px; font-size:16px; }
 .bd .bdlist li{display:flex;justify-content:space-between} .bd .bdlist li b{font-weight:600} .bd .bdlist li span{font-variant-numeric:tabular-nums}
+  #this-months-goal { border-top:3px solid var(--gold); }
+  #this-months-goal[hidden] { display:none; }
+  #goal-resource[hidden] { display:none; }
+  #this-months-goal .goal-month { color:var(--soft); font-size:13px; font-weight:600; margin:0 0 10px; }
+  #this-months-goal .goal-theme { font:400 21px/1.25 Georgia, serif; color:var(--accent); margin:0 0 12px; }
+  #this-months-goal .goal-question { margin:0 0 10px; font-size:16px; }
+  #this-months-goal .goal-parent { margin:0; font-size:14.5px; }
 </style><script src="../../nav.js" defer></script><script src="../../usage.js" defer></script><script src="classes.js?v=20261030b" defer></script></head><body>
 <header>
   <a class="back" href="../../">‹ The Bay 6 Hub</a>
@@ -52,6 +59,14 @@ h2.ih{display:flex;align-items:center;gap:10px} h2.ih .badge{flex:0 0 40px;width
   <p>“Suffer the little children to come unto me.”<cite>Mark 10:14</cite></p>
 </header>
 <main>
+  <section id="this-months-goal" aria-labelledby="this-months-goal-heading" hidden>
+    <h2 id="this-months-goal-heading">This Month’s Goal</h2>
+    <p class="goal-month" id="goal-month"></p>
+    <p class="goal-theme" id="goal-theme"></p>
+    <p class="goal-question"><strong>Talk About:</strong> <span id="goal-question"></span></p>
+    <p class="goal-parent" id="goal-parent"></p>
+    <a class="res more" id="goal-resource" hidden rel="noopener"></a>
+  </section>
   <section id="youth-program"><h2 class="ih"><svg class="badge" viewBox="0 0 120 120" role="img" aria-label="Program update"><circle cx="60" cy="60" r="57" fill="#005175"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c9a24a" stroke-width="2"/><rect x="32" y="30" width="56" height="60" rx="6" fill="#f3d98b" stroke="#c9a24a" stroke-width="2.4"/><path d="M44 48h32M44 62h32M44 76h20" stroke="#005175" stroke-width="3" stroke-linecap="round"/></svg><span class="ht">Children and Youth Program Updates Coming in January 2027</span></h2>
     <p class="note">On November 3, 2026, the Church announced that the Children and Youth program will be refined starting January 2027. These pages explain what is changing.</p>
   </section>
@@ -84,4 +99,45 @@ fetch("../../data/primary-birthdays.json",{cache:"no-cache"}).then(function(r){r
 a=a.filter(function(b){return b.month===m}).sort(function(x,y){return x.day-y.day});
 if(!a.length){document.getElementById("bdnote").textContent="No Primary birthdays this month.";return;}
 a.forEach(function(b){var li=document.createElement("li");li.textContent=b.name+", "+M[m-1]+" "+b.day;l.appendChild(li);});}).catch(function(){document.getElementById("birthdays").hidden=true;});})();</script>
+<script>
+(function () {
+  var card = document.getElementById("this-months-goal");
+  var data = null;
+  var names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function render() {
+    if (!data) return;
+    var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Denver", year:"numeric", month:"2-digit"}).formatToParts(new Date());
+    var year = "", month = "";
+    parts.forEach(function (p) {
+      if (p.type === "year") year = p.value;
+      if (p.type === "month") month = p.value;
+    });
+    var y = data.years && data.years[year];
+    var entry = y && y.months && y.months[month];
+    if (!entry) { card.hidden = true; return; }
+    document.getElementById("goal-month").textContent = names[Number(month)-1] + " " + year + (entry.section ? " · " + entry.section : "");
+    document.getElementById("goal-theme").textContent = entry.theme;
+    document.getElementById("goal-question").textContent = entry.talkAbout;
+    document.getElementById("goal-parent").textContent = y.parentInvitation || data.parentInvitation || "";
+    var link = document.getElementById("goal-resource");
+    if (y.resource && /^https:\/\//.test(y.resource.url || "")) {
+      link.href = y.resource.url;
+      link.textContent = y.resource.label + " ›";
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+      link.removeAttribute("href");
+    }
+    card.hidden = false;
+  }
+  fetch("../../data/primary-monthly-goals.json", {cache:"no-cache"})
+    .then(function (r) { if (!r.ok) throw new Error("Primary goals unavailable"); return r.json(); })
+    .then(function (d) { data = d; render(); })
+    .catch(function () { card.hidden = true; });
+  window.addEventListener("pageshow", render);
+  window.addEventListener("focus", render);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) render(); });
+  setInterval(render, 60000);
+})();
+</script>
 </body></html>

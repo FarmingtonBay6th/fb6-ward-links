@@ -1,0 +1,74 @@
+{
+  "_about": "Primary monthly goals for children ages 8–11. Shared by the printed sacrament program and The Bay 6 Hub Primary page. Add future years under 'years' using YYYY and month keys 01–12. Each entry applies to the whole month in America/Denver.",
+  "parentInvitation": "Parents, help children ages 8–11 set a goal to follow Jesus this month.",
+  "years": {
+    "2027": {
+      "resource": {
+        "label": "See the Church’s guide for parents and teachers",
+        "url": "https://www.churchofjesuschrist.org/study/friend/2027/01/children-and-youth-program-for-children/28-adjustments-to-the-children-and-youth-program-for-children?lang=eng"
+      },
+      "months": {
+        "01": {
+          "section": "Believe in Jesus Christ",
+          "theme": "Heavenly Father’s Plan Is for Me",
+          "talkAbout": "How can learning about the plan of happiness help me?"
+        },
+        "02": {
+          "section": "Believe in Jesus Christ",
+          "theme": "Heavenly Father Wants Me to Pray to Him",
+          "talkAbout": "How can praying daily help me?"
+        },
+        "03": {
+          "section": "Believe in Jesus Christ",
+          "theme": "Heavenly Father’s Prophets Write His Words in Scripture",
+          "talkAbout": "What am I learning from the scriptures and living prophets?"
+        },
+        "04": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "Heavenly Father Gives Me Commandments Because He Loves Me",
+          "talkAbout": "How can keeping the commandments show my love for Heavenly Father?"
+        },
+        "05": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "Baptism and Confirmation Give Me Access to God’s Blessings",
+          "talkAbout": "What blessings have I received from making a covenant with God?"
+        },
+        "06": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "I Belong to The Church of Jesus Christ of Latter-day Saints",
+          "talkAbout": "As a member of Jesus Christ’s Church, how can I participate?"
+        },
+        "07": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "Jesus Christ Can Strengthen My Family",
+          "talkAbout": "How can I help my family?"
+        },
+        "08": {
+          "section": "Belong to Jesus Christ and His Church",
+          "theme": "I Can Invite Others to Come unto Christ and Feel His Love",
+          "talkAbout": "How can I invite others to help them feel the Savior’s love?"
+        },
+        "09": {
+          "section": "Become More like Jesus Christ",
+          "theme": "Heavenly Father Will Help Me Learn and Grow",
+          "talkAbout": "What talents would I like to develop? What would I like to learn?"
+        },
+        "10": {
+          "section": "Become More like Jesus Christ",
+          "theme": "I Can Show Love for Others by Serving Them",
+          "talkAbout": "How can I show Jesus’s love for others each day?"
+        },
+        "11": {
+          "section": "Become More like Jesus Christ",
+          "theme": "I Am Blessed by Priesthood Power",
+          "talkAbout": "How can I increase my understanding of God’s power?"
+        },
+        "12": {
+          "section": "Become More like Jesus Christ",
+          "theme": "I Can Prepare to Serve and Worship in the House of the Lord",
+          "talkAbout": "How can I prepare to serve and worship in the temple?"
+        }
+      }
+    }
+  }
+}
