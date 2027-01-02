@@ -322,6 +322,10 @@ def main():
         if os.path.abspath(kids)!=os.path.abspath(dest): shutil.copy(kids,dest)
         kimg=f'<a class="kids" href="{fn}" data-expires="{d["date"]}"><img src="{fn}" alt="Little Disciples kids page" loading="lazy"></a><a class="btn" href="{fn}" download data-expires="{d["date"]}">Download the kids page</a>'
     hs=d.get('hymn_spotlight')
+    # Adam, Dec 12, 2026: the week's hymns belong in both the order of meeting and the Hymns section.
+    WEEK_HYMNS=''.join(r for r in rows if r.startswith('<li class="hy">') and any(
+        f'<span class="lab">{lab}</span>' in r for lab in ('Opening Hymn','Sacrament Hymn','Closing Hymn')))
+    WEEK_HYMNS=(f'<ol class="order">{WEEK_HYMNS}</ol><p class="note">Tap a hymn to open it in the Church’s music library.</p>') if WEEK_HYMNS else ''
     QUEST=''
     if d.get('kids_quest_maze') and dt != datetime.date(2026, 12, 27):
         qtitle=(d.get('kids_quest_maze') or {}).get('title') or 'The Christmas Quest'
@@ -417,12 +421,18 @@ footer{{text-align:center;color:var(--soft);font-size:11.5px;padding:8px 20px 36
     <b id="ld-play-title">Little Disciples</b><p class="q" id="ld-play-scripture"></p><div id="ld-play" data-src="../data/little-disciples.json" data-week="{d["date"]}"></div>
     {kimg}</div></details>
     '''+(CROSSWORD if os.path.exists(f'{R}/data/crossword/index.json') else '')+f'''
-    {XMAS_HYMNS if XMAS else f'<details open id="hymns"><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p><p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else ''}
+    {XMAS_HYMNS if XMAS else f'<details open id="hymns"><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>{WEEK_HYMNS}<p><b><span class="num">{E(hs["hymn"])}</span> {E(hs["title"])}</b></p><p>{E(hs.get("text",""))}</p><p class="q">{E(hs.get("points_to_christ",""))}</p></div></details>' if hs else (f'<details open id="hymns"><summary><span>Hymns<sup class="ast" aria-hidden="true">*</sup></span></summary><div class="in"><p class="upd sec"><span aria-hidden="true">* </span>Updates Saturday evening for Sunday’s sacrament meeting.</p>{WEEK_HYMNS}</div></details>' if WEEK_HYMNS and dt >= NEW_CHURCH_TIME_FROM else '')}
     {QUEST}
 </main><footer>This is not an official website of The Church of Jesus Christ of Latter-day Saints.</footer>
 <script src="../little-disciples.js" defer></script>
 <script>if("serviceWorker" in navigator){{window.addEventListener("load",function(){{navigator.serviceWorker.register("../sw.js").catch(function(){{}});}})}}</script>
 </body></html>'''
+    _kids_note=str(d.get('p4_bottom_note') or '').strip()
+    if dt >= NEW_CHURCH_TIME_FROM and not kids and _kids_note.lower().startswith('no little disciples activity'):
+        page=page.replace('<p class="note">Play this week’s kids activity right here. Mazes stay simple.</p>',
+                          f'<p class="note">{E(_kids_note)}</p>',1)
+        page=re.sub(r'<b id="ld-play-title">Little Disciples</b><p class="q" id="ld-play-scripture"></p><div id="ld-play"[^>]*></div>',
+                    '',page,count=1)
     if XMAS:   # Dec 20 Christmas meeting: no announcements and no kids page
         for _nm in ('Announcements','Little Disciples'):
             page=re.sub(r'\n?\s*<details open><summary><span>' + _nm + r'<sup.*?</details>', '', page, flags=re.S)
