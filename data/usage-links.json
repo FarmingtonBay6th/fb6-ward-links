@@ -29,8 +29,7 @@
    "id": "/announce/",
    "label": "Submit an Announcement",
    "pages": [
-    "/",
-    "/this-sunday/"
+    "/"
    ]
   },
   {
@@ -87,7 +86,8 @@
     "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
     "/orgs/young-men/",
-    "/orgs/young-women/"
+    "/orgs/young-women/",
+    "/this-sunday/"
    ]
   },
   {
@@ -212,15 +212,7 @@
    "id": "/inspiration/",
    "label": "I need some inspiration",
    "pages": [
-    "/",
-    "/this-sunday/"
-   ]
-  },
-  {
-   "id": "/little-disciples/",
-   "label": "Open or print the kids page",
-   "pages": [
-    "/this-sunday/"
+    "/"
    ]
   },
   {
@@ -677,22 +669,15 @@
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/god-loved-us-so-he-sent-his-son",
-   "label": "God Loved Us, So He Sent His Son",
+   "id": "www.churchofjesuschrist.org/media/music/songs/precious-savior-dear-redeemer",
+   "label": "Precious Savior, Dear Redeemer",
    "pages": [
     "/this-sunday/"
    ]
   },
   {
-   "id": "www.churchofjesuschrist.org/media/music/songs/joy-to-the-world",
-   "label": "Joy to the World",
-   "pages": [
-    "/this-sunday/"
-   ]
-  },
-  {
-   "id": "www.churchofjesuschrist.org/media/music/songs/oh-come-all-ye-faithful",
-   "label": "Hymn of the Week",
+   "id": "www.churchofjesuschrist.org/media/music/songs/welcome-welcome-sabbath-morning",
+   "label": "Welcome, Welcome, Sabbath Morning",
    "pages": [
     "/this-sunday/"
    ]
