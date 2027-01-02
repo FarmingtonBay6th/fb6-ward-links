@@ -83,7 +83,6 @@
     "/",
     "/orgs/elders-quorum/",
     "/orgs/missionaries-in-our-area/",
-    "/orgs/primary/",
     "/orgs/relief-society/",
     "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
@@ -260,7 +259,8 @@
    "id": "/orgs/primary/",
    "label": "Primary",
    "pages": [
-    "/"
+    "/",
+    "/primary/"
    ]
   },
   {
@@ -444,6 +444,202 @@
    ]
   },
   {
+   "id": "primary:activities-all-events",
+   "label": "Upcoming Ward Events",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:activities-full-cal",
+   "label": "Bay 6 Calendar",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:aof-emblems-info",
+   "label": "About the Temple Ring ›",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:aof-play-disciples",
+   "label": "Play in Bay 6 Disciples ›",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cfm-children-library",
+   "label": "Gospel Library · Children Collection",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cfm-friend",
+   "label": "The Friend Magazine",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cfm-gospel-library-app",
+   "label": "Gospel Library App",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cfm-manual",
+   "label": "Come, Follow Me — New Testament 2027",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cfm-this-week",
+   "label": "Open This Week’s Lesson ›",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cy-emblems",
+   "label": "Emblems of Belonging",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cy-faqs",
+   "label": "Children and Youth Program FAQs",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:cy-newsroom",
+   "label": "Official Church Announcement (Nov. 3, 2026)",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:goal-friend-activity",
+   "label": "Open Friend activity",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:goal-kids-guide",
+   "label": "Friend for Kids: “A Program Just for You”",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:goal-parent-guide",
+   "label": "See the Church’s guide for parents and teachers",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-activities",
+   "label": "Activities",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-aof",
+   "label": "Temple Ring",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-cfm",
+   "label": "Come, Follow Me",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-classes",
+   "label": "Classes",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-goal",
+   "label": "This Month",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-presidency",
+   "label": "Presidency",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-songs",
+   "label": "Songs",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:jump-tfh",
+   "label": "Temple & FH",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:share-hero",
+   "label": "Share with Parents",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:share-presidency",
+   "label": "Share or Copy Link",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:songs-appendix-c",
+   "label": "2027 Singing Time & Primary Program Guide",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:songs-hfhc",
+   "label": "Hymns—For Home and Church",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
+   "id": "primary:songs-songbook",
+   "label": "Children’s Songbook",
+   "pages": [
+    "/orgs/primary/"
+   ]
+  },
+  {
    "id": "sms:/",
    "label": "Share Feedback",
    "pages": [
@@ -473,7 +669,6 @@
     "/",
     "/orgs/elders-quorum/",
     "/orgs/missionaries-in-our-area/",
-    "/orgs/primary/",
     "/orgs/relief-society/",
     "/orgs/sunday-school/",
     "/orgs/temple-and-family-history/",
